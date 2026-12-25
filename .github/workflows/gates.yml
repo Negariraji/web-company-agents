@@ -14,10 +14,12 @@ jobs:
       - run: node tools/check-gates.js
   a11y-perf:
     runs-on: ubuntu-latest
-    if: ${{ hashFiles('project/out/server.js') != '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
+        if: ${{ hashFiles('project/out/server.js') != '' }}
         with: { node-version: 20 }
-      - run: npm i --no-save @playwright/test @axe-core/playwright && npx playwright install --with-deps chromium
-      - run: npx playwright test tests/a11y tests/e2e
+      - if: ${{ hashFiles('project/out/server.js') != '' }}
+        run: npm i --no-save @playwright/test @axe-core/playwright && npx playwright install --with-deps chromium
+      - if: ${{ hashFiles('project/out/server.js') != '' }}
+        run: npx playwright test tests/a11y tests/e2e
