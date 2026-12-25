@@ -2,8 +2,8 @@
 // Runs in CI on every pull request. Refuses code changes before G3 (plan approved), and release before G1-G5.
 const fs = require("fs"), cp = require("child_process");
 const changed = cp.execSync("git diff --name-only origin/main", { encoding: "utf8" }).split("\n").filter(Boolean);
-const specs = [...new Set(changed.map(f => (f.match(/^specs\/(\d{3}-[\w-]+)\//) || [])[1]).filter(Boolean))];
-const touchesCode = changed.some(f => /^(src|public|server\.js|project)\//.test(f) || f === "server.js");
+const specs = [...new Set(changed.map(f => (f.match(/^specs\/(\d{3}-[\w-]+)\//) || [])[1]).filter(s => s && s !== "000-template"))];
+const touchesCode = changed.some(f => (/^(src|public|server\.js|project)\//.test(f) || f === "server.js") && !f.endsWith(".gitkeep"));
 const approved = (txt, g) => new RegExp("^" + g + ":\\s*\\{", "m").test(txt);
 for (const s of specs.length ? specs : [process.env.SPEC].filter(Boolean)) {
   const p = `specs/${s}/gates.yaml`; if (!fs.existsSync(p)) continue;
