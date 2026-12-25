@@ -1,0 +1,22 @@
+defaults:
+  max_changed_lines: 400
+  max_attempts: 3
+  max_cost_usd_per_task: 5
+needs_human_approval:
+  - action: add_dependency
+  - action: edit
+    paths: ["db/migrations/**", ".github/**", "infra/**", "AGENTS.md", ".agents/**"]
+  - action: merge
+    risk_tags: [auth, payments, pii, migration]
+  - action: deploy
+    env: production
+  - action: connect_real_payment_or_installment_service   # needs the client's merchant account
+never_allowed:
+  - read: [".env*", "**/secrets/**"]
+  - command: ["rm -rf", "git push --force", "curl", "wget"]
+  - action: send_email_to_users
+  - action: write_production_database
+  - action: write_secrets_to_files_or_reports
+auto_merge:
+  when: { lane: express, checks: all_green, reviewer: approved }
+change_rule: "Every change to the site or code is a task done by the owning agent and recorded in the task report. Humans approve gates; they do not edit files by hand."

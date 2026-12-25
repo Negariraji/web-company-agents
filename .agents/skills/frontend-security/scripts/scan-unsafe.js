@@ -1,0 +1,6 @@
+#!/usr/bin/env node
+// frontend-security / dependency-risk: node scan-unsafe.js <dir>   (exit 1 on findings)
+const fs = require("fs"), path = require("path"); const dir = process.argv[2] || ".";
+const rules = [[/dangerouslySetInnerHTML/, "dangerouslySetInnerHTML (needs sanitiser)"], [/\.innerHTML\s*[+]?=/, "innerHTML assignment (use textContent or a sanitiser)"], [/\beval\s*\(|new Function\s*\(/, "eval / new Function"], [/localStorage\.setItem\([^)]*(token|jwt|session|password)/i, "token or password in localStorage"], [/document\.write\s*\(/, "document.write"], [/target=["']_blank["'](?![^>]*noopener)/, "target=_blank without rel=noopener"], [/(api[_-]?key|secret|password)\s*[:=]\s*["'][A-Za-z0-9/+_-]{12,}["']/i, "hard-coded secret"], [/http:\/\/(?!localhost|127\.0\.0\.1)/, "plain http URL"]];
+const found = []; (function walk(p) { for (const n of fs.readdirSync(p)) { if (["node_modules", ".git", "data", "evidence"].includes(n)) continue; const q = path.join(p, n), s = fs.statSync(q); if (s.isDirectory()) walk(q); else if (/\.(js|jsx|ts|tsx|html|mjs)$/.test(n) && s.size < 2e6) fs.readFileSync(q, "utf8").split("\n").forEach((l, i) => rules.forEach(([r, m]) => r.test(l) && found.push(`${q}:${i + 1}: ${m}`))); } })(dir);
+if (found.length) { console.error(found.join("\n")); process.exit(1); } console.log("OK: no unsafe patterns found");

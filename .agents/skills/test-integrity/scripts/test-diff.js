@@ -1,0 +1,8 @@
+#!/usr/bin/env node
+// test-integrity: node test-diff.js [baseRef=origin/main]   flags weakened tests in the diff
+const cp = require("child_process"); const base = process.argv[2] || "origin/main";
+let d; try { d = cp.execSync(`git diff ${base} -U0 -- tests "*.test.*" "*.spec.*"`, { encoding: "utf8", maxBuffer: 1e8 }); } catch (e) { console.error("git diff failed: " + e.message.split("\n")[0]); process.exit(2); }
+const out = []; let file = "";
+for (const l of d.split("\n")) { if (l.startsWith("+++ ")) file = l.slice(6); else if (l.startsWith("-") && !l.startsWith("---") && /\b(expect|assert|toBe|toEqual|should)\b/.test(l)) out.push(`${file}: assertion removed or changed: ${l.slice(1).trim().slice(0, 80)}`); else if (l.startsWith("+") && /(\.skip\(|\bxit\(|\bxdescribe\(|\.only\(|test\.fixme|@ts-ignore|expect\(true\)\.toBe\(true\))/.test(l)) out.push(`${file}: ${l.slice(1).trim().slice(0, 80)} (skipped/focused/fake test)`); }
+const lost = (d.match(/^-\s*(it|test)\(/gm) || []).length - (d.match(/^\+\s*(it|test)\(/gm) || []).length; if (lost > 0) out.push(`${lost} more test cases removed than added`);
+if (out.length) { console.error(out.join("\n")); process.exit(1); } console.log("OK: tests did not get weaker");

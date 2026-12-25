@@ -1,0 +1,11 @@
+{
+  "ci": {
+    "collect": { "url": ["$PREVIEW_URL/"], "numberOfRuns": 3 },
+    "assert": { "assertions": {
+      "largest-contentful-paint": ["error", { "maxNumericValue": 2500 }],
+      "cumulative-layout-shift": ["error", { "maxNumericValue": 0.1 }],
+      "total-byte-weight": ["warn", { "maxNumericValue": 900000 }],
+      "categories:accessibility": ["error", { "minScore": 0.95 }]
+    } }
+  }
+}

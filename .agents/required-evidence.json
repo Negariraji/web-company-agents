@@ -1,0 +1,108 @@
+{
+ "orchestrator": [
+  {
+   "skill": "status-digest",
+   "script": "digest.js"
+  }
+ ],
+ "requirements-analyst": [
+  {
+   "skill": "requirements-quality-check",
+   "script": "check-spec.js"
+  }
+ ],
+ "ux-designer": [
+  {
+   "skill": "design-tokens",
+   "script": "contrast.js"
+  }
+ ],
+ "web-architect": [
+  {
+   "skill": "api-contract-first",
+   "script": "check-contract.js"
+  }
+ ],
+ "planner": [
+  {
+   "skill": "parallel-grouping",
+   "script": "check-groups.js"
+  }
+ ],
+ "frontend-engineer": [
+  {
+   "skill": "wcag-22-checks",
+   "script": "html-check.js"
+  },
+  {
+   "skill": "frontend-security",
+   "script": "scan-unsafe.js"
+  },
+  {
+   "skill": "dependency-hygiene",
+   "script": "check-deps.js"
+  }
+ ],
+ "styling-a11y": [
+  {
+   "skill": "wcag-22-checks",
+   "script": "html-check.js"
+  }
+ ],
+ "api-engineer": [
+  {
+   "skill": "api-contract-first",
+   "script": "check-contract.js"
+  },
+  {
+   "skill": "dependency-hygiene",
+   "script": "check-deps.js"
+  }
+ ],
+ "database": [
+  {
+   "skill": "safe-migrations",
+   "script": "lint-migration.js"
+  }
+ ],
+ "auth-engineer": [
+  {
+   "skill": "permission-matrix-tests",
+   "script": "check-matrix.js"
+  }
+ ],
+ "test-engineer": [
+  {
+   "skill": "gherkin-to-playwright",
+   "script": "trace.js"
+  }
+ ],
+ "code-reviewer": [
+  {
+   "skill": "test-integrity",
+   "script": "test-diff.js"
+  }
+ ],
+ "security": [
+  {
+   "skill": "frontend-security",
+   "script": "scan-unsafe.js"
+  }
+ ],
+ "docs-writer": [
+  {
+   "skill": "api-reference-from-openapi",
+   "script": "gen-ref.js"
+  },
+  {
+   "skill": "changelog",
+   "script": "changelog.js"
+  }
+ ],
+ "token-optimizer": [
+  {
+   "skill": "manage-budget",
+   "script": "budget.js"
+  }
+ ]
+}

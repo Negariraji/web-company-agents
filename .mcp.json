@@ -1,0 +1,6 @@
+{
+  "_note": "Pin every version before use (a human fills <pinned-version>). Read-only database user, local database only. Token is a scoped per-task token, never a personal one.",
+  "mcpServers": {
+    "playwright": { "command": "npx", "args": ["@playwright/mcp@<pinned-version>", "--headless", "--allowed-origins", "http://localhost:3000"] }
+  }
+}
