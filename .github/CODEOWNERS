@@ -1,0 +1,9 @@
+specs/*/spec.md @product-owner
+specs/*/design.md @tech-lead
+specs/*/gates.yaml @product-owner @tech-lead
+api/openapi.yaml @tech-lead
+docs/security/** @security-owner
+db/migrations/** @tech-lead
+src/api/authz/** @security-owner
+src/api/auth/** @security-owner
+.github/** infra/** AGENTS.md .agents/** @tech-lead

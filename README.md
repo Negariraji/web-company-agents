@@ -1,0 +1,12 @@
+# Web Company agent team
+`.agents/agents/` 19 agent definitions, `.agents/skills/` 101 skills, `.agents/ownership.yaml`, `.agents/autonomy-policy.yaml`, `.agents/hooks/`, `AGENTS.md`, `docs/templates/`, `tools/check-gates.js`.
+Start: give the request to the `orchestrator` agent. See `docs/workflow.md`.
+
+## Proof that the skills really run
+- Skills carry scripts (`.agents/skills/*/scripts`). Agents run them with `node tools/run-skill.js <TASK-ID> <skill> <script> args`; this saves evidence in `project/evidence/`.
+- `tools/verify-evidence.js` and the `before-done` hook refuse "done" without evidence and a report.
+- `bash tools/selftest.sh` runs 43 checks on the demo project (`examples/001-demo-shop`), including building a site with `site-builder` and checking it.
+
+- `tools/verify-all.js` and `.github/workflows/gates.yml` check evidence in CI, so work cannot be marked done even if a hook did not run.
+
+- Book-aligned extras: `tools/rerun-evidence.js` (CI repeats the scripts, so a forged log fails), `tests/a11y` (axe), `lighthouserc.json`, `perf-budgets.json`, `.mcp.json` (pinned template), `docs/branch-protection.md`.

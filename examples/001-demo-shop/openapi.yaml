@@ -1,0 +1,18 @@
+openapi: 3.0.3
+info: { title: Shop API, version: 1.0.0 }
+paths:
+  /orders:
+    post:
+      summary: Place an order
+      x-authz: public
+      requestBody:
+        required: true
+      responses:
+        "201": { description: created }
+        "400": { description: invalid }
+    get:
+      summary: List orders
+      x-authz: admin-only
+      responses:
+        "200": { description: ok }
+        "403": { description: forbidden }

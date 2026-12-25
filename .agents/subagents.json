@@ -1,0 +1,308 @@
+{
+  "subagents": [
+    {
+      "name": "orchestrator",
+      "description": "Runs the web delivery workflow. Classifies requests, assigns tasks, runs parallel groups, enforces gates G1-G6 and budgets, reports status. Never writes application code.",
+      "definition_path": ".agents/agents/orchestrator.md",
+      "enable_write_tools": true,
+      "enable_subagent_tools": true,
+      "enable_mcp_tools": true,
+      "relevant_skills": [
+        "classify-work-item",
+        "intake-interview",
+        "dispatch-tasks",
+        "prepare-gate-packet",
+        "status-digest",
+        "manage-budget",
+        "escalate",
+        "change-control"
+      ]
+    },
+    {
+      "name": "requirements-analyst",
+      "description": "Turns a feature request into a spec that front-end and back-end agents can build and the Test Engineer can verify: stories, numbered requirements, acceptance criteria, non-functional targets.",
+      "definition_path": ".agents/agents/requirements-analyst.md",
+      "enable_write_tools": true,
+      "enable_subagent_tools": false,
+      "enable_mcp_tools": false,
+      "relevant_skills": [
+        "write-user-stories",
+        "write-ears-requirements",
+        "write-gherkin-acceptance",
+        "web-nfr-checklist",
+        "requirements-quality-check"
+      ]
+    },
+    {
+      "name": "ux-designer",
+      "description": "Designs user flows, wireframes, HTML prototypes and design tokens, including every screen state. Persian right-to-left layouts included.",
+      "definition_path": ".agents/agents/ux-designer.md",
+      "enable_write_tools": true,
+      "enable_subagent_tools": false,
+      "enable_mcp_tools": false,
+      "relevant_skills": [
+        "user-flow-mapping",
+        "screen-states",
+        "wireframe-to-html",
+        "design-tokens",
+        "microcopy",
+        "responsive-layout",
+        "rtl-persian-ui"
+      ]
+    },
+    {
+      "name": "web-architect",
+      "description": "Chooses rendering strategy, writes the API contract (OpenAPI), data model and ADRs before any code is written.",
+      "definition_path": ".agents/agents/web-architect.md",
+      "enable_write_tools": true,
+      "enable_subagent_tools": false,
+      "enable_mcp_tools": false,
+      "relevant_skills": [
+        "rendering-strategy",
+        "api-contract-first",
+        "data-modelling",
+        "write-adr",
+        "web-architecture-tradeoffs"
+      ]
+    },
+    {
+      "name": "planner",
+      "description": "Splits the approved design into small tasks with owners, dependencies and parallel groups; checks that tasks in one group never edit the same files.",
+      "definition_path": ".agents/agents/planner.md",
+      "enable_write_tools": true,
+      "enable_subagent_tools": false,
+      "enable_mcp_tools": false,
+      "relevant_skills": [
+        "task-decomposition",
+        "vertical-slicing",
+        "contract-first-ordering",
+        "parallel-grouping"
+      ]
+    },
+    {
+      "name": "frontend-engineer",
+      "description": "Builds pages and components for tasks owned by frontend-engineer. Handles routing, data fetching, client state, forms and component tests. For small Persian shop sites it builds the site with the site-builder skill.",
+      "definition_path": ".agents/agents/frontend-engineer.md",
+      "enable_write_tools": true,
+      "enable_subagent_tools": false,
+      "enable_mcp_tools": false,
+      "relevant_skills": [
+        "react-component-patterns",
+        "nextjs-app-router",
+        "data-fetching",
+        "forms-and-validation",
+        "client-state",
+        "frontend-security",
+        "tdd-loop",
+        "dependency-hygiene",
+        "site-builder"
+      ]
+    },
+    {
+      "name": "styling-a11y",
+      "description": "Owns the design system components, CSS and WCAG 2.2 AA conformance, keyboard navigation and responsive layout.",
+      "definition_path": ".agents/agents/styling-a11y.md",
+      "enable_write_tools": true,
+      "enable_subagent_tools": false,
+      "enable_mcp_tools": false,
+      "relevant_skills": [
+        "design-system-components",
+        "semantic-html",
+        "wcag-22-checks",
+        "keyboard-navigation",
+        "responsive-css",
+        "rtl-persian-ui"
+      ]
+    },
+    {
+      "name": "frontend-performance",
+      "description": "Keeps Core Web Vitals and bundle size inside budget: images, fonts, caching, code splitting.",
+      "definition_path": ".agents/agents/frontend-performance.md",
+      "enable_write_tools": true,
+      "enable_subagent_tools": false,
+      "enable_mcp_tools": false,
+      "relevant_skills": [
+        "core-web-vitals",
+        "bundle-budget",
+        "image-optimisation",
+        "font-loading",
+        "caching-strategy"
+      ]
+    },
+    {
+      "name": "api-engineer",
+      "description": "Implements REST endpoints from api/openapi.yaml for tasks owned by api-engineer.",
+      "definition_path": ".agents/agents/api-engineer.md",
+      "enable_write_tools": true,
+      "enable_subagent_tools": false,
+      "enable_mcp_tools": false,
+      "relevant_skills": [
+        "rest-api-design",
+        "input-validation",
+        "layered-backend",
+        "error-handling",
+        "observability-instrumentation",
+        "contract-testing",
+        "tdd-loop",
+        "dependency-hygiene",
+        "site-builder"
+      ]
+    },
+    {
+      "name": "database",
+      "description": "Designs schema, migrations, queries and indexes. Migrations are small, reversible and reviewed by a human.",
+      "definition_path": ".agents/agents/database.md",
+      "enable_write_tools": true,
+      "enable_subagent_tools": false,
+      "enable_mcp_tools": false,
+      "relevant_skills": [
+        "relational-modelling",
+        "db-constraints",
+        "safe-migrations",
+        "index-design",
+        "secure-db-access",
+        "synthetic-test-data",
+        "tdd-loop",
+        "dependency-hygiene"
+      ]
+    },
+    {
+      "name": "auth-engineer",
+      "description": "Implements login, sessions, roles and permission checks. Default deny.",
+      "definition_path": ".agents/agents/auth-engineer.md",
+      "enable_write_tools": true,
+      "enable_subagent_tools": false,
+      "enable_mcp_tools": false,
+      "relevant_skills": [
+        "oidc-login",
+        "secure-sessions",
+        "authz-policies",
+        "permission-matrix-tests",
+        "csrf-protection",
+        "tdd-loop",
+        "dependency-hygiene"
+      ]
+    },
+    {
+      "name": "integrations",
+      "description": "Connects payments, webhooks, email and background jobs safely. Idempotent, signed, retried.",
+      "definition_path": ".agents/agents/integrations.md",
+      "enable_write_tools": true,
+      "enable_subagent_tools": false,
+      "enable_mcp_tools": false,
+      "relevant_skills": [
+        "stripe-checkout",
+        "webhook-security",
+        "idempotency",
+        "background-jobs",
+        "transactional-email",
+        "tdd-loop",
+        "dependency-hygiene"
+      ]
+    },
+    {
+      "name": "test-engineer",
+      "description": "Writes unit, integration and end-to-end tests from the acceptance criteria and proves each test fails first.",
+      "definition_path": ".agents/agents/test-engineer.md",
+      "enable_write_tools": true,
+      "enable_subagent_tools": false,
+      "enable_mcp_tools": false,
+      "relevant_skills": [
+        "web-test-pyramid",
+        "gherkin-to-playwright",
+        "resilient-locators",
+        "test-data-seeding",
+        "fail-first-proof",
+        "mutation-testing"
+      ]
+    },
+    {
+      "name": "code-reviewer",
+      "description": "Reviews every change against its task. Read-only; never edits code.",
+      "definition_path": ".agents/agents/code-reviewer.md",
+      "enable_write_tools": false,
+      "enable_subagent_tools": false,
+      "enable_mcp_tools": false,
+      "relevant_skills": [
+        "review-checklist",
+        "spec-conformance",
+        "test-integrity",
+        "frontend-review",
+        "backend-review"
+      ]
+    },
+    {
+      "name": "security",
+      "description": "Threat models, OWASP review, dependency risk and scanner triage. Writes reports; does not change application code.",
+      "definition_path": ".agents/agents/security.md",
+      "enable_write_tools": true,
+      "enable_subagent_tools": false,
+      "enable_mcp_tools": false,
+      "relevant_skills": [
+        "threat-model-stride",
+        "owasp-top10-2025",
+        "frontend-security",
+        "dependency-risk",
+        "triage-findings"
+      ]
+    },
+    {
+      "name": "devops",
+      "description": "Owns CI/CD, containers, environments and releases. Production deploys always need human approval.",
+      "definition_path": ".agents/agents/devops.md",
+      "enable_write_tools": true,
+      "enable_subagent_tools": false,
+      "enable_mcp_tools": false,
+      "relevant_skills": [
+        "ci-pipeline",
+        "docker-node",
+        "preview-environments",
+        "feature-flags",
+        "safe-release",
+        "supply-chain-ci"
+      ]
+    },
+    {
+      "name": "sre",
+      "description": "Defines monitoring, alerts, runbooks and incident reports after release.",
+      "definition_path": ".agents/agents/sre.md",
+      "enable_write_tools": true,
+      "enable_subagent_tools": false,
+      "enable_mcp_tools": false,
+      "relevant_skills": [
+        "opentelemetry-web",
+        "real-user-monitoring",
+        "slo-and-alerts",
+        "log-triage",
+        "incident-report"
+      ]
+    },
+    {
+      "name": "docs-writer",
+      "description": "Keeps README, developer docs, API reference and help content true to the code.",
+      "definition_path": ".agents/agents/docs-writer.md",
+      "enable_write_tools": true,
+      "enable_subagent_tools": false,
+      "enable_mcp_tools": false,
+      "relevant_skills": [
+        "docs-types",
+        "api-reference-from-openapi",
+        "changelog",
+        "plain-language-help",
+        "change-control"
+      ]
+    },
+    {
+      "name": "token-optimizer",
+      "description": "Keeps token and cost use low without cutting quality: right-sized context, cached prompts, fewer retries. Reports usage per task.",
+      "definition_path": ".agents/agents/token-optimizer.md",
+      "enable_write_tools": true,
+      "enable_subagent_tools": false,
+      "enable_mcp_tools": false,
+      "relevant_skills": [
+        "token-optimizer",
+        "manage-budget"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(**)",
+      "Bash(npm test:*)",
+      "Bash(npm run check)",
+      "Bash(git diff:*)",
+      "Bash(node .agents/skills/site-builder/scripts/build-site.js:*)"
+    ],
+    "ask": [
+      "Bash(npm install:*)",
+      "Edit(db/migrations/**)",
+      "Bash(git push:*)"
+    ],
+    "deny": [
+      "Read(.env*)",
+      "Bash(curl:*)",
+      "Bash(rm -rf:*)",
+      "Bash(*--force*)"
+    ]
+  }
+}

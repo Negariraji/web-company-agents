@@ -1,0 +1,5 @@
+critical_if_touches: ["src/api/auth/**", "src/api/authz/**", "src/api/payments/**", "integrations/**", "db/migrations/**"]
+critical_if_keywords: [login, password, payment, refund, permission, role, personal data, gateway, checkout]
+express_if: { max_files: 3, only_paths: ["src/web/**/*.css", "content/**", "**/*.md"] }
+feature_if: { new_route: true }   # new page or new API endpoint
+default: standard

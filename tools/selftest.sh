@@ -1,0 +1,77 @@
+#!/usr/bin/env bash
+# Proves that the skill scripts, the evidence wrapper and the gate checks really work, on the demo project.
+# bash tools/selftest.sh      (needs node and git; runs in a temporary copy, changes nothing here)
+set -u
+SRC="$(cd "$(dirname "$0")/.." && pwd)"; T="$(mktemp -d)"; cp -r "$SRC/." "$T/"; cd "$T"; rm -rf project/evidence
+git init -q -b main . >/dev/null 2>&1; git config user.email t@t; git config user.name t
+D=examples/001-demo-shop; S=specs/001-demo; mkdir -p $S api db/migrations docs/security tests/e2e src/api/routes src/web/app/checkout docs/status
+cp $D/spec.md $D/tasks.md $D/gates.yaml $S/; cp $D/openapi.yaml api/; cp $D/0001_orders.sql db/migrations/; cp $D/matrix.md docs/security/permission-matrix.md; cp $D/orders.spec.ts tests/e2e/
+git add -A >/dev/null; git commit -qm base; git update-ref refs/remotes/origin/main HEAD
+pass=0; fail=0
+ok(){ if [ "$1" = "$2" ]; then pass=$((pass+1)); echo "PASS  $3"; else fail=$((fail+1)); echo "FAIL  $3 (expected exit $1, got $2)"; fi; }
+run(){ exp=$1; shift; "$@" >/tmp/st.out 2>&1; ok $exp $? "$*"; }
+R="node tools/run-skill.js"
+export AGENT=requirements-analyst
+run 0 $R T-001-00 requirements-quality-check check-spec.js $S/spec.md
+run 0 $R T-001-00 classify-work-item classify.js --text "add a payment gateway" src/api/payments/x.ts
+grep -q '"lane": "critical"' /tmp/st.out; ok 0 $? "payments request is classified critical"
+run 0 $R T-001-00 classify-work-item classify.js --text "change footer text" content/footer.md
+grep -q '"lane": "express"' /tmp/st.out; ok 0 $? "footer text is express"
+run 0 $R T-001-00 parallel-grouping check-groups.js $S/tasks.md
+run 0 $R T-001-02 api-contract-first check-contract.js api/openapi.yaml
+run 0 $R T-001-01 safe-migrations lint-migration.js db/migrations/0001_orders.sql
+run 0 $R T-001-03 permission-matrix-tests check-matrix.js docs/security/permission-matrix.md
+run 0 $R T-001-05 gherkin-to-playwright trace.js $S/spec.md tests
+run 0 node .agents/skills/dispatch-tasks/scripts/next-tasks.js $S
+grep -q "T-001-02" /tmp/st.out && ! grep -q "T-001-03" /tmp/st.out; ok 0 $? "only ready tasks are dispatched (T-001-02 yes, T-001-03 no)"
+run 0 node .agents/skills/status-digest/scripts/digest.js $S
+run 1 node .agents/skills/prepare-gate-packet/scripts/make-packet.js G5 $S
+run 0 node .agents/skills/api-reference-from-openapi/scripts/gen-ref.js api/openapi.yaml docs/dev/api-reference.md
+run 0 node .agents/skills/manage-budget/scripts/budget.js init 35
+run 0 node .agents/skills/manage-budget/scripts/budget.js record T-001-03 1
+run 0 node .agents/skills/manage-budget/scripts/budget.js check T-001-03
+run 0 node .agents/skills/design-tokens/scripts/contrast.js "#222222" "#ffffff"
+run 1 node .agents/skills/design-tokens/scripts/contrast.js "#999999" "#ffffff"
+echo "--- negative tests (the scripts must catch bad work)"
+cp $S/spec.md /tmp/spec.bak; sed -i 's/Scenario: Visitor is denied the order list/Scenario: x/; s/@REQ-001-03//' $S/spec.md
+run 1 node .agents/skills/requirements-quality-check/scripts/check-spec.js $S/spec.md
+sed -i 's/shall store the order/shall quickly store the order/' /tmp/spec.bak; run 1 node .agents/skills/requirements-quality-check/scripts/check-spec.js /tmp/spec.bak
+sed -i 's/x-authz: public//' api/openapi.yaml; run 1 node .agents/skills/api-contract-first/scripts/check-contract.js api/openapi.yaml
+printf -- '-- UP\nALTER TABLE orders DROP COLUMN phone;\n' > /tmp/bad.sql; run 1 node .agents/skills/safe-migrations/scripts/lint-migration.js /tmp/bad.sql
+sed -i 's/| deny | deny | allow/| deny | | allow/' docs/security/permission-matrix.md; run 1 node .agents/skills/permission-matrix-tests/scripts/check-matrix.js docs/security/permission-matrix.md
+sed -i 's/T-001-02 | todo/T-001-02 | todo/; s#src/web/app/checkout/page.tsx#src/api/routes/orders.ts#' $S/tasks.md; run 1 node .agents/skills/parallel-grouping/scripts/check-groups.js $S/tasks.md
+printf 'el.innerHTML = userText;\nlocalStorage.setItem("token", t);\n' > src/web/bad.js; run 1 node .agents/skills/frontend-security/scripts/scan-unsafe.js src
+printf '<html><body><img src=a.png><input name=q></body></html>' > /tmp/bad.html; run 1 node .agents/skills/wcag-22-checks/scripts/html-check.js /tmp/bad.html
+sed -i 's/test("REQ-001-02/test.skip("REQ-001-02/; s/expect(3).toBe(3)/expect(true).toBe(true)/' tests/e2e/orders.spec.ts; run 1 node .agents/skills/test-integrity/scripts/test-diff.js HEAD
+git checkout -q tests/e2e/orders.spec.ts; rm -f src/web/bad.js
+echo "--- evidence enforcement"
+rm -rf project/evidence; mkdir -p docs/status; : > docs/status/reports.md
+run 2 node tools/verify-evidence.js database T-001-01
+$R T-001-01 safe-migrations lint-migration.js db/migrations/0001_orders.sql >/dev/null 2>&1
+run 2 node tools/verify-evidence.js database T-001-01
+printf '### database - T-001-01 - 2026-12-22\n- Work done: orders migration\n- Problems: none\n- Skills run: safe-migrations/lint-migration.js (project/evidence/T-001-01/safe-migrations__lint-migration.js.txt)\n' >> docs/status/reports.md
+run 0 node tools/verify-evidence.js database T-001-01
+echo "tampered" >> project/evidence/T-001-01/safe-migrations__lint-migration.js.txt
+run 2 node tools/verify-evidence.js database T-001-01
+echo "--- end-to-end: agent writes site.json -> skill script builds -> evidence checks"
+mkdir -p project; cp $D/site.json project/site.json
+export AGENT=frontend-engineer
+run 0 $R T-001-04 site-builder build-site.js project/site.json project/out
+test -f project/out/public/index.html && test -f project/out/server.js; ok 0 $? "site and back end files were generated"
+run 0 $R T-001-04 frontend-security scan-unsafe.js project/out/public
+run 0 $R T-001-04 wcag-22-checks html-check.js project/out/public --rtl
+export AGENT=requirements-analyst
+echo "--- independent check (CI): merged task without report must fail"
+export AGENT=database
+run 1 node tools/verify-all.js $(dirname $S)
+
+echo "--- CI re-run: a forged or outdated log must be caught"
+run 0 node tools/rerun-evidence.js $(dirname $S)
+printf -- '-- UP\nALTER TABLE orders DROP COLUMN phone;\n' >> db/migrations/0001_orders.sql
+run 1 node tools/rerun-evidence.js $(dirname $S)
+git checkout -q db/migrations/0001_orders.sql
+echo "--- ownership and gates"
+run 0 node .agents/hooks/check-ownership.js frontend-engineer src/web/app/x.tsx
+run 2 node .agents/hooks/check-ownership.js frontend-engineer src/api/routes/orders.ts
+printf 'G1: null\nG2: null\nG3: null\n' > $S/gates.yaml; run 1 node .agents/skills/dispatch-tasks/scripts/next-tasks.js $S
+echo; echo "passed $pass, failed $fail"; rm -rf "$T"; [ $fail -eq 0 ]
