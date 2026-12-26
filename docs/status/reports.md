@@ -1,2 +1,28 @@
 # Agent reports
 Newest last. Format: docs/templates/agent-report.md
+### requirements-analyst - spec 001 - 2026-12-26 06:50
+- Work done: wrote specs/001-online-ordering/spec.md (5 requirements in EARS form, 5 Gherkin scenarios, each tagged with its REQ id).
+- Problems: none. The check script passed on the first run.
+- Access or permission asked: none needed. gates.yaml was not touched (human only).
+- Skills run: requirements-quality-check/check-spec.js -> project/evidence/T-001-00/requirements-quality-check__check-spec.js.txt (exit 0)
+- Not verified: that the requirements match what the real client wants; payment, Torob Pay and Enamad are out of scope until the client has merchant accounts.
+
+### web-architect - design 001 - 2026-12-26 06:52
+- Work done: wrote specs/001-online-ordering/design.md: generated single-page site, two API operations with their access policy, JSON files instead of a database, threats and ADR-001.
+- Problems: the API is defined by the bundled back end, so no separate api/openapi.yaml is written; the design lists the operations and their access policy instead.
+- Access or permission asked: none.
+- Not verified: the back end was not load tested; the rate limit is per process in memory.
+
+### planner - tasks 001 - 2026-12-26 06:55
+- Work done: wrote specs/001-online-ordering/tasks.md: 5 tasks in 3 groups (A, B, C). No two tasks in a group share a file.
+- Problems: none.
+- Access or permission asked: none.
+- Skills run: parallel-grouping/check-groups.js -> project/evidence/T-001-00/parallel-grouping__check-groups.js.txt (exit 0)
+- Not verified: effort estimates were not made.
+
+### orchestrator - lane and gate packets 001 - 2026-12-26 06:58
+- Work done: classified the work: lane critical (tag pii: phone numbers). Generated the G1 gate packet (docs/gates/001-G1-requirements.md). Packets for G2 and G3 were refused by the script because the earlier gates are not approved, as intended.
+- Problems: none.
+- Access or permission asked: asked the human to approve G1, then G2, then G3 by editing specs/001-online-ordering/gates.yaml. No code is written before G3 (tools/check-gates.js enforces this).
+- Skills run: classify-work-item/classify.js -> project/evidence/T-001-00/classify-work-item__classify.js.txt (exit 0)
+- Not verified: lane was decided by keyword rules; a human may overrule it.

@@ -1,0 +1,8 @@
+$ node .agents/skills/parallel-grouping/scripts/check-groups.js specs/001-online-ordering/tasks.md
+exit: 0
+--- stdout
+tasks: 5
+OK
+
+--- stderr
+

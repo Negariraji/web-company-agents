@@ -1,0 +1,8 @@
+$ node .agents/skills/requirements-quality-check/scripts/check-spec.js specs/001-online-ordering/spec.md
+exit: 0
+--- stdout
+requirements: 5, scenarios: 5, tagged: 5
+OK
+
+--- stderr
+
