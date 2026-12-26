@@ -21,6 +21,8 @@ const w = (f, t) => fs.writeFileSync(path.join(app, f), t);
 w("package.json", JSON.stringify({ name: "site-app", private: true, type: "module", scripts: { build: "vite build" }, dependencies: { react: "18.3.1", "react-dom": "18.3.1" }, devDependencies: { vite: "5.4.11", "@vitejs/plugin-react": "4.3.4" } }, null, 2));
 w("vite.config.js", 'import { defineConfig } from "vite";\nimport react from "@vitejs/plugin-react";\nexport default defineConfig({ plugins: [react()], build: { outDir: "../public", emptyOutDir: true, assetsDir: "assets" } });\n');
 w("index.html", `<!doctype html>\n<html lang="fa" dir="rtl">\n<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${data.brand.replace(/[<&>"]/g, "")}</title><meta name="description" content="${(data.heroText || data.hero).replace(/[<&>"]/g, "").slice(0, 150)}"></head>\n<body><div id="root"></div><script type="module" src="/src/main.jsx"></script></body>\n</html>\n`);
+// Persian font bundled with the site (SIL OFL 1.1 allows it); no request to Google Fonts
+for (const f of ["Vazirmatn.woff2", "OFL.txt"]) { const d = path.join(out, "app/public/assets/fonts", f); fs.mkdirSync(path.dirname(d), { recursive: true }); fs.copyFileSync(path.join(__dirname, "../../site-builder/assets/fonts", f), d); }
 w("src/site.json", JSON.stringify(data, null, 1));
 w("src/main.jsx", 'import { createRoot } from "react-dom/client";\nimport App from "./App.jsx";\nimport "./styles.css";\ncreateRoot(document.getElementById("root")).render(<App />);\n');
 const hasRB = preset !== "none";
@@ -71,7 +73,8 @@ export default function App() {
   </>);
 }
 `);
-w("src/styles.css", `:root{--bg:#faf8f4;--ink:#1f1c19;--muted:#57514a;--acc:${acc};--line:#ddd6ca}
+w("src/styles.css", `@font-face{font-family:"Vazirmatn";src:url("/assets/fonts/Vazirmatn.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{--bg:#faf8f4;--ink:#1f1c19;--muted:#57514a;--acc:${acc};--line:#ddd6ca}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 Vazirmatn,Tahoma,"Segoe UI",sans-serif}
 .skip{position:absolute;inset-inline-start:8px;top:-60px;background:#fff;padding:8px 12px;border:2px solid var(--ink);z-index:9}.skip:focus{top:8px}
 .bar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:14px 24px;border-bottom:1px solid var(--line)}

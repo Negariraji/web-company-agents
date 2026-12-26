@@ -118,7 +118,11 @@ test -f /tmp/rsb/app/src/App.jsx && test -f /tmp/rsb/server.js; ok 0 $? "react a
 run 2 node $RS/build-react-site.js $D/site.json /tmp/rsb2 --preset nope
 node $RS/apply-preset.js /tmp/rsb/app shop >/tmp/st.out 2>&1; c=$?; [ $c = 3 ] || [ $c = 5 ]; ok 0 $? "apply-preset refuses cleanly (3 = unapproved deps, 5 = registry unreachable)"
 test ! -d /tmp/rsb/app/node_modules; ok 0 $? "nothing was installed when the registry is unreachable"
+test -s /tmp/rsb/app/public/assets/fonts/Vazirmatn.woff2 && grep -q "assets/fonts/Vazirmatn.woff2" /tmp/rsb/app/src/styles.css; ok 0 $? "react app bundles the Persian font (no Google Fonts request)"
+run 0 node .agents/skills/site-builder/scripts/build-site.js $D/site.json /tmp/fnt
+test -s /tmp/fnt/public/assets/fonts/Vazirmatn.woff2 && test -s /tmp/fnt/public/assets/fonts/OFL.txt && ! grep -q "googleapis.com/css2?family=Vazirmatn" /tmp/fnt/public/index.html && grep -q "assets/fonts/Vazirmatn.woff2" /tmp/fnt/public/index.html; ok 0 $? "html site serves Vazirmatn from its own files"
 rm -rf /tmp/rsb /tmp/rsb2
+rm -rf /tmp/fnt
 echo "--- backend security (real server, real requests)"
 run 0 node tools/backend-security-test.js
 echo "--- ownership and gates"
