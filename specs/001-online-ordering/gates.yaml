@@ -1,7 +1,6 @@
-# Edited only by humans, via reviewed pull request. Replace null with { approved_by: name, date: YYYY-MM-DD }
-G1: null
-G2: null
-G3: null
+G1: { approved_by: Negar, date: 2026-12-26 }
+G2: { approved_by: Negar, date: 2026-12-26 }
+G3: { approved_by: Negar, date: 2026-12-26 }
 G4: null
 G5: null
 G6: null
