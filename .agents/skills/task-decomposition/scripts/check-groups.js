@@ -1,23 +1,31 @@
 #!/usr/bin/env node
-// parallel-grouping / task-decomposition: node check-groups.js specs/NNN/tasks.md
-// Table: | ID | Task | Owner agent | Depends on | Group | Files | Status |
+// task-decomposition / parallel-grouping plan checker (book 8.10): node check-groups.js specs/NNN/tasks.md
+// Rules: every Must requirement is covered by a task; dependencies exist and have no cycle; a task never depends on a task in the same or a later group;
+// there is an end-to-end test task and an integration task; tasks of one group never edit the same file; owners may only write their own paths (ownership.yaml).
+// Tables in the older format (Files column, no Risk column) are checked too, but rules 1 and the integration part of 4 are only warnings for them.
 const fs = require("fs"), path = require("path");
+const { loadBoard } = require(path.resolve(__dirname, "../../../../tools/orchestrator/board"));
 const f = process.argv[2]; if (!f || !fs.existsSync(f)) { console.error("usage: check-groups.js <tasks.md>"); process.exit(2); }
-const rows = fs.readFileSync(f, "utf8").split("\n").map(l => l.split("|").map(s => s.trim())).filter(c => /^T-\d+-\d+$/.test(c[1] || "")).map(c => ({ id: c[1], title: c[2], owner: c[3], deps: /^(none|-|)$/i.test(c[4]) ? [] : c[4].split(/[,\s]+/).filter(Boolean), group: c[5], files: c[6].split(/[,\s]+/).filter(x => x && x !== "-"), status: c[7] }));
+const tasks = loadBoard(f), out = [], warn = [], legacy = tasks.some(t => t.legacy), flag = m => (legacy ? warn : out).push(m);
+if (!tasks.length) out.push("no task rows found");
+const sp = path.join(path.dirname(f), "spec.md"), taskText = fs.readFileSync(f, "utf8");
+if (fs.existsSync(sp)) for (const m of fs.readFileSync(sp, "utf8").matchAll(/(REQ-\d+-\d+)[^\n]*\|\s*Must/g)) if (!taskText.includes(m[1])) flag(`${m[1]} is not covered by any task (mention its id in the task details)`);
+const ids = new Set(tasks.map(t => t.id));
+for (const t of tasks) for (const d of t.dependsOn) if (!ids.has(d)) out.push(`${t.id} depends on unknown ${d}`);
+const visiting = new Set(), done = new Set();
+const visit = id => { if (done.has(id)) return; if (visiting.has(id)) { out.push(`cycle at ${id}`); return; } visiting.add(id); (tasks.find(t => t.id === id) || { dependsOn: [] }).dependsOn.forEach(visit); visiting.delete(id); done.add(id); };
+tasks.forEach(t => visit(t.id));
+for (const t of tasks) for (const d of t.dependsOn) { const p = tasks.find(x => x.id === d); if (p && p.group >= t.group) out.push(`${t.id} (group ${t.group}) depends on ${d} (group ${p.group}); a dependency must be in an earlier group`); }
+if (!tasks.some(t => t.owner === "test-engineer")) out.push("no end-to-end test task (owner test-engineer)");
+if (!tasks.some(t => /connect|integrat/i.test(t.title))) flag("no integration task (a title with connect or integrate)");
 const own = path.resolve(__dirname, "../../../ownership.yaml");
 const owners = fs.existsSync(own) ? fs.readFileSync(own, "utf8").split("\n").map(l => l.match(/^(\S.*?): \[(.*)\]/)).filter(Boolean).map(m => ({ g: m[1], a: m[2].split(",").map(s => s.trim()) })) : [];
 const rx = g => new RegExp("^" + g.replace(/[.+^${}()|[\]\\]/g, "\\$&").replace(/\*\*/g, "\u0000").replace(/\*/g, "[^/]*").replace(/\u0000/g, ".*") + "$");
-const out = [], ids = new Set(rows.map(r => r.id));
-if (!rows.length) out.push("no task rows found");
-for (const r of rows) {
-  if (!r.files.length) out.push(`${r.id}: no files listed`);
-  for (const d of r.deps) if (!ids.has(d)) out.push(`${r.id}: depends on unknown ${d}`);
-  if (owners.length) for (const fl of r.files) if (!owners.some(o => o.a.includes(r.owner) && (rx(o.g).test(fl) || o.g === fl))) out.push(`${r.id}: ${r.owner} may not write ${fl} (ownership.yaml)`);
+for (const t of tasks) {
+  if (!t.files.length) out.push(`${t.id}: no files listed (add a line "${t.id} Files: path, path" under Task details)`);
+  if (owners.length) for (const fl of t.files) if (!owners.some(o => o.a.includes(t.owner) && (rx(o.g).test(fl) || o.g === fl))) out.push(`${t.id}: ${t.owner} may not write ${fl} (ownership.yaml)`);
 }
-const seen = {}, visit = (id, st = []) => { if (st.includes(id)) { out.push("dependency cycle: " + [...st, id].join(" > ")); return; } if (seen[id]) return; seen[id] = 1; const r = rows.find(x => x.id === id); (r ? r.deps : []).forEach(d => visit(d, [...st, id])); };
-rows.forEach(r => visit(r.id));
-const order = { A: 0, B: 1, C: 2 };
-for (const r of rows) for (const d of r.deps) { const p = rows.find(x => x.id === d); if (p && order[p.group] > order[r.group]) out.push(`${r.id} (group ${r.group}) depends on later group ${p.group} (${d})`); }
-for (const g of ["A", "B", "C"]) { const m = {}; for (const r of rows.filter(x => x.group === g)) for (const fl of r.files) (m[fl] = m[fl] || []).push(r.id); for (const [fl, t] of Object.entries(m)) if (t.length > 1) out.push(`group ${g}: ${t.join(" and ")} both edit ${fl}`); }
-console.log(`tasks: ${rows.length}`);
+for (const g of [...new Set(tasks.map(t => t.group))]) { const m = {}; for (const t of tasks.filter(x => x.group === g)) for (const fl of t.files) (m[fl] = m[fl] || []).push(t.id); for (const [fl, ts] of Object.entries(m)) if (ts.length > 1) out.push(`group ${g}: ${ts.join(" and ")} both edit ${fl}`); }
+console.log(`tasks: ${tasks.length}${legacy ? " (older table format)" : ""}`);
+if (warn.length) console.log("warnings:\n" + warn.join("\n"));
 if (out.length) { console.error(out.join("\n")); process.exit(1); } console.log("OK");

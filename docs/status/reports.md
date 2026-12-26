@@ -69,3 +69,10 @@ Newest last. Format: docs/templates/agent-report.md
 - Access or permission asked: none. I did not change any code (reviewer role).
 - Skills run: test-integrity/test-diff.js -> project/evidence/T-001-03/test-integrity__test-diff.js.txt (exit 0)
 - Not verified: the visual design was not judged.
+
+### orchestrator - program and plan checker - 2026-12-26 20:10
+- Work done: added the book's orchestrator as a program (tools/orchestrator: board, runtime adapter, human notifications, run.js with gate check, parallel limit 3, 3 attempts, budget, independent reviewer, human review for risk tags). Switched all scripts that read tasks.md to one shared loader. Upgraded the plan checker to the book's rules (8.10): every Must requirement covered, no cycles, dependency in an earlier group, an end-to-end task, an integration task. The task table now uses the book's columns (Risk) and the Files list moved to "Task details".
+- Problems: the new checker finds that the plan of feature 001 (older table format) has no integration task and does not mention requirement ids in its tasks. It is reported as warnings, not errors, because the plan was approved at G3 before this rule existed. A new spec must pass the strict rules.
+- Access or permission asked: none. Changing the approved plan of 001 would need a new G3 approval; I did not change it.
+- Skills run: parallel-grouping/check-groups.js (exit 0, 6 warnings); selftest 59 of 59 passed, including 12 orchestrator checks (refuses before G3, dry run starts nothing, risky task waits for a human, 3 failed attempts block a task, a "done" without evidence is not accepted, unknown dependency stops the run).
+- Not verified: the orchestrator was tested with a demo runner, not with a real AI agent tool; the AGENT_RUNNER examples in agent-runtime.js must be adapted to your tool's command line.

@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // status-digest: node digest.js specs/NNN  -> docs/status/YYYY-MM-DD.md (blocked and failed first)
 const fs = require("fs"), path = require("path");
+const { loadBoard } = require(require("path").resolve(__dirname, "../../../../tools/orchestrator/board"));
 const dir = process.argv[2]; if (!dir) { console.error("usage: digest.js specs/NNN"); process.exit(2); }
-const rows = fs.readFileSync(path.join(dir, "tasks.md"), "utf8").split("\n").map(l => l.split("|").map(s => s.trim())).filter(c => /^T-\d+-\d+$/.test(c[1] || "")).map(c => ({ id: c[1], title: c[2], owner: c[3], status: c[7] }));
+const rows = loadBoard(path.join(dir, "tasks.md"));
 const by = s => rows.filter(r => r.status === s), fmt = a => a.map(r => `${r.id} ${r.title} (${r.owner})`).join("; ") || "none";
 const gy = path.join(dir, "gates.yaml"), gt = fs.existsSync(gy) ? fs.readFileSync(gy, "utf8") : "";
 const next = ["G1", "G2", "G3", "G4", "G5", "G6"].find(g => !new RegExp("^" + g + ":\\s*\\{", "m").test(gt)) || "all approved";

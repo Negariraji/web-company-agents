@@ -70,6 +70,31 @@ run 0 node tools/rerun-evidence.js $(dirname $S)
 printf -- '-- UP\nALTER TABLE orders DROP COLUMN phone;\n' >> db/migrations/0001_orders.sql
 run 1 node tools/rerun-evidence.js $(dirname $S)
 git checkout -q db/migrations/0001_orders.sql
+echo "--- orchestrator (book 2.9)"
+O="node tools/orchestrator/run.js"; mkdir -p specs/002-demo; cp $D/tasks-book.md specs/002-demo/tasks.md; B=specs/002-demo
+printf 'G1: null\nG2: null\nG3: null\n' > $B/gates.yaml
+run 1 $O $B
+grep -q "G3" /tmp/st.out; ok 0 $? "orchestrator refuses to start before G3"
+printf 'G1: {a: x}\nG2: {a: x}\nG3: {a: x}\n' > $B/gates.yaml
+run 0 node .agents/skills/parallel-grouping/scripts/check-groups.js $B/tasks.md
+run 0 $O $B
+test -f project/dispatch/T-002-01__web-architect.md; ok 0 $? "dry run writes a brief and starts nothing"
+grep -q "| T-002-01 | Write the contract for the waitlist | web-architect | none | A | none | todo |" $B/tasks.md; ok 0 $? "dry run leaves the board unchanged"
+export AGENT_RUNNER="bash tools/orchestrator/examples/fake-runner.sh {agent} {task}"
+run 0 $O $B --no-verify --auto-merge
+grep -q "T-002-02.*pii | in_review" $B/tasks.md; ok 0 $? "task with risk tag pii is not merged by the orchestrator (waits for a human)"
+grep -q "T-002-04.*todo" $B/tasks.md; ok 0 $? "task depending on an unmerged task does not run"
+grep -q "T-002-01.*merged" $B/tasks.md; ok 0 $? "safe task was merged after independent review"
+grep -q "Please review T-002-02" docs/status/notifications.md; ok 0 $? "human was notified about the risky task"
+cp $D/tasks-book.md $B/tasks.md; export AGENT_RUNNER="bash -c 'exit 1'"
+run 1 $O $B --no-verify
+grep -q "T-002-01.*blocked" $B/tasks.md; ok 0 $? "task is blocked after 3 failed attempts"
+cp $D/tasks-book.md $B/tasks.md; export AGENT_RUNNER="bash tools/orchestrator/examples/fake-runner.sh {agent} {task}"
+run 1 $O $B
+grep -q "T-002-01.*blocked" $B/tasks.md; ok 0 $? "agent that says done without evidence is not accepted"
+cp $D/tasks-book.md $B/tasks.md; sed -i 's/| T-002-01 | none |/| T-002-01 | T-099-01 |/; s/| web-architect | none |/| web-architect | T-099-01 |/' $B/tasks.md
+run 1 $O $B
+unset AGENT_RUNNER; rm -rf specs/002-demo project/dispatch docs/status/notifications.md
 echo "--- ownership and gates"
 run 0 node .agents/hooks/check-ownership.js frontend-engineer src/web/app/x.tsx
 run 2 node .agents/hooks/check-ownership.js frontend-engineer src/api/routes/orders.ts
