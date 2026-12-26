@@ -33,3 +33,11 @@ Newest last. Format: docs/templates/agent-report.md
 - Access or permission asked: none. api/openapi.yaml is a CODEOWNERS file, so a human reviews it in this pull request.
 - Skills run: api-contract-first/check-contract.js -> project/evidence/T-001-00/api-contract-first__check-contract.js.txt (exit 0)
 - Not verified: that the responses listed match every error path of the back end.
+
+### frontend-engineer - T-001-01, T-001-02 - 2026-12-26 15:20
+- Work done: wrote project/site.json (template soft, pages shop/about/contact, features cart and search, four sample products with "[قیمت]" as price because no real prices exist) and built the site and back end with the site-builder skill into project/out. I did not hand-edit any generated file.
+- Problems: the first build failed the accessibility check ("empty <a>", the logo link). Cause: build-site.js read only the Persian key "نام برند" while SKILL.md told agents to write info.brand, so the brand was empty without any error. Fixed the skill script (accepts both keys, stops with an error if the brand is missing) and corrected SKILL.md; rebuilt; all checks pass now. The failed first run stays in project/evidence/log.jsonl as history.
+- Access or permission asked: none. No new dependency (0 dependencies).
+- Skills run: site-builder/build-site.js (exit 0); wcag-22-checks/html-check.js (exit 0); frontend-security/scan-unsafe.js (exit 0); dependency-hygiene/check-deps.js (exit 0) -> project/evidence/T-001-02/*.txt and T-001-01/*.txt
+- Problems (found later by the real-browser axe test in CI, which the static check had missed): (1) accent names such as "سبز" were never converted to a colour, so buttons lost their background (white on hero colour, contrast 2.19); (2) the scroll fade-in started at opacity .15 and the marquee used opacity .35, both below 4.5:1; (3) on the night template the green accent was too dark for dark text. Fixed in build-site.js: names map to colours (lighter ones for night), the fade only moves the element, the marquee is aria-hidden with opacity .85. Checked with axe in Chrome on all four templates at 1280 px (and night at 375 px): zero violations.
+- Not verified: manual keyboard and screen-reader test (human checkpoint, book 10.8); sample texts and prices must be replaced by the client's own.

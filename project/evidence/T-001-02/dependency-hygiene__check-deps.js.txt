@@ -1,0 +1,7 @@
+$ node .agents/skills/dependency-hygiene/scripts/check-deps.js project/out/package.json
+exit: 0
+--- stdout
+OK: 0 dependencies, all approved and pinned
+
+--- stderr
+

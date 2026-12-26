@@ -1,0 +1,7 @@
+$ node .agents/skills/frontend-security/scripts/scan-unsafe.js project/out/public
+exit: 0
+--- stdout
+OK: no unsafe patterns found
+
+--- stderr
+

@@ -1,0 +1,7 @@
+$ node .agents/skills/site-builder/scripts/build-site.js project/site.json project/out
+exit: 0
+--- stdout
+ساخته شد: project/out
+
+--- stderr
+

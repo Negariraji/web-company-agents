@@ -4,10 +4,12 @@ const fs=require("fs"),path=require("path");
 const [,, inp, out="out"]=process.argv;
 if(!inp){console.error("استفاده: node build-site.js site.json [خروجی]");process.exit(1)}
 const S=Object.assign({tpl:"soft",info:{},img:{},pimg:{},blocks:[],accent:"",opt:{pages:["shop","about","contact"],feats:["cart","search"],custom:[],data:{}},products:[],out:{}},JSON.parse(fs.readFileSync(inp,"utf8")));
+S.info["نام برند"]=S.info["نام برند"]||S.info.brand||"";S.info["راه تماس"]=S.info["راه تماس"]||S.info.contact||"";if(!S.info["نام برند"]){console.error("info.brand (نام برند) is required");process.exit(1)}
 const live=()=>{},seo=()=>{};
 const PAGES={shop:"محصولات",about:"درباره‌ی ما",news:"اخبار و اطلاعیه",faq:"سؤالات متداول",contact:"تماس با ما"};
 const FEATS={cart:"سبد خرید",search:"جست‌وجوی محصول",gateway:"درگاه پرداخت",torob:"اتصال به ترب",emalls:"اتصال به ایمالز",basalam:"اتصال به باسلام",torobpay:"ترب‌پی",digipay:"دیجی‌پی",snapppay:"اسنپ‌پی",enamad:"اینماد",chat:"دکمه‌ی واتساپ/تلگرام"};
 
+const HUEN={"سبز":"#7fbf78","آبی":"#7aa7e6","قرمز":"#e07a7a","بنفش":"#b394e0","نارنجی":"#f0a060","صورتی":"#e88aad"};
 const HUE={"سبز":"#4f7a4a","آبی":"#2f5d9e","قرمز":"#b23a3a","بنفش":"#6b4a94","نارنجی":"#c96a2b","صورتی":"#c05a7e"};
 const T={
  soft:{name:"نرم و ارگانیک",desc:"مبلمان، دکوراسیون، کافه",c:["#adb292","#f0eade","#452d17","#2f2620"],font:"Lalezar",hero:"#adb292",bg:"#f0eade",ink:"#452d17",acc:"#452d17",dark:"#2f2620"},
@@ -15,7 +17,7 @@ const T={
  mono:{name:"مد تک‌رنگ",desc:"پوشاک، مد، کفش",c:["#e4e2de","#f5f4f2","#888888","#0b0b0b"],font:"Vazirmatn",hero:"#e4e2de",bg:"#f5f4f2",ink:"#0b0b0b",acc:"#0b0b0b",dark:"#0b0b0b"},
  night:{name:"تیره‌ی لوکس",desc:"جواهر، عطر، خدمات خاص",c:["#0f1420","#1a2133","#c9a45c","#f3ead8"],font:"Amiri",hero:"#0f1420",bg:"#151b2a",ink:"#f3ead8",acc:"#c9a45c",dark:"#0a0e17"}};
 function build(){
- const c=S.content;if(!c||!c.features||!c.products)return;const list=S.products?.length?S.products.map(([name,price,spec])=>({name,price,spec})):c.products;const t=T[S.tpl],m=S.tpl,acc=S.accent||t.acc;
+ const c=S.content;if(!c||!c.features||!c.products)return;const list=S.products?.length?S.products.map(([name,price,spec])=>({name,price,spec})):c.products;const t=T[S.tpl],m=S.tpl,acc=(S.tpl==="night"?HUEN:HUE)[S.accent]||S.accent||t.acc;
  const h=v=>String(v??"").replace(/[&<>"']/g,x=>"&#"+x.charCodeAt(0)+";");
  const brand=h(S.info["نام برند"]),contact=S.info["راه تماس"];
  const pic=(k,cls,i=0)=>S.img[k]?`<div class="ph ${cls}"><img src="${S.img[k]}" alt="${h(k[0]==="p"?list[+k[1]]?.name:k[0]==="f"?c.features[+k[1]]?.title:S.info["نام برند"])}"></div>`:`<div class="ph ${cls} empty e${i%4}" aria-hidden="true"><i></i><b></b></div>`;
@@ -29,7 +31,7 @@ function build(){
  if(m==="soft")body=`<header class="hero" id="top">${nav}<div class="stage">${pic("hero","main")}<h1 class="giant">${brand}</h1><aside>${[0,1,2].map(i=>`<a href="#shop">${list[i]?prod(i,"mini"):""}<small>${h(list[i]?.name)}</small></a>`).join("")}</aside><div class="lead"><p>${h(c.tagline)}</p>${btn}</div></div></header>
  <section id="about" class="wrap intro rev"><h2>${h(c.heroTitle)}</h2><p>${h(c.aboutText)}</p></section>
  <section class="wrap tri rev">${feats.map((f,i)=>`<article>${pic("f"+i,"tall",i+1)}<div><h2 class="t">${h(f.title)}</h2><a class="btn sm" href="#shop">خرید</a></div><p>${h(f.text)}</p></article>`).join("")}</section>
- <div class="band"><div class="marq"><span>${(h(c.tagline)+" // ").repeat(8)}</span></div><div class="wrap split rev">${pic("f0","tall",2)}<div><h2>${h(c.bandTitle)}</h2><p>${h(c.bandText)}</p>${btn}</div></div></div>${prods}`;
+ <div class="band"><div class="marq" aria-hidden="true"><span>${(h(c.tagline)+" // ").repeat(8)}</span></div><div class="wrap split rev">${pic("f0","tall",2)}<div><h2>${h(c.bandTitle)}</h2><p>${h(c.bandText)}</p>${btn}</div></div></div>${prods}`;
  if(m==="nature")body=`<header class="hero" id="top">${nav}<div class="wrap split"><div><h1>${h(c.heroTitle)}</h1><p>${h(c.heroText)}</p>${btn}</div>${pic("hero","arch")}</div></header>
  <div id="about">${feats.map((f,i)=>`<section class="wrap split rev ${i%2?"flip":""}">${pic("f"+i,"wide",i)}<div><em>${["۰۱","۰۲","۰۳"][i]}</em><h2 class="t">${h(f.title)}</h2><p>${h(f.text)}</p></div></section>`).join("")}</div>${prods}
  <div class="band"><div class="wrap rev"><h2>${h(c.bandTitle)}</h2><p>${h(c.bandText)}</p>${btn}</div></div>`;
@@ -54,10 +56,10 @@ h1{font-size:clamp(40px,7vw,84px)}h2{font-size:clamp(30px,4.5vw,52px)}h2.t{margi
 .prods{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.center{text-align:center}.center>p{max-width:620px;margin-inline:auto}
 .band{background:${t.dark};color:${m==="nature"?t.ink:"#f4eee2"};padding-block:24px}.hero{background:${t.hero};position:relative}
 footer{padding:44px 24px;text-align:center;border-top:1px solid #8884}em{font-style:normal;font-size:58px;color:${acc};display:block;margin:0}
-@supports(animation-timeline:view()){.rev{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 35%}@keyframes up{from{opacity:.15;translate:0 60px}}}
+@supports(animation-timeline:view()){.rev{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 35%}@keyframes up{from{translate:0 60px}}}
 `+({soft:`.stage{max-width:1160px;margin:auto;height:600px;position:relative}.main{position:absolute;width:56%;height:78%;right:18%;top:8%;border-radius:48% 48% 34% 34%}.giant{position:absolute;right:0;width:82%;text-align:center;top:22%;font-size:clamp(70px,17vw,220px);color:#f0eade;pointer-events:none;text-shadow:0 8px 30px #0003}
 aside{position:absolute;left:24px;top:10px;display:grid;gap:12px}aside a{background:#f0eade;padding:8px;border-radius:22px;text-align:center}.mini{width:112px;height:92px;border-radius:16px}.lead{position:absolute;bottom:30px;left:170px}
-.intro{display:grid;grid-template-columns:1fr 1fr;gap:40px}.marq{overflow:hidden;white-space:nowrap;font-size:40px;font-weight:700;opacity:.35;direction:ltr}.marq span{display:inline-block;animation:m 30s linear infinite}@keyframes m{to{translate:-50% 0}}`,
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:40px}.marq{overflow:hidden;white-space:nowrap;font-size:40px;font-weight:700;opacity:.85;direction:ltr}.marq span{display:inline-block;animation:m 30s linear infinite}@keyframes m{to{translate:-50% 0}}`,
  nature:`.hero{background:linear-gradient(115deg,#efe9df,#d9d0c3 55%,#c4b7a5)}.arch{aspect-ratio:4/5;border-radius:999px 999px 8px 8px;box-shadow:0 40px 60px -30px #4a3b2a99}.ph{border-radius:6px}.hero h1{font-weight:500}.btn{background:transparent;color:${t.ink};border:1px solid ${acc}}.btn:hover{background:${acc};color:#fff}.prods article{text-align:center;background:#ebe7e0;padding:14px}.band{padding-block:40px}`,
  mono:`.top{background:#0b0b0b;color:#fff;font-size:13px;text-align:center;padding:4px}.stage{max-width:1160px;margin:auto;height:640px;position:relative}.giant{position:absolute;inset:14% 0 auto;text-align:center;font-size:clamp(84px,24vw,310px);line-height:1;white-space:nowrap}
 .main{position:absolute;bottom:0;left:31%;width:38%;height:94%;border-radius:999px 999px 0 0;filter:grayscale(1)}.main.empty{background:#0000}.main.empty b{display:none}.main.empty i{width:38%;left:31%;height:78%;bottom:0;background:linear-gradient(#777c,#222c)}
