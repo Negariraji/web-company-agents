@@ -1,0 +1,8 @@
+$ node .agents/skills/permission-matrix-tests/scripts/check-matrix.js docs/security/permission-matrix.md
+exit: 0
+--- stdout
+15 permission cases written to tests/security/permission-matrix.cases.json
+OK
+
+--- stderr
+

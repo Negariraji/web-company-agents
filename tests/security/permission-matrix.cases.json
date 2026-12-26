@@ -1,0 +1,77 @@
+[
+ {
+  "action": "view site pages",
+  "role": "visitor",
+  "expect": "allow"
+ },
+ {
+  "action": "view site pages",
+  "role": "customer",
+  "expect": "allow"
+ },
+ {
+  "action": "view site pages",
+  "role": "admin",
+  "expect": "allow"
+ },
+ {
+  "action": "place order",
+  "role": "visitor",
+  "expect": "allow"
+ },
+ {
+  "action": "place order",
+  "role": "customer",
+  "expect": "allow"
+ },
+ {
+  "action": "place order",
+  "role": "admin",
+  "expect": "allow"
+ },
+ {
+  "action": "send message",
+  "role": "visitor",
+  "expect": "allow"
+ },
+ {
+  "action": "send message",
+  "role": "customer",
+  "expect": "allow"
+ },
+ {
+  "action": "send message",
+  "role": "admin",
+  "expect": "allow"
+ },
+ {
+  "action": "list orders (GET /api/admin/data)",
+  "role": "visitor",
+  "expect": "deny"
+ },
+ {
+  "action": "list orders (GET /api/admin/data)",
+  "role": "customer",
+  "expect": "deny"
+ },
+ {
+  "action": "list orders (GET /api/admin/data)",
+  "role": "admin",
+  "expect": "allow"
+ },
+ {
+  "action": "add product or news (POST /api/admin/*)",
+  "role": "visitor",
+  "expect": "deny"
+ },
+ {
+  "action": "add product or news (POST /api/admin/*)",
+  "role": "customer",
+  "expect": "deny"
+ },
+ {
+  "action": "add product or news (POST /api/admin/*)",
+  "role": "admin",
+  "expect": "allow"
+ }
+]

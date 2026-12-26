@@ -1,0 +1,7 @@
+$ node .agents/skills/gherkin-to-playwright/scripts/trace.js specs/001-online-ordering/spec.md tests
+exit: 0
+--- stdout
+requirements 5, covered 5
+
+--- stderr
+

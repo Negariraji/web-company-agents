@@ -1,0 +1,7 @@
+$ node .agents/skills/test-integrity/scripts/test-diff.js origin/main
+exit: 0
+--- stdout
+OK: tests did not get weaker
+
+--- stderr
+
