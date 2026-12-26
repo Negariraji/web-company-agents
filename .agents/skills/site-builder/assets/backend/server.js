@@ -94,6 +94,13 @@ http.createServer(async (req, res) => {
     const url = req.url.split("?")[0];
     if (url.startsWith("/api/")) return await api(req, res, url);
     if (url === "/") return send(res, 200, page("public/index.html"), "text/html; charset=utf-8");
+    if (url.startsWith("/assets/")) { // files made by the React build (hashed names); only these types, only inside public/assets
+      const root = path.join(__dirname, "public", "assets"), f = path.join(root, path.normalize(url.slice(8)));
+      const types = { ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".woff2": "font/woff2" };
+      const ct = types[path.extname(f)];
+      if (ct && f.startsWith(root + path.sep) && fs.existsSync(f)) { res.writeHead(200, { "Content-Type": ct, "Cache-Control": "public, max-age=31536000, immutable", "X-Content-Type-Options": "nosniff" }); return res.end(fs.readFileSync(f)); }
+      return send(res, 404, { error: "پیدا نشد" });
+    }
     if (url === "/admin") {
       if (!PASS) return send(res, 403, "پنل مدیریت خاموش است. سرور را با ADMIN_PASSWORD اجرا کن.", "text/plain; charset=utf-8");
       if (!isAdmin(req)) return send(res, 401, "ورود لازم است", "text/plain; charset=utf-8", { "WWW-Authenticate": 'Basic realm="admin", charset="UTF-8"' });
