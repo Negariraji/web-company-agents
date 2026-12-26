@@ -41,3 +41,31 @@ Newest last. Format: docs/templates/agent-report.md
 - Skills run: site-builder/build-site.js (exit 0); wcag-22-checks/html-check.js (exit 0); frontend-security/scan-unsafe.js (exit 0); dependency-hygiene/check-deps.js (exit 0) -> project/evidence/T-001-02/*.txt and T-001-01/*.txt
 - Problems (found later by the real-browser axe test in CI, which the static check had missed): (1) accent names such as "سبز" were never converted to a colour, so buttons lost their background (white on hero colour, contrast 2.19); (2) the scroll fade-in started at opacity .15 and the marquee used opacity .35, both below 4.5:1; (3) on the night template the green accent was too dark for dark text. Fixed in build-site.js: names map to colours (lighter ones for night), the fade only moves the element, the marquee is aria-hidden with opacity .85. Checked with axe in Chrome on all four templates at 1280 px (and night at 375 px): zero violations.
 - Not verified: manual keyboard and screen-reader test (human checkpoint, book 10.8); sample texts and prices must be replaced by the client's own.
+
+### test-engineer - T-001-03 - 2026-12-26 16:10
+- Work done: wrote tests/e2e/orders.spec.ts (4 tests, one per scenario REQ-001-01 to -04, tagged with the requirement id). REQ-001-05 is covered by tests/a11y/page.a11y.spec.ts, which I tagged @REQ-001-05. Ran all 6 tests in real Chrome against the built site: 6 passed. No test was skipped or weakened.
+- Problems: the first trace check found REQ-001-05 had no tagged test; fixed by tagging the a11y test.
+- Access or permission asked: none.
+- Skills run: gherkin-to-playwright/trace.js -> project/evidence/T-001-03/gherkin-to-playwright__trace.js.txt (exit 0, 5 of 5 requirements covered)
+- Not verified: tests ran with Chrome on my machine and are run again by CI (job a11y-perf); not tested on a real phone or with a screen reader.
+
+### security - T-001-04 - 2026-12-26 16:20
+- Work done: wrote docs/security/permission-matrix.md (5 actions x 3 roles) and checked the generated site. Found and fixed: orders.json and messages.json (customer phone numbers) could have been committed by accident; added both to .gitignore.
+- Problems: none blocking. Risks to accept or fix before real use: (1) the order rate limit is in memory and per process; (2) the app has no HTTPS, a reverse proxy is needed (written in the owner guide); (3) the admin password is a single shared password.
+- Access or permission asked: none. This is lane critical, so G5 (security) needs a human approval.
+- Skills run: frontend-security/scan-unsafe.js -> project/evidence/T-001-04/frontend-security__scan-unsafe.js.txt (exit 0); permission-matrix-tests/check-matrix.js -> project/evidence/T-001-04/permission-matrix-tests__check-matrix.js.txt (exit 0)
+- Not verified: no penetration test; dependency audit not needed (0 dependencies).
+
+### docs-writer - T-001-05 - 2026-12-26 16:30
+- Work done: wrote docs/dev/owner-guide.md (Persian: how to run, passwords, personal data, HTTPS, how to change the site), generated docs/dev/api-reference.md from api/openapi.yaml and compiled CHANGELOG.md from the agent reports.
+- Problems: none.
+- Access or permission asked: none.
+- Skills run: api-reference-from-openapi/gen-ref.js -> project/evidence/T-001-05/api-reference-from-openapi__gen-ref.js.txt (exit 0); changelog/changelog.js -> project/evidence/T-001-05/changelog__changelog.js.txt (exit 0)
+- Not verified: the guide was not tested by someone who is not a developer.
+
+### code-reviewer - review of T-001-01 to T-001-05 - 2026-12-26 16:40
+- Work done: reviewed the diff against spec, design and the permission matrix. Checked that tests did not get weaker (test-integrity), that every requirement has a tagged test, that no secret or personal data file is committed (.gitignore now covers orders.json and messages.json), and that every task has evidence.
+- Problems (not blocking, recorded for the human): (1) the CI accessibility test opens only the home page; the other views (#shop, #about, #contact, #cart) were checked by hand with axe in Chrome but are not in CI; (2) the e2e tests depend on Persian message texts, so a wording change in the generator breaks them; (3) the reviewer and the writers are the same model family; a human must read G4 and G5.
+- Access or permission asked: none. I did not change any code (reviewer role).
+- Skills run: test-integrity/test-diff.js -> project/evidence/T-001-03/test-integrity__test-diff.js.txt (exit 0)
+- Not verified: the visual design was not judged.

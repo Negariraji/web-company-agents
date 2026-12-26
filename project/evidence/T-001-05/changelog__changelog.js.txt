@@ -1,0 +1,7 @@
+$ node .agents/skills/changelog/scripts/changelog.js 
+exit: 0
+--- stdout
+6 entries written to CHANGELOG.md
+
+--- stderr
+

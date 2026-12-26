@@ -1,0 +1,7 @@
+$ node .agents/skills/api-reference-from-openapi/scripts/gen-ref.js api/openapi.yaml docs/dev/api-reference.md
+exit: 0
+--- stdout
+wrote docs/dev/api-reference.md (2 operations)
+
+--- stderr
+
