@@ -9,7 +9,7 @@ const fs = require("fs"), cp = require("child_process");
 function runAgent(agent, { task, prompt, timeoutMs = 3600e3 }) {
   fs.mkdirSync("project/dispatch", { recursive: true });
   const file = `project/dispatch/${task || agent}__${agent}.md`;
-  fs.writeFileSync(file, `Agent: ${agent}\nTask: ${task || "-"}\n\n${prompt}\n\nRules: follow AGENTS.md; run your skill scripts with tools/run-skill.js; add your report to docs/status/reports.md with a "Skills run:" line; never edit specs/*/gates.yaml.\nIf you need a human decision, end your output with NEEDS_HUMAN: <question>.\n`);
+  fs.writeFileSync(file, `Agent: ${agent}\nTask: ${task || "-"}\n\n${prompt}\n\nBranch: agent/${task || agent}-<short-name> (agent branches cannot change gates, .agents rules, CI or the checks).\n\nRules: follow AGENTS.md; run your skill scripts with tools/run-skill.js; add your report to docs/status/reports.md with a "Skills run:" line; never edit specs/*/gates.yaml.\nIf you need a human decision, end your output with NEEDS_HUMAN: <question>.\n`);
   const tpl = process.env.AGENT_RUNNER;
   if (!tpl) return Promise.resolve({ dryRun: true, ok: true, summary: `brief written to ${file}`, costUsd: 0 });
   const cmd = tpl.replace(/\{agent\}/g, agent).replace(/\{task\}/g, task || "").replace(/\{prompt_file\}/g, file);

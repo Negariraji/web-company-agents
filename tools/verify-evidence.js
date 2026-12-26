@@ -13,6 +13,7 @@ for (const r of req) {
   if (!fs.existsSync(f)) { out.push(`evidence file missing: ${f}`); continue; }
   const h = crypto.createHash("sha256").update(fs.readFileSync(f, "utf8")).digest("hex");
   if (h !== last.sha256) out.push(`evidence file was changed after the run: ${f}`);
+  if (r.args && !new RegExp(r.args).test((last.args || []).join(" "))) out.push(`${r.skill}/${r.script} was run on the wrong target ("${(last.args || []).join(" ")}"); it must match ${r.args}`);
   if (last.exit !== 0) out.push(`${r.skill}/${r.script} last run failed (exit ${last.exit}); fix and run again`);
 }
 const rep = fs.existsSync("docs/status/reports.md") ? fs.readFileSync("docs/status/reports.md", "utf8") : "";
