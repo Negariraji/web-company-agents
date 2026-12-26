@@ -1,0 +1,13 @@
+$ node .agents/skills/classify-work-item/scripts/classify.js --text new online ordering for a shop site, orders with customer phone numbers and an admin panel project/site.json
+exit: 0
+--- stdout
+{
+ "lane": "critical",
+ "tags": [
+  "pii"
+ ],
+ "reason": "risk tags: pii"
+}
+
+--- stderr
+

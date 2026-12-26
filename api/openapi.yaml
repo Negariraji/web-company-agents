@@ -1,0 +1,21 @@
+openapi: 3.0.3
+info: { title: Shop site API (001 online ordering), version: 1.0.0 }
+paths:
+  /api/orders:
+    post:
+      summary: Place an order (name, phone, items)
+      x-authz: public
+      requestBody:
+        required: true
+      responses:
+        "201": { description: order stored, its number is returned }
+        "400": { description: empty cart or invalid phone number }
+        "429": { description: too many orders, try later }
+  /api/admin/data:
+    get:
+      summary: List orders, products and news for the admin panel
+      x-authz: admin-only
+      responses:
+        "200": { description: ok }
+        "401": { description: login needed }
+        "403": { description: admin panel is off (no ADMIN_PASSWORD) }
