@@ -95,6 +95,22 @@ grep -q "T-002-01.*blocked" $B/tasks.md; ok 0 $? "agent that says done without e
 cp $D/tasks-book.md $B/tasks.md; sed -i 's/| T-002-01 | none |/| T-002-01 | T-099-01 |/; s/| web-architect | none |/| web-architect | T-099-01 |/' $B/tasks.md
 run 1 $O $B
 unset AGENT_RUNNER; rm -rf specs/002-demo project/dispatch docs/status/notifications.md
+echo "--- react-bits-integration (license-safe reference library)"
+RB=.agents/skills/react-bits-integration/scripts
+run 0 node $RB/find-reference.js "animated text reveal title"
+grep -q "BlurText\|SplitText" /tmp/st.out; ok 0 $? "finds a real text-animation item"
+run 1 node $RB/find-reference.js "zzzzqq"
+mkdir -p /tmp/rbp/src/components; echo "export default function BlurText(){return null}" > /tmp/rbp/src/components/BlurText.jsx
+run 1 node $RB/check-reference.js /tmp/rbp
+printf 'React Bits, MIT + Commons Clause, Copyright David Haz\n' > /tmp/rbp/THIRD_PARTY_NOTICES.md
+run 1 node $RB/check-reference.js /tmp/rbp
+echo "@media (prefers-reduced-motion: reduce){*{animation:none}}" > /tmp/rbp/src/a.css
+run 0 node $RB/check-reference.js /tmp/rbp
+run 0 node $RB/check-reference.js $(dirname $S)
+mkdir -p /tmp/rbk/.agents/skills/x; echo "x" > /tmp/rbk/.agents/skills/x/Copied.jsx
+run 1 node $RB/guard-redistribution.js /tmp/rbk
+run 0 node $RB/guard-redistribution.js .
+rm -rf /tmp/rbp /tmp/rbk
 echo "--- ownership and gates"
 run 0 node .agents/hooks/check-ownership.js frontend-engineer src/web/app/x.tsx
 run 2 node .agents/hooks/check-ownership.js frontend-engineer src/api/routes/orders.ts
