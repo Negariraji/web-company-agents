@@ -10,8 +10,11 @@ const read = n => { try { return JSON.parse(fs.readFileSync(path.join(DIR, n + "
 const write = (n, v) => { const f = path.join(DIR, n + ".json"); fs.writeFileSync(f + ".tmp", JSON.stringify(v, null, 1)); fs.renameSync(f + ".tmp", f); };
 const nextId = list => list.reduce((m, x) => Math.max(m, x.id || 0), 0) + 1;
 
+// اگر پشت پراکسی (nginx و مانند آن) هستی، با TRUST_PROXY=1 آدرس واقعی کاربر از آخرین مقدار X-Forwarded-For خوانده می‌شود
+const clientIp = req => process.env.TRUST_PROXY === "1" ? (String(req.headers["x-forwarded-for"] || "").split(",").pop().trim() || req.socket.remoteAddress) : req.socket.remoteAddress;
+const SECURITY = { "X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY", "Referrer-Policy": "same-origin", "Content-Security-Policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'" };
 const send = (res, code, body, type = "application/json; charset=utf-8", extra = {}) => {
-  res.writeHead(code, { "Content-Type": type, "X-Content-Type-Options": "nosniff", ...extra });
+  res.writeHead(code, { "Content-Type": type, ...SECURITY, ...extra });
   res.end(typeof body === "string" ? body : JSON.stringify(body));
 };
 const fail = (code, message) => Object.assign(new Error(message), { code });
@@ -30,9 +33,21 @@ const text = (v, max, required) => { const s = String(v ?? "").trim().slice(0, m
 // حداکثر ۱۰ ثبت در دقیقه از هر آدرس
 const hits = new Map();
 function limit(req) {
-  const ip = req.socket.remoteAddress, now = Date.now(), list = (hits.get(ip) || []).filter(t => now - t < 60000);
+  const ip = clientIp(req), now = Date.now(), list = (hits.get(ip) || []).filter(t => now - t < 60000);
   if (list.length >= 10) throw fail(429, "کمی بعد دوباره تلاش کن");
   list.push(now); hits.set(ip, list);
+}
+// جلوگیری از حدس زدن رمز: بعد از ۵ ورود ناموفق از یک آدرس، ۱۰ دقیقه قفل می‌شود
+const bad = new Map();
+setInterval(() => { const now = Date.now(); for (const [k, v] of hits) if (!v.some(t => now - t < 60000)) hits.delete(k); for (const [k, v] of bad) if (!v.some(t => now - t < 600000)) bad.delete(k); }, 60000).unref();
+function adminOk(req) {
+  if (!PASS) return false;
+  const ip = clientIp(req), now = Date.now(), fails = (bad.get(ip) || []).filter(t => now - t < 600000);
+  if (fails.length >= 5) throw fail(429, "ورودهای ناموفق زیاد بود؛ ۱۰ دقیقه بعد دوباره تلاش کن");
+  const ok = isAdmin(req);
+  if (!ok && req.headers.authorization) fails.push(now); // درخواست بدون رمز (اولین باز شدن صفحه) شمرده نمی‌شود
+  if (fails.length) bad.set(ip, fails); else bad.delete(ip);
+  return ok;
 }
 function isAdmin(req) {
   if (!PASS) return false;
@@ -68,7 +83,7 @@ async function api(req, res, url) {
   }
 
   if (!url.startsWith("/api/admin/")) throw fail(404, "پیدا نشد");
-  if (!isAdmin(req)) return send(res, 401, { error: "ورود لازم است" }, undefined, { "WWW-Authenticate": 'Basic realm="admin", charset="UTF-8"' });
+  if (!adminOk(req)) return send(res, 401, { error: "ورود لازم است" }, undefined, { "WWW-Authenticate": 'Basic realm="admin", charset="UTF-8"' });
   if (m === "GET" && url === "/api/admin/data") return send(res, 200, { products: read("products"), news: read("news"), orders: read("orders"), messages: read("messages") });
   // هدر x-admin جلوی درخواست جعلی از سایت‌های دیگر را می‌گیرد
   if (req.headers["x-admin"] !== "1") throw fail(403, "درخواست نامعتبر");
@@ -103,7 +118,7 @@ http.createServer(async (req, res) => {
     }
     if (url === "/admin") {
       if (!PASS) return send(res, 403, "پنل مدیریت خاموش است. سرور را با ADMIN_PASSWORD اجرا کن.", "text/plain; charset=utf-8");
-      if (!isAdmin(req)) return send(res, 401, "ورود لازم است", "text/plain; charset=utf-8", { "WWW-Authenticate": 'Basic realm="admin", charset="UTF-8"' });
+      if (!adminOk(req)) return send(res, 401, "ورود لازم است", "text/plain; charset=utf-8", { "WWW-Authenticate": 'Basic realm="admin", charset="UTF-8"' });
       return send(res, 200, page("admin.html"), "text/html; charset=utf-8");
     }
     send(res, 404, { error: "پیدا نشد" });
