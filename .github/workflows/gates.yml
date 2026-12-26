@@ -12,6 +12,7 @@ jobs:
       - run: node tools/verify-all.js
       - run: node tools/rerun-evidence.js
       - run: node tools/check-gates.js
+      - run: node tools/backend-security-test.js project/out/server.js
       - run: node .agents/skills/react-bits-integration/scripts/guard-redistribution.js .
   a11y-perf:
     runs-on: ubuntu-latest

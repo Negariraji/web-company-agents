@@ -119,6 +119,8 @@ run 2 node $RS/build-react-site.js $D/site.json /tmp/rsb2 --preset nope
 node $RS/apply-preset.js /tmp/rsb/app shop >/tmp/st.out 2>&1; c=$?; [ $c = 3 ] || [ $c = 5 ]; ok 0 $? "apply-preset refuses cleanly (3 = unapproved deps, 5 = registry unreachable)"
 test ! -d /tmp/rsb/app/node_modules; ok 0 $? "nothing was installed when the registry is unreachable"
 rm -rf /tmp/rsb /tmp/rsb2
+echo "--- backend security (real server, real requests)"
+run 0 node tools/backend-security-test.js
 echo "--- ownership and gates"
 run 0 node .agents/hooks/check-ownership.js frontend-engineer src/web/app/x.tsx
 run 2 node .agents/hooks/check-ownership.js frontend-engineer src/api/routes/orders.ts
