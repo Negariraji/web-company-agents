@@ -8,7 +8,8 @@
  "requirements-analyst": [
   {
    "skill": "requirements-quality-check",
-   "script": "check-spec.js"
+   "script": "check-spec.js",
+   "args": "^specs/[\\w-]+/spec\\.md$"
   }
  ],
  "ux-designer": [
@@ -20,79 +21,93 @@
  "web-architect": [
   {
    "skill": "api-contract-first",
-   "script": "check-contract.js"
+   "script": "check-contract.js",
+   "args": "^api/openapi\\.yaml$"
   }
  ],
  "planner": [
   {
    "skill": "parallel-grouping",
-   "script": "check-groups.js"
+   "script": "check-groups.js",
+   "args": "^specs/[\\w-]+/tasks\\.md$"
   }
  ],
  "frontend-engineer": [
   {
    "skill": "wcag-22-checks",
-   "script": "html-check.js"
+   "script": "html-check.js",
+   "args": "^(project/out/)?public( --rtl)?$"
   },
   {
    "skill": "frontend-security",
-   "script": "scan-unsafe.js"
+   "script": "scan-unsafe.js",
+   "args": "^(project/out/(public|app/src)|src|public)$"
   },
   {
    "skill": "dependency-hygiene",
-   "script": "check-deps.js"
+   "script": "check-deps.js",
+   "args": "^(project/out/(app/)?)?package\\.json$"
   }
  ],
  "styling-a11y": [
   {
    "skill": "wcag-22-checks",
-   "script": "html-check.js"
+   "script": "html-check.js",
+   "args": "^(project/out/)?public( --rtl)?$"
   }
  ],
  "api-engineer": [
   {
    "skill": "api-contract-first",
-   "script": "check-contract.js"
+   "script": "check-contract.js",
+   "args": "^api/openapi\\.yaml$"
   },
   {
    "skill": "dependency-hygiene",
-   "script": "check-deps.js"
+   "script": "check-deps.js",
+   "args": "^(project/out/(app/)?)?package\\.json$"
   }
  ],
  "database": [
   {
    "skill": "safe-migrations",
-   "script": "lint-migration.js"
+   "script": "lint-migration.js",
+   "args": "^db/migrations/[\\w.-]+\\.sql$"
   }
  ],
  "auth-engineer": [
   {
    "skill": "permission-matrix-tests",
-   "script": "check-matrix.js"
+   "script": "check-matrix.js",
+   "args": "^docs/security/permission-matrix\\.md$"
   }
  ],
  "test-engineer": [
   {
    "skill": "gherkin-to-playwright",
-   "script": "trace.js"
+   "script": "trace.js",
+   "args": "^specs/[\\w-]+/spec\\.md tests$"
   }
  ],
  "code-reviewer": [
   {
    "skill": "test-integrity",
-   "script": "test-diff.js"
+   "script": "test-diff.js",
+   "args": "^origin/main$"
   }
  ],
  "security": [
   {
    "skill": "frontend-security",
-   "script": "scan-unsafe.js"
+   "script": "scan-unsafe.js",
+   "args": "^(project/out/(public|app/src)|src|public)$"
   }
  ],
  "docs-writer": [
   {
    "skill": "api-reference-from-openapi",
-   "script": "gen-ref.js"
+   "script": "gen-ref.js",
+   "args": "^api/openapi\\.yaml docs/dev/api-reference\\.md$"
   },
   {
    "skill": "changelog",

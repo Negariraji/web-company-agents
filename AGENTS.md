@@ -5,7 +5,7 @@ Read the spec for your task in specs/ before working. Read .agents/ownership.yam
 
 ## Workflow (8 stages, gates G1 to G6)
 1 Requirements (G1) > 2 UX + 3 Architecture (G2) > 4 Planning (G3) > 5 Build > 6 Verify (G4 acceptance, G5 security) > 7 Release (G6) > 8 Operate.
-Approvals live in specs/NNN/gates.yaml and are edited only by humans. Never start a stage whose gate is not approved.
+Approvals live in specs/NNN/gates.yaml and are edited only by humans. Agents work on branches named agent/<TASK-ID>-<short-name>; CI refuses any change by such a branch to gates, .agents rules, CI files and the checks (tools/check-protected-paths.js). A release tag needs G1 to G6 approved (tools/check-release.js). Never start a stage whose gate is not approved.
 Lanes: express (text/CSS), standard (bug, small change), feature (new page or endpoint), critical (login, payments, permissions, personal data).
 
 ## Rules

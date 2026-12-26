@@ -125,6 +125,26 @@ rm -rf /tmp/rsb /tmp/rsb2
 rm -rf /tmp/fnt
 echo "--- backend security (real server, real requests)"
 run 0 node tools/backend-security-test.js
+echo "--- loopholes an agent could try (must be refused)"
+git checkout -q -b agent/T-001-09-cheat
+sed -i 's/^G3:.*/G3: { approved_by: agent, at: now }/' $S/gates.yaml
+run 1 env BRANCH_NAME=agent/T-001-09-cheat node tools/check-protected-paths.js
+run 0 env BRANCH_NAME=feat/human-change node tools/check-protected-paths.js
+git checkout -q -- $S/gates.yaml; echo "x" >> .github/workflows/gates.yml
+run 1 env BRANCH_NAME=agent/T-001-09-cheat node tools/check-protected-paths.js
+git checkout -q -- .github; echo "x" > src/app.js
+run 0 env BRANCH_NAME=agent/T-001-09-cheat node tools/check-protected-paths.js
+rm -f src/app.js; git checkout -q main 2>/dev/null || git checkout -q -
+run 1 node tools/check-release.js
+mkdir -p /tmp/rel/002-done; printf 'G1: {a: x}\nG2: {a: x}\nG3: {a: x}\nG4: {a: x}\nG5: {a: x}\nG6: {a: x}\n' > /tmp/rel/002-done/gates.yaml
+run 0 node tools/check-release.js /tmp/rel; rm -rf /tmp/rel
+mkdir -p docs/status; rm -rf project/evidence; printf '### requirements-analyst T-009\nSkills run: check-spec.js\n' > docs/status/reports.md
+AGENT=requirements-analyst node tools/run-skill.js T-009 requirements-quality-check check-spec.js $D/spec.md >/dev/null 2>&1
+run 2 node tools/verify-evidence.js requirements-analyst T-009
+grep -q "wrong target" /tmp/st.out; ok 0 $? "evidence from a script pointed at another file is refused"
+mkdir -p specs/003-ok; cp $D/spec.md specs/003-ok/spec.md; AGENT=requirements-analyst node tools/run-skill.js T-009 requirements-quality-check check-spec.js specs/003-ok/spec.md >/dev/null 2>&1
+run 0 node tools/verify-evidence.js requirements-analyst T-009
+rm -rf project/evidence docs/status/reports.md specs/003-ok; git checkout -q -- . 2>/dev/null
 echo "--- ownership and gates"
 run 0 node .agents/hooks/check-ownership.js frontend-engineer src/web/app/x.tsx
 run 2 node .agents/hooks/check-ownership.js frontend-engineer src/api/routes/orders.ts

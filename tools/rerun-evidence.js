@@ -13,6 +13,7 @@ for (const d of fs.existsSync(root) ? fs.readdirSync(root) : []) {
     for (const r of req[t.owner] || []) {
       const runs = log.filter(e => e.task === t.id && e.skill === r.skill && e.script === r.script); if (!runs.length) continue;
       const last = runs[runs.length - 1]; n++;
+      if (r.args && !new RegExp(r.args).test((last.args || []).join(" "))) { bad++; console.error(`${t.id} ${r.skill}/${r.script}: run on the wrong target "${(last.args || []).join(" ")}"`); continue; }
       const x = cp.spawnSync("node", [path.join(".agents", "skills", r.skill, "scripts", r.script), ...(last.args || [])], { encoding: "utf8" });
       if (x.status !== last.exit) { bad++; console.error(`${t.id} ${r.skill}/${r.script}: logged exit ${last.exit}, fresh run exit ${x.status}`); }
     }

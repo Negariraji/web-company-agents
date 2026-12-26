@@ -1,0 +1,13 @@
+name: release-gates
+# A release tag (v*) is only accepted when every feature spec has G1 to G6 approved by a human in specs/*/gates.yaml.
+on:
+  push:
+    tags: ['v*']
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node tools/check-release.js
