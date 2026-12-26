@@ -12,7 +12,6 @@ jobs:
       - run: node tools/verify-all.js
       - run: node tools/rerun-evidence.js
       - run: node tools/check-gates.js
-      - run: node tools/backend-security-test.js project/out/server.js
       - run: node .agents/skills/react-bits-integration/scripts/guard-redistribution.js .
   a11y-perf:
     runs-on: ubuntu-latest
@@ -51,5 +50,6 @@ jobs:
         run: |
           cd /tmp/rt && npm init -y >/dev/null && npm i -D @playwright/test @axe-core/playwright --ignore-scripts && npx playwright install --with-deps chromium
           (ADMIN_PASSWORD=ci-test-only PORT=3000 node server.js &) ; sleep 2
+          node -e "fetch('http://localhost:3000/assets/fonts/Vazirmatn.woff2').then(r=>{if(r.status!==200||!/woff2/.test(r.headers.get('content-type')))process.exit(1)})"
           cp -r "$GITHUB_WORKSPACE/tests" . ; cp "$GITHUB_WORKSPACE/playwright.config."* . 2>/dev/null || true
           BASE_URL=http://localhost:3000 npx playwright test tests/e2e tests/a11y

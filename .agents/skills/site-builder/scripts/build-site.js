@@ -42,7 +42,8 @@ function build(){
  <section id="about" class="wrap center rev"><h2>${h(c.aboutTitle)}</h2><p>${h(c.aboutText)}</p></section>
  <section class="wrap tri rev">${feats.map((f,i)=>`<article>${pic("f"+i,"tall arch",i)}<h2 class="t">${h(f.title)}</h2><p>${h(f.text)}</p></article>`).join("")}</section>${prods}
  <div class="band"><div class="wrap center rev"><h2>${h(c.bandTitle)}</h2><p>${h(c.bandText)}</p>${btn}</div></div>`;
- const css=`*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:${t.bg};color:${t.ink};font:16px/2 Vazirmatn,Tahoma,sans-serif;overflow-x:hidden}
+ const FACE="@font-face{font-family:'Vazirmatn';src:url('assets/fonts/Vazirmatn.woff2') format('woff2');font-weight:100 900;font-display:swap}";
+const css=FACE+`*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:${t.bg};color:${t.ink};font:16px/2 Vazirmatn,Tahoma,sans-serif;overflow-x:hidden}
 h1,h2,.giant,em,.logo{font-family:'${t.font.replace("+"," ")}',Vazirmatn,serif;line-height:1.35;margin:0 0 16px}${m==="mono"?"h1,h2,.giant,.logo{font-weight:900}":""}
 h1{font-size:clamp(40px,7vw,84px)}h2{font-size:clamp(30px,4.5vw,52px)}h2.t{margin:12px 0 2px;font-size:20px}a{color:inherit;text-decoration:none}p{margin:0 0 18px}
 .wrap{max-width:1160px;margin:auto;padding:64px 24px}nav{display:flex;gap:28px;align-items:center;max-width:1160px;margin:auto;padding:22px 24px;flex-wrap:wrap;position:relative;z-index:3}nav .logo{font-size:30px;margin:0 0 0 auto}
@@ -108,7 +109,7 @@ on("#chat",()=>$("#chatmsg").textContent=" نشانی واتساپ/تلگرام 
 draw();
 if(location.protocol.startsWith("http"))(${apiClient})(${JSON.stringify({cart:has("cart"),news:pgs.includes("news")})});`;
  const extra=`[hidden]{display:none!important}.bar{background:${t.hero};position:relative;z-index:3}nav a.on{border-bottom:2px solid currentColor}button.btn{border:0;font:inherit;cursor:pointer}${m==="nature"?`button.btn{border:1px solid ${acc}}`:""}.field{display:block;width:100%;max-width:520px;font:inherit;padding:10px 14px;margin:0 0 12px;border-radius:12px;border:1px solid ${acc}88;background:#fff;color:#222}.item{border-bottom:1px solid #8884;padding:12px 0}.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.chip{display:inline-block;border:1px dashed ${acc};border-radius:99px;padding:2px 14px;margin:4px;font-size:13px}main{min-height:60vh}`;
- S.site=`<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${brand} | ${h(c.tagline)}</title><meta name="description" content="${desc}"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900${fontq}&display=swap"><style>${css}${extra}</style></head><body>${body}<footer id="contact"><h2>${brand}</h2><p>${h(c.tagline)}</p>${contact&&contact!=="نامشخص"?`<p>تماس: <bdi>${h(contact)}</bdi></p>`:""}<div>${trust}</div></footer><script>${js}<\/script></body></html>`;
+ S.site=`<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${brand} | ${h(c.tagline)}</title><meta name="description" content="${desc}">${fontq?`<link rel="stylesheet" href="https://fonts.googleapis.com/css2?${fontq.slice(1)}&display=swap">`:""}<style>${css}${extra}</style></head><body>${body}<footer id="contact"><h2>${brand}</h2><p>${h(c.tagline)}</p>${contact&&contact!=="نامشخص"?`<p>تماس: <bdi>${h(contact)}</bdi></p>`:""}<div>${trust}</div></footer><script>${js}<\/script></body></html>`;
  live("dev",S.site);seo();
 }
 // runs inside the built site, only when a server is serving it
@@ -130,6 +131,7 @@ const here=process.env.BE||path.join(__dirname,"..","assets","backend");
 const w=(f,t)=>{const p=path.join(out,f);fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,t)};
 for(const f of ["server.js","admin.html","README.md"])w(f,fs.readFileSync(path.join(here,f),"utf8"));
 w("public/index.html",S.site);
+for(const f of ["Vazirmatn.woff2","OFL.txt"]){const d=path.join(out,"public/assets/fonts",f);fs.mkdirSync(path.dirname(d),{recursive:true});fs.copyFileSync(path.join(__dirname,"..","assets","fonts",f),d)}
 const c=S.content,list=S.products.length?S.products.map(([name,price,spec])=>({name,price,spec})):c.products;
 w("data/products.json",JSON.stringify(list.map((p,i)=>({id:i+1,name:String(p.name),price:String(p.price||""),spec:String(p.spec||""),img:S.pimg[norm(p.name)]||S.img["p"+i]||""})),null,1));
 const news=String(S.opt.data?.["pg.news"]?.text||"").split("\n").filter(x=>x.trim()).map(t=>({title:"",text:t.trim()}));
