@@ -33,3 +33,10 @@ Newest last. Format: docs/templates/agent-report.md
 - Access or permission asked: none. api/openapi.yaml is a CODEOWNERS file, so a human reviews it in this pull request.
 - Skills run: api-contract-first/check-contract.js -> project/evidence/T-001-00/api-contract-first__check-contract.js.txt (exit 0)
 - Not verified: that the responses listed match every error path of the back end.
+
+### frontend-engineer - T-001-01, T-001-02 - 2026-12-26 15:20
+- Work done: wrote project/site.json (template soft, pages shop/about/contact, features cart and search, four sample products with "[قیمت]" as price because no real prices exist) and built the site and back end with the site-builder skill into project/out. I did not hand-edit any generated file.
+- Problems: the first build failed the accessibility check ("empty <a>", the logo link). Cause: build-site.js read only the Persian key "نام برند" while SKILL.md told agents to write info.brand, so the brand was empty without any error. Fixed the skill script (accepts both keys, stops with an error if the brand is missing) and corrected SKILL.md; rebuilt; all checks pass now. The failed first run stays in project/evidence/log.jsonl as history.
+- Access or permission asked: none. No new dependency (0 dependencies).
+- Skills run: site-builder/build-site.js (exit 0); wcag-22-checks/html-check.js (exit 0); frontend-security/scan-unsafe.js (exit 0); dependency-hygiene/check-deps.js (exit 0) -> project/evidence/T-001-02/*.txt and T-001-01/*.txt
+- Not verified: the site was not opened in a real browser at 375 px and 1280 px (that is T-001-03); sample texts and prices must be replaced by the client's own.

@@ -4,6 +4,7 @@ const fs=require("fs"),path=require("path");
 const [,, inp, out="out"]=process.argv;
 if(!inp){console.error("استفاده: node build-site.js site.json [خروجی]");process.exit(1)}
 const S=Object.assign({tpl:"soft",info:{},img:{},pimg:{},blocks:[],accent:"",opt:{pages:["shop","about","contact"],feats:["cart","search"],custom:[],data:{}},products:[],out:{}},JSON.parse(fs.readFileSync(inp,"utf8")));
+S.info["نام برند"]=S.info["نام برند"]||S.info.brand||"";S.info["راه تماس"]=S.info["راه تماس"]||S.info.contact||"";if(!S.info["نام برند"]){console.error("info.brand (نام برند) is required");process.exit(1)}
 const live=()=>{},seo=()=>{};
 const PAGES={shop:"محصولات",about:"درباره‌ی ما",news:"اخبار و اطلاعیه",faq:"سؤالات متداول",contact:"تماس با ما"};
 const FEATS={cart:"سبد خرید",search:"جست‌وجوی محصول",gateway:"درگاه پرداخت",torob:"اتصال به ترب",emalls:"اتصال به ایمالز",basalam:"اتصال به باسلام",torobpay:"ترب‌پی",digipay:"دیجی‌پی",snapppay:"اسنپ‌پی",enamad:"اینماد",chat:"دکمه‌ی واتساپ/تلگرام"};

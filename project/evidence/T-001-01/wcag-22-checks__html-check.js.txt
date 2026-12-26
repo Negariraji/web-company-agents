@@ -1,0 +1,8 @@
+$ node .agents/skills/wcag-22-checks/scripts/html-check.js project/out/public --rtl
+exit: 0
+--- stdout
+checked 1 file(s)
+OK
+
+--- stderr
+
