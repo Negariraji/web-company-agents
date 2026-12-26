@@ -7,8 +7,8 @@ No hand-written components. All HTML is generated; changes are made in `project/
 | Operation | x-authz | Notes |
 |---|---|---|
 | POST /api/orders | public | name, phone, items; rate limited (429 after 10 per window) |
-| GET /api/admin (orders list) | admin | HTTP Basic, password from ADMIN_PASSWORD; 401 without it; 403 when the panel is off |
-The API is part of the bundled back end (`.agents/skills/site-builder/assets/backend/server.js`), not hand-edited.
+| GET /api/admin/data (orders list) | admin | HTTP Basic, password from ADMIN_PASSWORD; 401 without it; 403 when the panel is off |
+The contract is written first in `api/openapi.yaml`. The API is part of the bundled back end (`.agents/skills/site-builder/assets/backend/server.js`), not hand-edited.
 ## Data changes (tables, migrations, constraints, indexes)
 JSON files under `data/` written by the back end; no database and no migration. Phone numbers are personal data: kept only in `data/orders.json`, which is not committed.
 ## Security notes (new data, new endpoints, threats)

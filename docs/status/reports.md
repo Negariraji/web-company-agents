@@ -26,3 +26,10 @@ Newest last. Format: docs/templates/agent-report.md
 - Access or permission asked: asked the human to approve G1, then G2, then G3 by editing specs/001-online-ordering/gates.yaml. No code is written before G3 (tools/check-gates.js enforces this).
 - Skills run: classify-work-item/classify.js -> project/evidence/T-001-00/classify-work-item__classify.js.txt (exit 0)
 - Not verified: lane was decided by keyword rules; a human may overrule it.
+
+### web-architect - contract 001 - 2026-12-26 15:00
+- Work done: the G2 packet said "missing api/openapi.yaml", so I wrote api/openapi.yaml (POST /api/orders public, GET /api/admin/data admin-only) before the human approves the design. I also corrected design.md: the admin route is /api/admin/data, not /api/admin.
+- Problems: my first design had no contract file; the packet script caught it.
+- Access or permission asked: none. api/openapi.yaml is a CODEOWNERS file, so a human reviews it in this pull request.
+- Skills run: api-contract-first/check-contract.js -> project/evidence/T-001-00/api-contract-first__check-contract.js.txt (exit 0)
+- Not verified: that the responses listed match every error path of the back end.
