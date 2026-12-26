@@ -1,0 +1,3388 @@
+{
+ "source": "https://github.com/DavidHDev/react-bits (src/content, names only)",
+ "generated": "2026-12-26",
+ "license": "MIT + Commons Clause",
+ "note": "Names and categories only. No source code is stored here. Variants: JS-CSS, JS-TW, TS-CSS, TS-TW. Check the exact item in https://reactbits.dev/r/registry.json before use; Pro items are not listed and are paid.",
+ "items": [
+  {
+   "name": "AnimatedContent",
+   "category": "Animations",
+   "keywords": [
+    "animated",
+    "animation",
+    "content",
+    "cursor",
+    "effect",
+    "motion",
+    "scroll"
+   ]
+  },
+  {
+   "name": "BlobCursor",
+   "category": "Animations",
+   "keywords": [
+    "animation",
+    "blob",
+    "cursor",
+    "effect",
+    "motion",
+    "scroll"
+   ]
+  },
+  {
+   "name": "ClickSpark",
+   "category": "Animations",
+   "keywords": [
+    "animation",
+    "click",
+    "cursor",
+    "effect",
+    "motion",
+    "scroll",
+    "spark"
+   ]
+  },
+  {
+   "name": "Crosshair",
+   "category": "Animations",
+   "keywords": [
+    "animation",
+    "crosshair",
+    "cursor",
+    "effect",
+    "motion",
+    "scroll"
+   ]
+  },
+  {
+   "name": "CrystalizedBall",
+   "category": "Animations",
+   "keywords": [
+    "animation",
+    "ball",
+    "crystalized",
+    "cursor",
+    "effect",
+    "motion",
+    "scroll"
+   ]
+  },
+  {
+   "name": "Cubes",
+   "category": "Animations",
+   "keywords": [
+    "animation",
+    "cubes",
+    "cursor",
+    "effect",
+    "motion",
+    "scroll"
+   ]
+  },
+  {
+   "name": "CursorGrid",
+   "category": "Animations",
+   "keywords": [
+    "animation",
+    "cursor",
+    "effect",
+    "grid",
+    "motion",
+    "scroll"
+   ]
+  },
+  {
+   "name": "DitherVeil",
+   "category": "Animations",
+   "keywords": [
+    "animation",
+    "cursor",
+    "dither",
+    "effect",
+    "motion",
+    "scroll",
+    "veil"
+   ]
+  },
+  {
+   "name": "ElasticMesh",
+   "category": "Animations",
+   "keywords": [
+    "animation",
+    "cursor",
+    "effect",
+    "elastic",
+    "mesh",
+    "motion",
+    "scroll"
+   ]
+  },
+  {
+   "name": "ElectricBorder",
+   "category": "Animations",
+   "keywords": [
+    "animation",
+    "border",
+    "cursor",
+    "effect",
+    "electric",
+    "motion",
+    "scroll"
+   ]
+  },
+  {
+   "name": "ElectricLogo",
+   "category": "Animations",
+   "keywords": [
+    "animation",
+    "cursor",
+    "effect",
+    "electric",
+    "logo",
+    "motion",
+    "scroll"
+   ]
+  },
+  {
+   "name": "FadeContent",
+   "category": "Animations",
+   "keywords": [
+    "animation",
+    "content",
+    "cursor",
+    "effect",
+    "fade",
+    "motion",
+    "scroll"
+   ]
+  },
+  {
+   "name": "GhostCursor",
+   "category": "Animations",
+   "keywords": [
+    "animation",
+    "cursor",
+    "effect",
+    "ghost",
+    "motion",
+    "scroll"
+   ]
+  },
+  {
+   "name": "GlareHover",
+   "category": "Animations",
+   "keywords": [
+    "animation",
+    "cursor",
+    "effect",
+    "glare",
+    "hover",
+    "motion",
+    "scroll"
+   ]
+  },
+  {
+   "name": "GlowCursor",
+   "category": "Animations",
+   "keywords": [
+    "animation",
+    "cursor",
+    "effect",
+    "glow",
+    "motion",
+    "scroll"
+   ]
+  },
+  {
+   "name": "GradualBlur",
+   "category": "Animations",
+   "keywords": [
+    "animation",
+    "blur",
+    "cursor",
+    "effect",
+    "gradual",
+    "motion",
+    "scroll"
+   ]
+  },
+  {
+   "name": "HalftoneReveal",
+   "category": "Animations",
+   "keywords": [
+    "animation",
+    "cursor",
+    "effect",
+    "halftone",
+    "motion",
+    "reveal",
+    "scroll"
+   ]
+  },
+  {
+   "name": "ImageTrail",
+   "category": "Animations",
+   "keywords": [
+    "animation",
+    "cursor",
+    "effect",
+    "image",
+    "motion",
+    "scroll",
+    "trail"
+   ]
+  },
+  {
+   "name": "LaserFlow",
+   "category": "Animations",
+   "keywords": [
+    "animation",
+    "cursor",
+    "effect",
+    "flow",
+    "laser",
+    "motion",
+    "scroll"
+   ]
+  },
+  {
+   "name": "LogoLoop",
+   "category": "Animations",
+   "keywords": [
+    "animation",
+    "cursor",
+    "effect",
+    "logo",
+    "loop",
+    "motion",
+    "scroll"
+   ]
+  },
+  {
+   "name": "Magnet",
+   "category": "Animations",
+   "keywords": [
+    "animation",
+    "cursor",
+    "effect",
+    "magnet",
+    "motion",
+    "scroll"
+   ]
+  },
+  {
+   "name": "MetaBalls",
+   "category": "Animations",
+   "keywords": [
+    "animation",
+    "balls",
+    "cursor",
+    "effect",
+    "meta",
+    "motion",
+    "scroll"
+   ]
+  },
+  {
+   "name": "MetallicPaint",
+   "category": "Animations",
+   "keywords": [
+    "animation",
+    "cursor",
+    "effect",
+    "metallic",
+    "motion",
+    "paint",
+    "scroll"
+   ]
+  },
+  {
+   "name": "NeonLogo",
+   "category": "Animations",
+   "keywords": [
+    "animation",
+    "cursor",
+    "effect",
+    "logo",
+    "motion",
+    "neon",
+    "scroll"
+   ]
+  },
+  {
+   "name": "Noise",
+   "category": "Animations",
+   "keywords": [
+    "animation",
+    "cursor",
+    "effect",
+    "motion",
+    "noise",
+    "scroll"
+   ]
+  },
+  {
+   "name": "OrbitImages",
+   "category": "Animations",
+   "keywords": [
+    "animation",
+    "cursor",
+    "effect",
+    "images",
+    "motion",
+    "orbit",
+    "scroll"
+   ]
+  },
+  {
+   "name": "PixelSwap",
+   "category": "Animations",
+   "keywords": [
+    "animation",
+    "cursor",
+    "effect",
+    "motion",
+    "pixel",
+    "scroll",
+    "swap"
+   ]
+  },
+  {
+   "name": "PixelTrail",
+   "category": "Animations",
+   "keywords": [
+    "animation",
+    "cursor",
+    "effect",
+    "motion",
+    "pixel",
+    "scroll",
+    "trail"
+   ]
+  },
+  {
+   "name": "PixelTransition",
+   "category": "Animations",
+   "keywords": [
+    "animation",
+    "cursor",
+    "effect",
+    "motion",
+    "pixel",
+    "scroll",
+    "transition"
+   ]
+  },
+  {
+   "name": "Ribbons",
+   "category": "Animations",
+   "keywords": [
+    "animation",
+    "cursor",
+    "effect",
+    "motion",
+    "ribbons",
+    "scroll"
+   ]
+  },
+  {
+   "name": "RippleDistortion",
+   "category": "Animations",
+   "keywords": [
+    "animation",
+    "cursor",
+    "distortion",
+    "effect",
+    "motion",
+    "ripple",
+    "scroll"
+   ]
+  },
+  {
+   "name": "ScrollExpand",
+   "category": "Animations",
+   "keywords": [
+    "animation",
+    "cursor",
+    "effect",
+    "expand",
+    "motion",
+    "scroll"
+   ]
+  },
+  {
+   "name": "ShapeBlur",
+   "category": "Animations",
+   "keywords": [
+    "animation",
+    "blur",
+    "cursor",
+    "effect",
+    "motion",
+    "scroll",
+    "shape"
+   ]
+  },
+  {
+   "name": "SplashCursor",
+   "category": "Animations",
+   "keywords": [
+    "animation",
+    "cursor",
+    "effect",
+    "motion",
+    "scroll",
+    "splash"
+   ]
+  },
+  {
+   "name": "StarBorder",
+   "category": "Animations",
+   "keywords": [
+    "animation",
+    "border",
+    "cursor",
+    "effect",
+    "motion",
+    "scroll",
+    "star"
+   ]
+  },
+  {
+   "name": "StickerPeel",
+   "category": "Animations",
+   "keywords": [
+    "animation",
+    "cursor",
+    "effect",
+    "motion",
+    "peel",
+    "scroll",
+    "sticker"
+   ]
+  },
+  {
+   "name": "Strands",
+   "category": "Animations",
+   "keywords": [
+    "animation",
+    "cursor",
+    "effect",
+    "motion",
+    "scroll",
+    "strands"
+   ]
+  },
+  {
+   "name": "SwarmCursor",
+   "category": "Animations",
+   "keywords": [
+    "animation",
+    "cursor",
+    "effect",
+    "motion",
+    "scroll",
+    "swarm"
+   ]
+  },
+  {
+   "name": "TargetCursor",
+   "category": "Animations",
+   "keywords": [
+    "animation",
+    "cursor",
+    "effect",
+    "motion",
+    "scroll",
+    "target"
+   ]
+  },
+  {
+   "name": "AcidSquares",
+   "category": "Backgrounds",
+   "keywords": [
+    "acid",
+    "background",
+    "canvas",
+    "hero",
+    "scene",
+    "shader",
+    "squares"
+   ]
+  },
+  {
+   "name": "AeroShards",
+   "category": "Backgrounds",
+   "keywords": [
+    "aero",
+    "background",
+    "canvas",
+    "hero",
+    "scene",
+    "shader",
+    "shards"
+   ]
+  },
+  {
+   "name": "Antigravity",
+   "category": "Backgrounds",
+   "keywords": [
+    "antigravity",
+    "background",
+    "canvas",
+    "hero",
+    "scene",
+    "shader"
+   ]
+  },
+  {
+   "name": "Aurora",
+   "category": "Backgrounds",
+   "keywords": [
+    "aurora",
+    "background",
+    "canvas",
+    "hero",
+    "scene",
+    "shader"
+   ]
+  },
+  {
+   "name": "Balatro",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "balatro",
+    "canvas",
+    "hero",
+    "scene",
+    "shader"
+   ]
+  },
+  {
+   "name": "Ballpit",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "ballpit",
+    "canvas",
+    "hero",
+    "scene",
+    "shader"
+   ]
+  },
+  {
+   "name": "Beams",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "beams",
+    "canvas",
+    "hero",
+    "scene",
+    "shader"
+   ]
+  },
+  {
+   "name": "CRTWarp",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "canvas",
+    "crt",
+    "hero",
+    "scene",
+    "shader",
+    "warp"
+   ]
+  },
+  {
+   "name": "ColorBends",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "bends",
+    "canvas",
+    "color",
+    "hero",
+    "scene",
+    "shader"
+   ]
+  },
+  {
+   "name": "DarkVeil",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "canvas",
+    "dark",
+    "hero",
+    "scene",
+    "shader",
+    "veil"
+   ]
+  },
+  {
+   "name": "Dither",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "canvas",
+    "dither",
+    "hero",
+    "scene",
+    "shader"
+   ]
+  },
+  {
+   "name": "DotField",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "canvas",
+    "dot",
+    "field",
+    "hero",
+    "scene",
+    "shader"
+   ]
+  },
+  {
+   "name": "DotGrid",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "canvas",
+    "dot",
+    "grid",
+    "hero",
+    "scene",
+    "shader"
+   ]
+  },
+  {
+   "name": "EvilEye",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "canvas",
+    "evil",
+    "eye",
+    "hero",
+    "scene",
+    "shader"
+   ]
+  },
+  {
+   "name": "FaultyTerminal",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "canvas",
+    "faulty",
+    "hero",
+    "scene",
+    "shader",
+    "terminal"
+   ]
+  },
+  {
+   "name": "Ferrofluid",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "canvas",
+    "ferrofluid",
+    "hero",
+    "scene",
+    "shader"
+   ]
+  },
+  {
+   "name": "FloatingLines",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "canvas",
+    "floating",
+    "hero",
+    "lines",
+    "scene",
+    "shader"
+   ]
+  },
+  {
+   "name": "FluxLines",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "canvas",
+    "flux",
+    "hero",
+    "lines",
+    "scene",
+    "shader"
+   ]
+  },
+  {
+   "name": "Galaxy",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "canvas",
+    "galaxy",
+    "hero",
+    "scene",
+    "shader"
+   ]
+  },
+  {
+   "name": "GhostFibers",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "canvas",
+    "fibers",
+    "ghost",
+    "hero",
+    "scene",
+    "shader"
+   ]
+  },
+  {
+   "name": "GradientASCII",
+   "category": "Backgrounds",
+   "keywords": [
+    "ascii",
+    "background",
+    "canvas",
+    "gradient",
+    "hero",
+    "scene",
+    "shader"
+   ]
+  },
+  {
+   "name": "GradientBlinds",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "blinds",
+    "canvas",
+    "gradient",
+    "hero",
+    "scene",
+    "shader"
+   ]
+  },
+  {
+   "name": "GradientWaves",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "canvas",
+    "gradient",
+    "hero",
+    "scene",
+    "shader",
+    "waves"
+   ]
+  },
+  {
+   "name": "Grainient",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "canvas",
+    "grainient",
+    "hero",
+    "scene",
+    "shader"
+   ]
+  },
+  {
+   "name": "GridDistortion",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "canvas",
+    "distortion",
+    "grid",
+    "hero",
+    "scene",
+    "shader"
+   ]
+  },
+  {
+   "name": "GridMotion",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "canvas",
+    "grid",
+    "hero",
+    "motion",
+    "scene",
+    "shader"
+   ]
+  },
+  {
+   "name": "GridScan",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "canvas",
+    "grid",
+    "hero",
+    "scan",
+    "scene",
+    "shader"
+   ]
+  },
+  {
+   "name": "Heatwave",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "canvas",
+    "heatwave",
+    "hero",
+    "scene",
+    "shader"
+   ]
+  },
+  {
+   "name": "HoloMosaic",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "canvas",
+    "hero",
+    "holo",
+    "mosaic",
+    "scene",
+    "shader"
+   ]
+  },
+  {
+   "name": "Hyperspeed",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "canvas",
+    "hero",
+    "hyperspeed",
+    "scene",
+    "shader"
+   ]
+  },
+  {
+   "name": "Iridescence",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "canvas",
+    "hero",
+    "iridescence",
+    "scene",
+    "shader"
+   ]
+  },
+  {
+   "name": "LetterGlitch",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "canvas",
+    "glitch",
+    "hero",
+    "letter",
+    "scene",
+    "shader"
+   ]
+  },
+  {
+   "name": "LightPillar",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "canvas",
+    "hero",
+    "light",
+    "pillar",
+    "scene",
+    "shader"
+   ]
+  },
+  {
+   "name": "LightRays",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "canvas",
+    "hero",
+    "light",
+    "rays",
+    "scene",
+    "shader"
+   ]
+  },
+  {
+   "name": "LightTunnel",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "canvas",
+    "hero",
+    "light",
+    "scene",
+    "shader",
+    "tunnel"
+   ]
+  },
+  {
+   "name": "Lightfall",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "canvas",
+    "hero",
+    "lightfall",
+    "scene",
+    "shader"
+   ]
+  },
+  {
+   "name": "Lightning",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "canvas",
+    "hero",
+    "lightning",
+    "scene",
+    "shader"
+   ]
+  },
+  {
+   "name": "LineSpiral",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "canvas",
+    "hero",
+    "line",
+    "scene",
+    "shader",
+    "spiral"
+   ]
+  },
+  {
+   "name": "LineWaves",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "canvas",
+    "hero",
+    "line",
+    "scene",
+    "shader",
+    "waves"
+   ]
+  },
+  {
+   "name": "LiquidChrome",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "canvas",
+    "chrome",
+    "hero",
+    "liquid",
+    "scene",
+    "shader"
+   ]
+  },
+  {
+   "name": "LiquidEther",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "canvas",
+    "ether",
+    "hero",
+    "liquid",
+    "scene",
+    "shader"
+   ]
+  },
+  {
+   "name": "MagicRings",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "canvas",
+    "hero",
+    "magic",
+    "rings",
+    "scene",
+    "shader"
+   ]
+  },
+  {
+   "name": "MagnetLines",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "canvas",
+    "hero",
+    "lines",
+    "magnet",
+    "scene",
+    "shader"
+   ]
+  },
+  {
+   "name": "MicroSlats",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "canvas",
+    "hero",
+    "micro",
+    "scene",
+    "shader",
+    "slats"
+   ]
+  },
+  {
+   "name": "MoltenMetal",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "canvas",
+    "hero",
+    "metal",
+    "molten",
+    "scene",
+    "shader"
+   ]
+  },
+  {
+   "name": "NeonGlyphs",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "canvas",
+    "glyphs",
+    "hero",
+    "neon",
+    "scene",
+    "shader"
+   ]
+  },
+  {
+   "name": "Orb",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "canvas",
+    "hero",
+    "orb",
+    "scene",
+    "shader"
+   ]
+  },
+  {
+   "name": "ParticleRays",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "canvas",
+    "hero",
+    "particle",
+    "rays",
+    "scene",
+    "shader"
+   ]
+  },
+  {
+   "name": "Particles",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "canvas",
+    "hero",
+    "particles",
+    "scene",
+    "shader"
+   ]
+  },
+  {
+   "name": "PatternWaves",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "canvas",
+    "hero",
+    "pattern",
+    "scene",
+    "shader",
+    "waves"
+   ]
+  },
+  {
+   "name": "PixelBlast",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "blast",
+    "canvas",
+    "hero",
+    "pixel",
+    "scene",
+    "shader"
+   ]
+  },
+  {
+   "name": "PixelSnow",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "canvas",
+    "hero",
+    "pixel",
+    "scene",
+    "shader",
+    "snow"
+   ]
+  },
+  {
+   "name": "Plasma",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "canvas",
+    "hero",
+    "plasma",
+    "scene",
+    "shader"
+   ]
+  },
+  {
+   "name": "PlasmaWave",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "canvas",
+    "hero",
+    "plasma",
+    "scene",
+    "shader",
+    "wave"
+   ]
+  },
+  {
+   "name": "Prism",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "canvas",
+    "hero",
+    "prism",
+    "scene",
+    "shader"
+   ]
+  },
+  {
+   "name": "PrismaticBurst",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "burst",
+    "canvas",
+    "hero",
+    "prismatic",
+    "scene",
+    "shader"
+   ]
+  },
+  {
+   "name": "Radar",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "canvas",
+    "hero",
+    "radar",
+    "scene",
+    "shader"
+   ]
+  },
+  {
+   "name": "RippleGrid",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "canvas",
+    "grid",
+    "hero",
+    "ripple",
+    "scene",
+    "shader"
+   ]
+  },
+  {
+   "name": "Scanner",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "canvas",
+    "hero",
+    "scanner",
+    "scene",
+    "shader"
+   ]
+  },
+  {
+   "name": "ShapeGrid",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "canvas",
+    "grid",
+    "hero",
+    "scene",
+    "shader",
+    "shape"
+   ]
+  },
+  {
+   "name": "ShapeWaves",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "canvas",
+    "hero",
+    "scene",
+    "shader",
+    "shape",
+    "waves"
+   ]
+  },
+  {
+   "name": "SideRays",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "canvas",
+    "hero",
+    "rays",
+    "scene",
+    "shader",
+    "side"
+   ]
+  },
+  {
+   "name": "Silk",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "canvas",
+    "hero",
+    "scene",
+    "shader",
+    "silk"
+   ]
+  },
+  {
+   "name": "SlicedWaves",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "canvas",
+    "hero",
+    "scene",
+    "shader",
+    "sliced",
+    "waves"
+   ]
+  },
+  {
+   "name": "SoftAurora",
+   "category": "Backgrounds",
+   "keywords": [
+    "aurora",
+    "background",
+    "canvas",
+    "hero",
+    "scene",
+    "shader",
+    "soft"
+   ]
+  },
+  {
+   "name": "Threads",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "canvas",
+    "hero",
+    "scene",
+    "shader",
+    "threads"
+   ]
+  },
+  {
+   "name": "Topography",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "canvas",
+    "hero",
+    "scene",
+    "shader",
+    "topography"
+   ]
+  },
+  {
+   "name": "Waves",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "canvas",
+    "hero",
+    "scene",
+    "shader",
+    "waves"
+   ]
+  },
+  {
+   "name": "WebThreads",
+   "category": "Backgrounds",
+   "keywords": [
+    "background",
+    "canvas",
+    "hero",
+    "scene",
+    "shader",
+    "threads",
+    "web"
+   ]
+  },
+  {
+   "name": "AccordionGallery",
+   "category": "Components",
+   "keywords": [
+    "accordion",
+    "card",
+    "carousel",
+    "component",
+    "gallery",
+    "layout",
+    "menu",
+    "navigation",
+    "ui"
+   ]
+  },
+  {
+   "name": "AnimatedList",
+   "category": "Components",
+   "keywords": [
+    "animated",
+    "card",
+    "carousel",
+    "component",
+    "gallery",
+    "layout",
+    "list",
+    "menu",
+    "navigation",
+    "ui"
+   ]
+  },
+  {
+   "name": "BorderGlow",
+   "category": "Components",
+   "keywords": [
+    "border",
+    "card",
+    "carousel",
+    "component",
+    "gallery",
+    "glow",
+    "layout",
+    "menu",
+    "navigation",
+    "ui"
+   ]
+  },
+  {
+   "name": "BounceCards",
+   "category": "Components",
+   "keywords": [
+    "bounce",
+    "card",
+    "cards",
+    "carousel",
+    "component",
+    "gallery",
+    "layout",
+    "menu",
+    "navigation",
+    "ui"
+   ]
+  },
+  {
+   "name": "BubbleMenu",
+   "category": "Components",
+   "keywords": [
+    "bubble",
+    "card",
+    "carousel",
+    "component",
+    "gallery",
+    "layout",
+    "menu",
+    "navigation",
+    "ui"
+   ]
+  },
+  {
+   "name": "CardNav",
+   "category": "Components",
+   "keywords": [
+    "card",
+    "carousel",
+    "component",
+    "gallery",
+    "layout",
+    "menu",
+    "nav",
+    "navigation",
+    "ui"
+   ]
+  },
+  {
+   "name": "CardSwap",
+   "category": "Components",
+   "keywords": [
+    "card",
+    "carousel",
+    "component",
+    "gallery",
+    "layout",
+    "menu",
+    "navigation",
+    "swap",
+    "ui"
+   ]
+  },
+  {
+   "name": "Carousel",
+   "category": "Components",
+   "keywords": [
+    "card",
+    "carousel",
+    "component",
+    "gallery",
+    "layout",
+    "menu",
+    "navigation",
+    "ui"
+   ]
+  },
+  {
+   "name": "ChromaGrid",
+   "category": "Components",
+   "keywords": [
+    "card",
+    "carousel",
+    "chroma",
+    "component",
+    "gallery",
+    "grid",
+    "layout",
+    "menu",
+    "navigation",
+    "ui"
+   ]
+  },
+  {
+   "name": "CircularCarousel",
+   "category": "Components",
+   "keywords": [
+    "card",
+    "carousel",
+    "circular",
+    "component",
+    "gallery",
+    "layout",
+    "menu",
+    "navigation",
+    "ui"
+   ]
+  },
+  {
+   "name": "CircularGallery",
+   "category": "Components",
+   "keywords": [
+    "card",
+    "carousel",
+    "circular",
+    "component",
+    "gallery",
+    "layout",
+    "menu",
+    "navigation",
+    "ui"
+   ]
+  },
+  {
+   "name": "Counter",
+   "category": "Components",
+   "keywords": [
+    "card",
+    "carousel",
+    "component",
+    "counter",
+    "gallery",
+    "layout",
+    "menu",
+    "navigation",
+    "ui"
+   ]
+  },
+  {
+   "name": "CurvedInput",
+   "category": "Components",
+   "keywords": [
+    "card",
+    "carousel",
+    "component",
+    "curved",
+    "gallery",
+    "input",
+    "layout",
+    "menu",
+    "navigation",
+    "ui"
+   ]
+  },
+  {
+   "name": "DecayCard",
+   "category": "Components",
+   "keywords": [
+    "card",
+    "carousel",
+    "component",
+    "decay",
+    "gallery",
+    "layout",
+    "menu",
+    "navigation",
+    "ui"
+   ]
+  },
+  {
+   "name": "DepthCarousel",
+   "category": "Components",
+   "keywords": [
+    "card",
+    "carousel",
+    "component",
+    "depth",
+    "gallery",
+    "layout",
+    "menu",
+    "navigation",
+    "ui"
+   ]
+  },
+  {
+   "name": "Dock",
+   "category": "Components",
+   "keywords": [
+    "card",
+    "carousel",
+    "component",
+    "dock",
+    "gallery",
+    "layout",
+    "menu",
+    "navigation",
+    "ui"
+   ]
+  },
+  {
+   "name": "DomeGallery",
+   "category": "Components",
+   "keywords": [
+    "card",
+    "carousel",
+    "component",
+    "dome",
+    "gallery",
+    "layout",
+    "menu",
+    "navigation",
+    "ui"
+   ]
+  },
+  {
+   "name": "DriftWall",
+   "category": "Components",
+   "keywords": [
+    "card",
+    "carousel",
+    "component",
+    "drift",
+    "gallery",
+    "layout",
+    "menu",
+    "navigation",
+    "ui",
+    "wall"
+   ]
+  },
+  {
+   "name": "ElasticSlider",
+   "category": "Components",
+   "keywords": [
+    "card",
+    "carousel",
+    "component",
+    "elastic",
+    "gallery",
+    "layout",
+    "menu",
+    "navigation",
+    "slider",
+    "ui"
+   ]
+  },
+  {
+   "name": "FlexCarousel",
+   "category": "Components",
+   "keywords": [
+    "card",
+    "carousel",
+    "component",
+    "flex",
+    "gallery",
+    "layout",
+    "menu",
+    "navigation",
+    "ui"
+   ]
+  },
+  {
+   "name": "FlowingMenu",
+   "category": "Components",
+   "keywords": [
+    "card",
+    "carousel",
+    "component",
+    "flowing",
+    "gallery",
+    "layout",
+    "menu",
+    "navigation",
+    "ui"
+   ]
+  },
+  {
+   "name": "FluidGlass",
+   "category": "Components",
+   "keywords": [
+    "card",
+    "carousel",
+    "component",
+    "fluid",
+    "gallery",
+    "glass",
+    "layout",
+    "menu",
+    "navigation",
+    "ui"
+   ]
+  },
+  {
+   "name": "FlyingPosters",
+   "category": "Components",
+   "keywords": [
+    "card",
+    "carousel",
+    "component",
+    "flying",
+    "gallery",
+    "layout",
+    "menu",
+    "navigation",
+    "posters",
+    "ui"
+   ]
+  },
+  {
+   "name": "Folder",
+   "category": "Components",
+   "keywords": [
+    "card",
+    "carousel",
+    "component",
+    "folder",
+    "gallery",
+    "layout",
+    "menu",
+    "navigation",
+    "ui"
+   ]
+  },
+  {
+   "name": "GlassIcons",
+   "category": "Components",
+   "keywords": [
+    "card",
+    "carousel",
+    "component",
+    "gallery",
+    "glass",
+    "icons",
+    "layout",
+    "menu",
+    "navigation",
+    "ui"
+   ]
+  },
+  {
+   "name": "GlassSurface",
+   "category": "Components",
+   "keywords": [
+    "card",
+    "carousel",
+    "component",
+    "gallery",
+    "glass",
+    "layout",
+    "menu",
+    "navigation",
+    "surface",
+    "ui"
+   ]
+  },
+  {
+   "name": "GooeyNav",
+   "category": "Components",
+   "keywords": [
+    "card",
+    "carousel",
+    "component",
+    "gallery",
+    "gooey",
+    "layout",
+    "menu",
+    "nav",
+    "navigation",
+    "ui"
+   ]
+  },
+  {
+   "name": "HoloCard",
+   "category": "Components",
+   "keywords": [
+    "card",
+    "carousel",
+    "component",
+    "gallery",
+    "holo",
+    "layout",
+    "menu",
+    "navigation",
+    "ui"
+   ]
+  },
+  {
+   "name": "InfiniteMenu",
+   "category": "Components",
+   "keywords": [
+    "card",
+    "carousel",
+    "component",
+    "gallery",
+    "infinite",
+    "layout",
+    "menu",
+    "navigation",
+    "ui"
+   ]
+  },
+  {
+   "name": "InfiniteSpiral",
+   "category": "Components",
+   "keywords": [
+    "card",
+    "carousel",
+    "component",
+    "gallery",
+    "infinite",
+    "layout",
+    "menu",
+    "navigation",
+    "spiral",
+    "ui"
+   ]
+  },
+  {
+   "name": "Lanyard",
+   "category": "Components",
+   "keywords": [
+    "card",
+    "carousel",
+    "component",
+    "gallery",
+    "lanyard",
+    "layout",
+    "menu",
+    "navigation",
+    "ui"
+   ]
+  },
+  {
+   "name": "LineSidebar",
+   "category": "Components",
+   "keywords": [
+    "card",
+    "carousel",
+    "component",
+    "gallery",
+    "layout",
+    "line",
+    "menu",
+    "navigation",
+    "sidebar",
+    "ui"
+   ]
+  },
+  {
+   "name": "LiquidDrag",
+   "category": "Components",
+   "keywords": [
+    "card",
+    "carousel",
+    "component",
+    "drag",
+    "gallery",
+    "layout",
+    "liquid",
+    "menu",
+    "navigation",
+    "ui"
+   ]
+  },
+  {
+   "name": "MagicBento",
+   "category": "Components",
+   "keywords": [
+    "bento",
+    "card",
+    "carousel",
+    "component",
+    "gallery",
+    "layout",
+    "magic",
+    "menu",
+    "navigation",
+    "ui"
+   ]
+  },
+  {
+   "name": "Masonry",
+   "category": "Components",
+   "keywords": [
+    "card",
+    "carousel",
+    "component",
+    "gallery",
+    "layout",
+    "masonry",
+    "menu",
+    "navigation",
+    "ui"
+   ]
+  },
+  {
+   "name": "ModelViewer",
+   "category": "Components",
+   "keywords": [
+    "card",
+    "carousel",
+    "component",
+    "gallery",
+    "layout",
+    "menu",
+    "model",
+    "navigation",
+    "ui",
+    "viewer"
+   ]
+  },
+  {
+   "name": "MorphSlider",
+   "category": "Components",
+   "keywords": [
+    "card",
+    "carousel",
+    "component",
+    "gallery",
+    "layout",
+    "menu",
+    "morph",
+    "navigation",
+    "slider",
+    "ui"
+   ]
+  },
+  {
+   "name": "OptionWheel",
+   "category": "Components",
+   "keywords": [
+    "card",
+    "carousel",
+    "component",
+    "gallery",
+    "layout",
+    "menu",
+    "navigation",
+    "option",
+    "ui",
+    "wheel"
+   ]
+  },
+  {
+   "name": "PillNav",
+   "category": "Components",
+   "keywords": [
+    "card",
+    "carousel",
+    "component",
+    "gallery",
+    "layout",
+    "menu",
+    "nav",
+    "navigation",
+    "pill",
+    "ui"
+   ]
+  },
+  {
+   "name": "PixelCard",
+   "category": "Components",
+   "keywords": [
+    "card",
+    "carousel",
+    "component",
+    "gallery",
+    "layout",
+    "menu",
+    "navigation",
+    "pixel",
+    "ui"
+   ]
+  },
+  {
+   "name": "ProfileCard",
+   "category": "Components",
+   "keywords": [
+    "card",
+    "carousel",
+    "component",
+    "gallery",
+    "layout",
+    "menu",
+    "navigation",
+    "profile",
+    "ui"
+   ]
+  },
+  {
+   "name": "ReflectiveCard",
+   "category": "Components",
+   "keywords": [
+    "card",
+    "carousel",
+    "component",
+    "gallery",
+    "layout",
+    "menu",
+    "navigation",
+    "reflective",
+    "ui"
+   ]
+  },
+  {
+   "name": "ScrollStack",
+   "category": "Components",
+   "keywords": [
+    "card",
+    "carousel",
+    "component",
+    "gallery",
+    "layout",
+    "menu",
+    "navigation",
+    "scroll",
+    "stack",
+    "ui"
+   ]
+  },
+  {
+   "name": "SpecularButton",
+   "category": "Components",
+   "keywords": [
+    "button",
+    "card",
+    "carousel",
+    "component",
+    "gallery",
+    "layout",
+    "menu",
+    "navigation",
+    "specular",
+    "ui"
+   ]
+  },
+  {
+   "name": "SpotlightCard",
+   "category": "Components",
+   "keywords": [
+    "card",
+    "carousel",
+    "component",
+    "gallery",
+    "layout",
+    "menu",
+    "navigation",
+    "spotlight",
+    "ui"
+   ]
+  },
+  {
+   "name": "Stack",
+   "category": "Components",
+   "keywords": [
+    "card",
+    "carousel",
+    "component",
+    "gallery",
+    "layout",
+    "menu",
+    "navigation",
+    "stack",
+    "ui"
+   ]
+  },
+  {
+   "name": "StaggeredMenu",
+   "category": "Components",
+   "keywords": [
+    "card",
+    "carousel",
+    "component",
+    "gallery",
+    "layout",
+    "menu",
+    "navigation",
+    "staggered",
+    "ui"
+   ]
+  },
+  {
+   "name": "Stepper",
+   "category": "Components",
+   "keywords": [
+    "card",
+    "carousel",
+    "component",
+    "gallery",
+    "layout",
+    "menu",
+    "navigation",
+    "stepper",
+    "ui"
+   ]
+  },
+  {
+   "name": "TiltedCard",
+   "category": "Components",
+   "keywords": [
+    "card",
+    "carousel",
+    "component",
+    "gallery",
+    "layout",
+    "menu",
+    "navigation",
+    "tilted",
+    "ui"
+   ]
+  },
+  {
+   "name": "ActivityRibbon",
+   "category": "Micro",
+   "keywords": [
+    "activity",
+    "button",
+    "control",
+    "feedback",
+    "interaction",
+    "loader",
+    "micro",
+    "ribbon",
+    "sound",
+    "switch"
+   ]
+  },
+  {
+   "name": "AgentGate",
+   "category": "Micro",
+   "keywords": [
+    "agent",
+    "button",
+    "control",
+    "feedback",
+    "gate",
+    "interaction",
+    "loader",
+    "micro",
+    "sound",
+    "switch"
+   ]
+  },
+  {
+   "name": "AgentRelay",
+   "category": "Micro",
+   "keywords": [
+    "agent",
+    "button",
+    "control",
+    "feedback",
+    "interaction",
+    "loader",
+    "micro",
+    "relay",
+    "sound",
+    "switch"
+   ]
+  },
+  {
+   "name": "BellToggle",
+   "category": "Micro",
+   "keywords": [
+    "bell",
+    "button",
+    "control",
+    "feedback",
+    "interaction",
+    "loader",
+    "micro",
+    "sound",
+    "switch",
+    "toggle"
+   ]
+  },
+  {
+   "name": "BranchedMenu",
+   "category": "Micro",
+   "keywords": [
+    "branched",
+    "button",
+    "control",
+    "feedback",
+    "interaction",
+    "loader",
+    "menu",
+    "micro",
+    "sound",
+    "switch"
+   ]
+  },
+  {
+   "name": "CallChip",
+   "category": "Micro",
+   "keywords": [
+    "button",
+    "call",
+    "chip",
+    "control",
+    "feedback",
+    "interaction",
+    "loader",
+    "micro",
+    "sound",
+    "switch"
+   ]
+  },
+  {
+   "name": "ChapterRail",
+   "category": "Micro",
+   "keywords": [
+    "button",
+    "chapter",
+    "control",
+    "feedback",
+    "interaction",
+    "loader",
+    "micro",
+    "rail",
+    "sound",
+    "switch"
+   ]
+  },
+  {
+   "name": "CodeSlots",
+   "category": "Micro",
+   "keywords": [
+    "button",
+    "code",
+    "control",
+    "feedback",
+    "interaction",
+    "loader",
+    "micro",
+    "slots",
+    "sound",
+    "switch"
+   ]
+  },
+  {
+   "name": "CometDial",
+   "category": "Micro",
+   "keywords": [
+    "button",
+    "comet",
+    "control",
+    "dial",
+    "feedback",
+    "interaction",
+    "loader",
+    "micro",
+    "sound",
+    "switch"
+   ]
+  },
+  {
+   "name": "ContextMeter",
+   "category": "Micro",
+   "keywords": [
+    "button",
+    "context",
+    "control",
+    "feedback",
+    "interaction",
+    "loader",
+    "meter",
+    "micro",
+    "sound",
+    "switch"
+   ]
+  },
+  {
+   "name": "DodgeField",
+   "category": "Micro",
+   "keywords": [
+    "button",
+    "control",
+    "dodge",
+    "feedback",
+    "field",
+    "interaction",
+    "loader",
+    "micro",
+    "sound",
+    "switch"
+   ]
+  },
+  {
+   "name": "FlipCard",
+   "category": "Micro",
+   "keywords": [
+    "button",
+    "card",
+    "control",
+    "feedback",
+    "flip",
+    "interaction",
+    "loader",
+    "micro",
+    "sound",
+    "switch"
+   ]
+  },
+  {
+   "name": "FlyingButton",
+   "category": "Micro",
+   "keywords": [
+    "button",
+    "control",
+    "feedback",
+    "flying",
+    "interaction",
+    "loader",
+    "micro",
+    "sound",
+    "switch"
+   ]
+  },
+  {
+   "name": "FocusLens",
+   "category": "Micro",
+   "keywords": [
+    "button",
+    "control",
+    "feedback",
+    "focus",
+    "interaction",
+    "lens",
+    "loader",
+    "micro",
+    "sound",
+    "switch"
+   ]
+  },
+  {
+   "name": "FoldSend",
+   "category": "Micro",
+   "keywords": [
+    "button",
+    "control",
+    "feedback",
+    "fold",
+    "interaction",
+    "loader",
+    "micro",
+    "send",
+    "sound",
+    "switch"
+   ]
+  },
+  {
+   "name": "FolderFloat",
+   "category": "Micro",
+   "keywords": [
+    "button",
+    "control",
+    "feedback",
+    "float",
+    "folder",
+    "interaction",
+    "loader",
+    "micro",
+    "sound",
+    "switch"
+   ]
+  },
+  {
+   "name": "FuseButton",
+   "category": "Micro",
+   "keywords": [
+    "button",
+    "control",
+    "feedback",
+    "fuse",
+    "interaction",
+    "loader",
+    "micro",
+    "sound",
+    "switch"
+   ]
+  },
+  {
+   "name": "GhostComplete",
+   "category": "Micro",
+   "keywords": [
+    "button",
+    "complete",
+    "control",
+    "feedback",
+    "ghost",
+    "interaction",
+    "loader",
+    "micro",
+    "sound",
+    "switch"
+   ]
+  },
+  {
+   "name": "GlideSelect",
+   "category": "Micro",
+   "keywords": [
+    "button",
+    "control",
+    "feedback",
+    "glide",
+    "interaction",
+    "loader",
+    "micro",
+    "select",
+    "sound",
+    "switch"
+   ]
+  },
+  {
+   "name": "HoldButton",
+   "category": "Micro",
+   "keywords": [
+    "button",
+    "control",
+    "feedback",
+    "hold",
+    "interaction",
+    "loader",
+    "micro",
+    "sound",
+    "switch"
+   ]
+  },
+  {
+   "name": "JellyRadio",
+   "category": "Micro",
+   "keywords": [
+    "button",
+    "control",
+    "feedback",
+    "interaction",
+    "jelly",
+    "loader",
+    "micro",
+    "radio",
+    "sound",
+    "switch"
+   ]
+  },
+  {
+   "name": "KeyReveal",
+   "category": "Micro",
+   "keywords": [
+    "button",
+    "control",
+    "feedback",
+    "interaction",
+    "key",
+    "loader",
+    "micro",
+    "reveal",
+    "sound",
+    "switch"
+   ]
+  },
+  {
+   "name": "LatticeLoader",
+   "category": "Micro",
+   "keywords": [
+    "button",
+    "control",
+    "feedback",
+    "interaction",
+    "lattice",
+    "loader",
+    "micro",
+    "sound",
+    "switch"
+   ]
+  },
+  {
+   "name": "MentionDeck",
+   "category": "Micro",
+   "keywords": [
+    "button",
+    "control",
+    "deck",
+    "feedback",
+    "interaction",
+    "loader",
+    "mention",
+    "micro",
+    "sound",
+    "switch"
+   ]
+  },
+  {
+   "name": "PaperCrumple",
+   "category": "Micro",
+   "keywords": [
+    "button",
+    "control",
+    "crumple",
+    "feedback",
+    "interaction",
+    "loader",
+    "micro",
+    "paper",
+    "sound",
+    "switch"
+   ]
+  },
+  {
+   "name": "PeekRating",
+   "category": "Micro",
+   "keywords": [
+    "button",
+    "control",
+    "feedback",
+    "interaction",
+    "loader",
+    "micro",
+    "peek",
+    "rating",
+    "sound",
+    "switch"
+   ]
+  },
+  {
+   "name": "PinCluster",
+   "category": "Micro",
+   "keywords": [
+    "button",
+    "cluster",
+    "control",
+    "feedback",
+    "interaction",
+    "loader",
+    "micro",
+    "pin",
+    "sound",
+    "switch"
+   ]
+  },
+  {
+   "name": "PromptBar",
+   "category": "Micro",
+   "keywords": [
+    "bar",
+    "button",
+    "control",
+    "feedback",
+    "interaction",
+    "loader",
+    "micro",
+    "prompt",
+    "sound",
+    "switch"
+   ]
+  },
+  {
+   "name": "PulseHeart",
+   "category": "Micro",
+   "keywords": [
+    "button",
+    "control",
+    "feedback",
+    "heart",
+    "interaction",
+    "loader",
+    "micro",
+    "pulse",
+    "sound",
+    "switch"
+   ]
+  },
+  {
+   "name": "RefineFrame",
+   "category": "Micro",
+   "keywords": [
+    "button",
+    "control",
+    "feedback",
+    "frame",
+    "interaction",
+    "loader",
+    "micro",
+    "refine",
+    "sound",
+    "switch"
+   ]
+  },
+  {
+   "name": "RewriteDiff",
+   "category": "Micro",
+   "keywords": [
+    "button",
+    "control",
+    "diff",
+    "feedback",
+    "interaction",
+    "loader",
+    "micro",
+    "rewrite",
+    "sound",
+    "switch"
+   ]
+  },
+  {
+   "name": "RubberSegment",
+   "category": "Micro",
+   "keywords": [
+    "button",
+    "control",
+    "feedback",
+    "interaction",
+    "loader",
+    "micro",
+    "rubber",
+    "segment",
+    "sound",
+    "switch"
+   ]
+  },
+  {
+   "name": "ScrubField",
+   "category": "Micro",
+   "keywords": [
+    "button",
+    "control",
+    "feedback",
+    "field",
+    "interaction",
+    "loader",
+    "micro",
+    "scrub",
+    "sound",
+    "switch"
+   ]
+  },
+  {
+   "name": "Shredder",
+   "category": "Micro",
+   "keywords": [
+    "button",
+    "control",
+    "feedback",
+    "interaction",
+    "loader",
+    "micro",
+    "shredder",
+    "sound",
+    "switch"
+   ]
+  },
+  {
+   "name": "SignalOrb",
+   "category": "Micro",
+   "keywords": [
+    "button",
+    "control",
+    "feedback",
+    "interaction",
+    "loader",
+    "micro",
+    "orb",
+    "signal",
+    "sound",
+    "switch"
+   ]
+  },
+  {
+   "name": "SlideCommit",
+   "category": "Micro",
+   "keywords": [
+    "button",
+    "commit",
+    "control",
+    "feedback",
+    "interaction",
+    "loader",
+    "micro",
+    "slide",
+    "sound",
+    "switch"
+   ]
+  },
+  {
+   "name": "SlingButton",
+   "category": "Micro",
+   "keywords": [
+    "button",
+    "control",
+    "feedback",
+    "interaction",
+    "loader",
+    "micro",
+    "sling",
+    "sound",
+    "switch"
+   ]
+  },
+  {
+   "name": "SloshGauge",
+   "category": "Micro",
+   "keywords": [
+    "button",
+    "control",
+    "feedback",
+    "gauge",
+    "interaction",
+    "loader",
+    "micro",
+    "slosh",
+    "sound",
+    "switch"
+   ]
+  },
+  {
+   "name": "SourceStack",
+   "category": "Micro",
+   "keywords": [
+    "button",
+    "control",
+    "feedback",
+    "interaction",
+    "loader",
+    "micro",
+    "sound",
+    "source",
+    "stack",
+    "switch"
+   ]
+  },
+  {
+   "name": "SpringCheck",
+   "category": "Micro",
+   "keywords": [
+    "button",
+    "check",
+    "control",
+    "feedback",
+    "interaction",
+    "loader",
+    "micro",
+    "sound",
+    "spring",
+    "switch"
+   ]
+  },
+  {
+   "name": "SquishSwitch",
+   "category": "Micro",
+   "keywords": [
+    "button",
+    "control",
+    "feedback",
+    "interaction",
+    "loader",
+    "micro",
+    "sound",
+    "squish",
+    "switch"
+   ]
+  },
+  {
+   "name": "StatusMark",
+   "category": "Micro",
+   "keywords": [
+    "button",
+    "control",
+    "feedback",
+    "interaction",
+    "loader",
+    "mark",
+    "micro",
+    "sound",
+    "status",
+    "switch"
+   ]
+  },
+  {
+   "name": "SwipeRow",
+   "category": "Micro",
+   "keywords": [
+    "button",
+    "control",
+    "feedback",
+    "interaction",
+    "loader",
+    "micro",
+    "row",
+    "sound",
+    "swipe",
+    "switch"
+   ]
+  },
+  {
+   "name": "SwipeToast",
+   "category": "Micro",
+   "keywords": [
+    "button",
+    "control",
+    "feedback",
+    "interaction",
+    "loader",
+    "micro",
+    "sound",
+    "swipe",
+    "switch",
+    "toast"
+   ]
+  },
+  {
+   "name": "TearTicket",
+   "category": "Micro",
+   "keywords": [
+    "button",
+    "control",
+    "feedback",
+    "interaction",
+    "loader",
+    "micro",
+    "sound",
+    "switch",
+    "tear",
+    "ticket"
+   ]
+  },
+  {
+   "name": "ThoughtLine",
+   "category": "Micro",
+   "keywords": [
+    "button",
+    "control",
+    "feedback",
+    "interaction",
+    "line",
+    "loader",
+    "micro",
+    "sound",
+    "switch",
+    "thought"
+   ]
+  },
+  {
+   "name": "TimeWheel",
+   "category": "Micro",
+   "keywords": [
+    "button",
+    "control",
+    "feedback",
+    "interaction",
+    "loader",
+    "micro",
+    "sound",
+    "switch",
+    "time",
+    "wheel"
+   ]
+  },
+  {
+   "name": "TrimRange",
+   "category": "Micro",
+   "keywords": [
+    "button",
+    "control",
+    "feedback",
+    "interaction",
+    "loader",
+    "micro",
+    "range",
+    "sound",
+    "switch",
+    "trim"
+   ]
+  },
+  {
+   "name": "VoicePill",
+   "category": "Micro",
+   "keywords": [
+    "button",
+    "control",
+    "feedback",
+    "interaction",
+    "loader",
+    "micro",
+    "pill",
+    "sound",
+    "switch",
+    "voice"
+   ]
+  },
+  {
+   "name": "WakeSlider",
+   "category": "Micro",
+   "keywords": [
+    "button",
+    "control",
+    "feedback",
+    "interaction",
+    "loader",
+    "micro",
+    "slider",
+    "sound",
+    "switch",
+    "wake"
+   ]
+  },
+  {
+   "name": "WarmTooltip",
+   "category": "Micro",
+   "keywords": [
+    "button",
+    "control",
+    "feedback",
+    "interaction",
+    "loader",
+    "micro",
+    "sound",
+    "switch",
+    "tooltip",
+    "warm"
+   ]
+  },
+  {
+   "name": "ASCIIText",
+   "category": "TextAnimations",
+   "keywords": [
+    "ascii",
+    "heading",
+    "headline",
+    "reveal",
+    "text",
+    "title",
+    "typography"
+   ]
+  },
+  {
+   "name": "BlurText",
+   "category": "TextAnimations",
+   "keywords": [
+    "blur",
+    "heading",
+    "headline",
+    "reveal",
+    "text",
+    "title",
+    "typography"
+   ]
+  },
+  {
+   "name": "CircularText",
+   "category": "TextAnimations",
+   "keywords": [
+    "circular",
+    "heading",
+    "headline",
+    "reveal",
+    "text",
+    "title",
+    "typography"
+   ]
+  },
+  {
+   "name": "CountUp",
+   "category": "TextAnimations",
+   "keywords": [
+    "count",
+    "heading",
+    "headline",
+    "reveal",
+    "text",
+    "title",
+    "typography",
+    "up"
+   ]
+  },
+  {
+   "name": "CurvedLoop",
+   "category": "TextAnimations",
+   "keywords": [
+    "curved",
+    "heading",
+    "headline",
+    "loop",
+    "reveal",
+    "text",
+    "title",
+    "typography"
+   ]
+  },
+  {
+   "name": "DecryptedText",
+   "category": "TextAnimations",
+   "keywords": [
+    "decrypted",
+    "heading",
+    "headline",
+    "reveal",
+    "text",
+    "title",
+    "typography"
+   ]
+  },
+  {
+   "name": "DepthText",
+   "category": "TextAnimations",
+   "keywords": [
+    "depth",
+    "heading",
+    "headline",
+    "reveal",
+    "text",
+    "title",
+    "typography"
+   ]
+  },
+  {
+   "name": "EchoText",
+   "category": "TextAnimations",
+   "keywords": [
+    "echo",
+    "heading",
+    "headline",
+    "reveal",
+    "text",
+    "title",
+    "typography"
+   ]
+  },
+  {
+   "name": "FallingText",
+   "category": "TextAnimations",
+   "keywords": [
+    "falling",
+    "heading",
+    "headline",
+    "reveal",
+    "text",
+    "title",
+    "typography"
+   ]
+  },
+  {
+   "name": "FoldText",
+   "category": "TextAnimations",
+   "keywords": [
+    "fold",
+    "heading",
+    "headline",
+    "reveal",
+    "text",
+    "title",
+    "typography"
+   ]
+  },
+  {
+   "name": "FuzzyText",
+   "category": "TextAnimations",
+   "keywords": [
+    "fuzzy",
+    "heading",
+    "headline",
+    "reveal",
+    "text",
+    "title",
+    "typography"
+   ]
+  },
+  {
+   "name": "GlitchText",
+   "category": "TextAnimations",
+   "keywords": [
+    "glitch",
+    "heading",
+    "headline",
+    "reveal",
+    "text",
+    "title",
+    "typography"
+   ]
+  },
+  {
+   "name": "GradientText",
+   "category": "TextAnimations",
+   "keywords": [
+    "gradient",
+    "heading",
+    "headline",
+    "reveal",
+    "text",
+    "title",
+    "typography"
+   ]
+  },
+  {
+   "name": "MaskedHeading",
+   "category": "TextAnimations",
+   "keywords": [
+    "heading",
+    "headline",
+    "masked",
+    "reveal",
+    "text",
+    "title",
+    "typography"
+   ]
+  },
+  {
+   "name": "NeonText",
+   "category": "TextAnimations",
+   "keywords": [
+    "heading",
+    "headline",
+    "neon",
+    "reveal",
+    "text",
+    "title",
+    "typography"
+   ]
+  },
+  {
+   "name": "ParticleText",
+   "category": "TextAnimations",
+   "keywords": [
+    "heading",
+    "headline",
+    "particle",
+    "reveal",
+    "text",
+    "title",
+    "typography"
+   ]
+  },
+  {
+   "name": "RotatingText",
+   "category": "TextAnimations",
+   "keywords": [
+    "heading",
+    "headline",
+    "reveal",
+    "rotating",
+    "text",
+    "title",
+    "typography"
+   ]
+  },
+  {
+   "name": "ScrambledText",
+   "category": "TextAnimations",
+   "keywords": [
+    "heading",
+    "headline",
+    "reveal",
+    "scrambled",
+    "text",
+    "title",
+    "typography"
+   ]
+  },
+  {
+   "name": "ScrollFloat",
+   "category": "TextAnimations",
+   "keywords": [
+    "float",
+    "heading",
+    "headline",
+    "reveal",
+    "scroll",
+    "text",
+    "title",
+    "typography"
+   ]
+  },
+  {
+   "name": "ScrollReveal",
+   "category": "TextAnimations",
+   "keywords": [
+    "heading",
+    "headline",
+    "reveal",
+    "scroll",
+    "text",
+    "title",
+    "typography"
+   ]
+  },
+  {
+   "name": "ScrollVelocity",
+   "category": "TextAnimations",
+   "keywords": [
+    "heading",
+    "headline",
+    "reveal",
+    "scroll",
+    "text",
+    "title",
+    "typography",
+    "velocity"
+   ]
+  },
+  {
+   "name": "ShinyText",
+   "category": "TextAnimations",
+   "keywords": [
+    "heading",
+    "headline",
+    "reveal",
+    "shiny",
+    "text",
+    "title",
+    "typography"
+   ]
+  },
+  {
+   "name": "Shuffle",
+   "category": "TextAnimations",
+   "keywords": [
+    "heading",
+    "headline",
+    "reveal",
+    "shuffle",
+    "text",
+    "title",
+    "typography"
+   ]
+  },
+  {
+   "name": "SplitFlapText",
+   "category": "TextAnimations",
+   "keywords": [
+    "flap",
+    "heading",
+    "headline",
+    "reveal",
+    "split",
+    "text",
+    "title",
+    "typography"
+   ]
+  },
+  {
+   "name": "SplitText",
+   "category": "TextAnimations",
+   "keywords": [
+    "heading",
+    "headline",
+    "reveal",
+    "split",
+    "text",
+    "title",
+    "typography"
+   ]
+  },
+  {
+   "name": "StrokeText",
+   "category": "TextAnimations",
+   "keywords": [
+    "heading",
+    "headline",
+    "reveal",
+    "stroke",
+    "text",
+    "title",
+    "typography"
+   ]
+  },
+  {
+   "name": "TechText",
+   "category": "TextAnimations",
+   "keywords": [
+    "heading",
+    "headline",
+    "reveal",
+    "tech",
+    "text",
+    "title",
+    "typography"
+   ]
+  },
+  {
+   "name": "TextCursor",
+   "category": "TextAnimations",
+   "keywords": [
+    "cursor",
+    "heading",
+    "headline",
+    "reveal",
+    "text",
+    "title",
+    "typography"
+   ]
+  },
+  {
+   "name": "TextLoop",
+   "category": "TextAnimations",
+   "keywords": [
+    "heading",
+    "headline",
+    "loop",
+    "reveal",
+    "text",
+    "title",
+    "typography"
+   ]
+  },
+  {
+   "name": "TextPressure",
+   "category": "TextAnimations",
+   "keywords": [
+    "heading",
+    "headline",
+    "pressure",
+    "reveal",
+    "text",
+    "title",
+    "typography"
+   ]
+  },
+  {
+   "name": "TextType",
+   "category": "TextAnimations",
+   "keywords": [
+    "heading",
+    "headline",
+    "reveal",
+    "text",
+    "title",
+    "type",
+    "typography"
+   ]
+  },
+  {
+   "name": "TrueFocus",
+   "category": "TextAnimations",
+   "keywords": [
+    "focus",
+    "heading",
+    "headline",
+    "reveal",
+    "text",
+    "title",
+    "true",
+    "typography"
+   ]
+  },
+  {
+   "name": "VariableProximity",
+   "category": "TextAnimations",
+   "keywords": [
+    "heading",
+    "headline",
+    "proximity",
+    "reveal",
+    "text",
+    "title",
+    "typography",
+    "variable"
+   ]
+  },
+  {
+   "name": "WarpText",
+   "category": "TextAnimations",
+   "keywords": [
+    "heading",
+    "headline",
+    "reveal",
+    "text",
+    "title",
+    "typography",
+    "warp"
+   ]
+  }
+ ]
+}

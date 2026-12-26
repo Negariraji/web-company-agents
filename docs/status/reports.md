@@ -76,3 +76,10 @@ Newest last. Format: docs/templates/agent-report.md
 - Access or permission asked: none. Changing the approved plan of 001 would need a new G3 approval; I did not change it.
 - Skills run: parallel-grouping/check-groups.js (exit 0, 6 warnings); selftest 59 of 59 passed, including 12 orchestrator checks (refuses before G3, dry run starts nothing, risky task waits for a human, 3 failed attempts block a task, a "done" without evidence is not accepted, unknown dependency stops the run).
 - Not verified: the orchestrator was tested with a demo runner, not with a real AI agent tool; the AGENT_RUNNER examples in agent-runtime.js must be adapted to your tool's command line.
+
+### frontend-engineer - react-bits-integration skill - 2026-12-26 20:40
+- Work done: added the skill react-bits-integration so the frontend agents can use the animated components of reactbits.dev. It contains a names-only index of 242 free items (category and keywords, no source), find-reference.js, check-reference.js (notice file and reduced-motion handling), guard-redistribution.js (CI refuses React component files inside the toolkit).
+- Problems: the library license is MIT + Commons Clause. It allows use inside a client's website or product but forbids selling or redistributing the components themselves, alone, in a bundle or ported. Therefore no library source is stored in this repository; items are installed from the official registry inside the client's own project, with their notice file. Pro items are paid and are not listed.
+- Access or permission asked: new dependencies of a React project (gsap, three, ...) need human approval before an agent installs them. A React project is also not what site-builder produces (plain HTML), so this skill is for projects that the human approves as React.
+- Skills run: react-bits-integration scripts via tools/selftest.sh (9 new checks, 68 of 68 passed).
+- Not verified: the names were read from the repository tree, not checked against https://reactbits.dev/r/registry.json (not reachable from here); no component was installed or rendered; the search is by keywords, so a human should look at the candidates.
