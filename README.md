@@ -10,3 +10,5 @@ Start: give the request to the `orchestrator` agent. See `docs/workflow.md`.
 - `tools/verify-all.js` and `.github/workflows/gates.yml` check evidence in CI, so work cannot be marked done even if a hook did not run.
 
 - Book-aligned extras: `tools/rerun-evidence.js` (CI repeats the scripts, so a forged log fails), `tests/a11y` (axe), `lighthouserc.json`, `perf-budgets.json`, `.mcp.json` (pinned template), `docs/branch-protection.md`.
+
+- `tools/orchestrator/` is the book's orchestrator as a small dependency-free program: `node tools/orchestrator/run.js specs/NNN`. It checks G3 first, runs ready tasks (max 3 in parallel), limits attempts and budget, accepts a task only with evidence, uses a different agent as reviewer and always sends risky tasks (auth, payments, pii, migration) to a human. Without `AGENT_RUNNER` it only writes briefs (dry run). It works with any agent tool that has a command line.

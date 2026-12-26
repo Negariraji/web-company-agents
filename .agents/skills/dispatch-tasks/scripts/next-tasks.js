@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 // dispatch-tasks: node next-tasks.js specs/NNN   -> lists ready tasks, writes briefs to project/dispatch/
 const fs = require("fs"), path = require("path");
+const { loadBoard } = require(require("path").resolve(__dirname, "../../../../tools/orchestrator/board"));
 const dir = process.argv[2]; if (!dir) { console.error("usage: next-tasks.js specs/NNN"); process.exit(2); }
 const tf = path.join(dir, "tasks.md"), gf = path.join(dir, "gates.yaml");
-const rows = fs.readFileSync(tf, "utf8").split("\n").map(l => l.split("|").map(s => s.trim())).filter(c => /^T-\d+-\d+$/.test(c[1] || "")).map(c => ({ id: c[1], title: c[2], owner: c[3], deps: /^(none|-|)$/i.test(c[4]) ? [] : c[4].split(/[,\s]+/).filter(Boolean), group: c[5], files: c[6], status: c[7] }));
+const rows = loadBoard(tf).map(t => ({ ...t, deps: t.dependsOn }));
 const g3 = fs.existsSync(gf) && /^G3:\s*\{/m.test(fs.readFileSync(gf, "utf8"));
 if (!g3) { console.error("G3 (plan approved) is not recorded in " + gf + ". Do not dispatch build tasks."); process.exit(1); }
 const st = id => (rows.find(r => r.id === id) || {}).status;
