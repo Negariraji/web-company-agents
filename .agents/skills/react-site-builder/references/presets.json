@@ -1,0 +1,7 @@
+{
+  "note": "Names only. Items are fetched from the official registry into the client's project by apply-preset.js. Pick the JS-CSS variant (no Tailwind needed). License: MIT + Commons Clause, see the react-bits-integration skill.",
+  "presets": {
+    "none": { "items": [] },
+    "shop": { "items": [ { "name": "BlurText", "variant": "JS-CSS" }, { "name": "SpotlightCard", "variant": "JS-CSS" } ] }
+  }
+}

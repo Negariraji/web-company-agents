@@ -111,6 +111,14 @@ mkdir -p /tmp/rbk/.agents/skills/x; echo "x" > /tmp/rbk/.agents/skills/x/Copied.
 run 1 node $RB/guard-redistribution.js /tmp/rbk
 run 0 node $RB/guard-redistribution.js .
 rm -rf /tmp/rbp /tmp/rbk
+echo "--- react-site-builder"
+RS=.agents/skills/react-site-builder/scripts
+run 0 node $RS/build-react-site.js $D/site.json /tmp/rsb --preset none
+test -f /tmp/rsb/app/src/App.jsx && test -f /tmp/rsb/server.js; ok 0 $? "react app and backend were generated"
+run 2 node $RS/build-react-site.js $D/site.json /tmp/rsb2 --preset nope
+run 5 node $RS/apply-preset.js /tmp/rsb/app shop
+test ! -d /tmp/rsb/app/node_modules; ok 0 $? "nothing was installed when the registry is unreachable"
+rm -rf /tmp/rsb /tmp/rsb2
 echo "--- ownership and gates"
 run 0 node .agents/hooks/check-ownership.js frontend-engineer src/web/app/x.tsx
 run 2 node .agents/hooks/check-ownership.js frontend-engineer src/api/routes/orders.ts
