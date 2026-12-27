@@ -1,7 +1,72 @@
 {
   "note": "Names only. Items are fetched from the official registry into the client's project by apply-preset.js. Pick the JS-CSS variant (no Tailwind needed). License: MIT + Commons Clause, see the react-bits-integration skill.",
   "presets": {
-    "none": { "items": [] },
-    "shop": { "items": [ { "name": "BlurText", "variant": "JS-CSS" }, { "name": "SpotlightCard", "variant": "JS-CSS" } ] }
+    "none": {
+      "items": []
+    },
+    "shop": {
+      "items": [
+        {
+          "name": "BlurText",
+          "variant": "JS-CSS"
+        },
+        {
+          "name": "SpotlightCard",
+          "variant": "JS-CSS"
+        }
+      ],
+      "layout": "shop"
+    },
+    "company": {
+      "layout": "company",
+      "items": [
+        {
+          "name": "BlurText",
+          "variant": "JS-CSS"
+        },
+        {
+          "name": "SpotlightCard",
+          "variant": "JS-CSS"
+        },
+        {
+          "name": "CountUp",
+          "variant": "JS-CSS"
+        },
+        {
+          "name": "StarBorder",
+          "variant": "JS-CSS"
+        }
+      ]
+    },
+    "portfolio": {
+      "layout": "portfolio",
+      "items": [
+        {
+          "name": "BlurText",
+          "variant": "JS-CSS"
+        },
+        {
+          "name": "SpotlightCard",
+          "variant": "JS-CSS"
+        },
+        {
+          "name": "StarBorder",
+          "variant": "JS-CSS"
+        }
+      ]
+    },
+    "cafe": {
+      "layout": "cafe",
+      "items": [
+        {
+          "name": "BlurText",
+          "variant": "JS-CSS"
+        },
+        {
+          "name": "SpotlightCard",
+          "variant": "JS-CSS"
+        }
+      ]
+    }
   }
 }

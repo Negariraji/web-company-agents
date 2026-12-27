@@ -33,23 +33,31 @@ jobs:
         run: npx playwright test tests/a11y tests/e2e
 
   react-template:
-    # Builds the React template end to end with the real React Bits registry (the only place with network).
+    # Builds every React preset end to end with the real React Bits registry (the only place with network).
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        preset: [shop, company, portfolio, cafe]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
-      - name: Build the app from site.json
-        run: node .agents/skills/react-site-builder/scripts/build-react-site.js examples/001-demo-shop/site.json /tmp/rt --preset shop
+      - name: Build the app from site.json (the demo plus sample stats and works)
+        run: |
+          node -e 'const j=require("./examples/001-demo-shop/site.json");j.content=j.content||{};j.content.stats=[{value:1200,label:"مشتری راضی"},{value:15,label:"سال تجربه"}];j.content.works=[{title:"بازطراحی فروشگاه",text:"افزایش سرعت"},{title:"اپ سفارش",text:"سفارش از روی میز"}];require("fs").writeFileSync("/tmp/site-rich.json",JSON.stringify(j))'
+          node .agents/skills/react-site-builder/scripts/build-react-site.js /tmp/site-rich.json /tmp/rt --preset ${{ matrix.preset }}
       - name: TEST SIMULATION ONLY - pretend a human approved the dependencies (in a temp copy, never committed)
         run: |
           mkdir -p /tmp/rt/.agents
           echo '{"approved":["react","react-dom","vite","@vitejs/plugin-react","motion","gsap"]}' > /tmp/rt/.agents/approved-deps.json
           cd /tmp/rt && ln -s "$GITHUB_WORKSPACE/.agents/skills" .agents/skills || true
       - name: Add the React Bits components from the official registry
-        run: cd /tmp/rt && node "$GITHUB_WORKSPACE/.agents/skills/react-site-builder/scripts/apply-preset.js" app shop
+        run: cd /tmp/rt && node "$GITHUB_WORKSPACE/.agents/skills/react-site-builder/scripts/apply-preset.js" app ${{ matrix.preset }}
       - name: Install and build
         run: cd /tmp/rt/app && npm install --ignore-scripts && npm run build
+      - name: Page weight budget
+        run: node .agents/skills/bundle-budget/scripts/check-budget.js /tmp/rt/public
       - name: Scan source and check license notice
         run: |
           node .agents/skills/react-bits-integration/scripts/check-reference.js /tmp/rt/app
@@ -59,4 +67,4 @@ jobs:
           (ADMIN_PASSWORD=ci-test-only PORT=3000 node server.js &) ; sleep 2
           node -e "fetch('http://localhost:3000/assets/fonts/Vazirmatn.woff2').then(r=>{if(r.status!==200||!/woff2/.test(r.headers.get('content-type')))process.exit(1)})"
           cp -r "$GITHUB_WORKSPACE/tests" . ; cp "$GITHUB_WORKSPACE/playwright.config."* . 2>/dev/null || true
-          BASE_URL=http://localhost:3000 npx playwright test tests/e2e tests/a11y
+          if [ "${{ matrix.preset }}" = shop ]; then BASE_URL=http://localhost:3000 npx playwright test tests/e2e tests/a11y; else BASE_URL=http://localhost:3000 npx playwright test tests/a11y; fi
