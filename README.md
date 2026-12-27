@@ -18,3 +18,5 @@ Start: give the request to the `orchestrator` agent. See `docs/workflow.md`.
 - `tools/backend-security-test.js` starts the generated backend and checks login lockout, rate limits, proxy handling, server-side totals, path traversal and security headers. Run it on any generated `server.js`.
 
 - Ops skills with real scripts: `bundle-budget` (measures the built site), `safe-release` (release readiness, never deploys), `slo-and-alerts` (smoke check of a running site), `backup-restore` (backup, verify, restore of the data files) and `webhook-security` (static checks of payment and webhook code). They are required evidence for devops, frontend-performance, sre and integrations.
+
+- `tools/audit-company.js` lints the company: agent files vs ownership, skills that exist, evidence rules that point at real scripts, human-only files nobody owns. The ownership hook uses the most specific rule (so styling-a11y alone owns `src/web/components/ui/**`).
