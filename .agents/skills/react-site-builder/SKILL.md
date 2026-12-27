@@ -17,6 +17,16 @@ Use it when the spec asks for a more polished or animated look and a human appro
 6. Checks with evidence: html-check and contrast on the built page, scan-unsafe on `project/out/app/src`, react-bits-integration check-reference.js on `project/out/app`, dependency-hygiene check-deps.js on `project/out/app/package.json`, and the Playwright a11y and e2e tests.
 7. Report: preset used, dependencies added, checks, what you did not verify.
 
+## Presets (layout + components)
+| preset | for | page sections | React Bits items |
+|---|---|---|---|
+| shop | online shop | hero, why us, products, cart, about, contact | BlurText, SpotlightCard |
+| company | company site | hero, numbers (site.json content.stats), services, about, contact | BlurText, SpotlightCard, CountUp, StarBorder |
+| portfolio | portfolio | hero, works (content.works), skills, about, contact | BlurText, SpotlightCard, StarBorder |
+| cafe | cafe or restaurant | hero, menu with prices, cart, about, contact | BlurText, SpotlightCard |
+| none | no library | the shop layout with plain elements (or `--layout`) | none |
+Pick the preset from the interview (type of business). Optional content keys: `content.stats` = [{value, label}], `content.works` = [{title, text}].
+
 ## Rules
 - Never copy library code into the toolkit repository (license). The library code exists only inside the generated project.
 - Do not hand-edit files in `project/out`; change site.json or the preset and rebuild.
