@@ -17,7 +17,7 @@ const T={
  mono:{name:"مد تک‌رنگ",desc:"پوشاک، مد، کفش",c:["#e4e2de","#f5f4f2","#888888","#0b0b0b"],font:"Vazirmatn",hero:"#e4e2de",bg:"#f5f4f2",ink:"#0b0b0b",acc:"#0b0b0b",dark:"#0b0b0b"},
  night:{name:"تیره‌ی لوکس",desc:"جواهر، عطر، خدمات خاص",c:["#0f1420","#1a2133","#c9a45c","#f3ead8"],font:"Amiri",hero:"#0f1420",bg:"#151b2a",ink:"#f3ead8",acc:"#c9a45c",dark:"#0a0e17"}};
 function build(){
- const c=S.content;if(!c||!c.features||!c.products)return;const list=S.products?.length?S.products.map(([name,price,spec])=>({name,price,spec})):c.products;const t=T[S.tpl],m=S.tpl,acc=(S.tpl==="night"?HUEN:HUE)[S.accent]||S.accent||t.acc;
+ const c=S.content;if(!c||!c.features||!c.products)return;const list=S.products?.length?S.products.map(([name,price,spec])=>({name,price,spec})):c.products;if(!T[S.tpl]){console.error("قالب ناشناس: "+S.tpl+"\nمجاز: "+Object.keys(T).join(", "));process.exit(2)}const t=T[S.tpl],m=S.tpl,acc=(S.tpl==="night"?HUEN:HUE)[S.accent]||S.accent||t.acc;
  const h=v=>String(v??"").replace(/[&<>"']/g,x=>"&#"+x.charCodeAt(0)+";");
  const brand=h(S.info["نام برند"]),contact=S.info["راه تماس"];
  const pic=(k,cls,i=0)=>S.img[k]?`<div class="ph ${cls}"><img src="${S.img[k]}" alt="${h(k[0]==="p"?list[+k[1]]?.name:k[0]==="f"?c.features[+k[1]]?.title:S.info["نام برند"])}"></div>`:`<div class="ph ${cls} empty e${i%4}" aria-hidden="true"><i></i><b></b></div>`;
@@ -70,6 +70,7 @@ aside{position:absolute;left:24px;top:10px;display:grid;gap:12px}aside a{backgro
 @media(max-width:760px){.split,.tri,.intro,.cats{grid-template-columns:1fr}.prods{grid-template-columns:1fr 1fr}.split.flip>:first-child{order:0}aside,.side{display:none}.stage{height:460px}.main{width:80%;right:10%;left:10%}.giant{width:100%}.lead{left:24px;right:24px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}`;
  const O=S.opt,has=k=>O.feats.includes(k),pgs=O.pages;
+ const badPg=(pgs||[]).filter(k=>!Object.prototype.hasOwnProperty.call(PAGES,k));if(badPg.length){console.error("صفحه‌ی ناشناس در site.json: "+badPg.join(", ")+"\nمجاز: "+Object.keys(PAGES).join(", "));process.exit(2)}
  const desc=h(String(c.heroText||c.tagline||"").slice(0,155));
  const soon=a=>a.filter(has).map(k=>`<span class="chip">${FEATS[k].replace("اتصال به ","")} · به‌زودی</span>`).join("");
  const D=O.data||{},val=(k,n)=>String(D[k]?.[n]||"").trim();

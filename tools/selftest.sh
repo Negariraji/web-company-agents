@@ -162,6 +162,23 @@ run 2 node .agents/hooks/check-ownership.js devops .github/CODEOWNERS
 run 0 node .agents/hooks/check-ownership.js devops .github/workflows/gates.yml
 run 2 node .agents/hooks/check-ownership.js orchestrator specs/001-x/gates.yaml
 run 2 node .agents/hooks/check-ownership.js planner .agents/ownership.yaml
+echo "--- attack tests (each must be refused)"
+run 2 node tools/run-skill.js "T-1/../../x" site-builder build-site.js
+run 2 node tools/run-skill.js T-ATK site-builder "../../../x.js"
+run 2 node tools/run-skill.js T-ATK "../x" build-site.js
+mkdir -p src/web specs/9; echo "G1: null" > specs/9/gates.yaml; ln -sfn ../../specs/9 src/web/lnk
+run 2 node .agents/hooks/check-ownership.js frontend-engineer src/web/lnk/gates.yaml
+run 2 node .agents/hooks/check-ownership.js frontend-engineer ../outside.txt
+mkdir -p /tmp/emp; run 1 node .agents/skills/frontend-security/scripts/scan-unsafe.js /tmp/emp
+run 1 node .agents/skills/wcag-22-checks/scripts/html-check.js /tmp/emp
+run 1 node .agents/skills/bundle-budget/scripts/check-budget.js /tmp/emp
+node -e 'const j=require("./examples/001-demo-shop/site.json");j.opt={feats:["cart"],pages:["shop","x\u0022><script>alert(1)</script>"]};require("fs").writeFileSync("/tmp/atk-site.json",JSON.stringify(j))'
+run 2 node .agents/skills/site-builder/scripts/build-site.js /tmp/atk-site.json /tmp/atk-out
+node -e 'const j=require("./examples/001-demo-shop/site.json");j.tpl="nope";require("fs").writeFileSync("/tmp/atk-site.json",JSON.stringify(j))'; run 2 node .agents/skills/site-builder/scripts/build-site.js /tmp/atk-site.json /tmp/atk-out
+node -e 'const {runAgent}=require("./tools/orchestrator/agent-runtime.js");process.env.AGENT_RUNNER="echo {task}";runAgent("frontend-engineer",{task:"T-1;touch /tmp/pwned-by-task",prompt:"x"}).then(r=>{process.exit(r.ok?1:0)})'; ok 0 $? "task id with shell characters is refused by the orchestrator runtime"
+test ! -e /tmp/pwned-by-task; ok 0 $? "nothing was executed from the task id"
+node -e 'const {runAgent}=require("./tools/orchestrator/agent-runtime.js");process.env.AGENT_RUNNER="echo {task}";runAgent("frontend-engineer",{task:"../../../tmp/x",prompt:"x"}).then(r=>process.exit(r.ok?1:0))'; ok 0 $? "task id with .. is refused"
+rm -rf /tmp/emp /tmp/atk-site.json /tmp/atk-out src/web/lnk specs/9
 echo "--- ownership and gates"
 run 0 node .agents/hooks/check-ownership.js frontend-engineer src/web/app/x.tsx
 run 2 node .agents/hooks/check-ownership.js frontend-engineer src/api/routes/orders.ts

@@ -7,12 +7,15 @@
 // Without AGENT_RUNNER nothing is started (dry run): the brief is written to project/dispatch/ for you to hand to an agent.
 const fs = require("fs"), cp = require("child_process");
 function runAgent(agent, { task, prompt, timeoutMs = 3600e3 }) {
+  // ids come from files that agents write: never let them reach the shell as code
+if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,60}$/.test(agent) || (task && !/^[A-Za-z0-9][A-Za-z0-9._-]{0,60}$/.test(task))) return Promise.resolve({ ok: false, summary: `refused: unsafe agent or task id (${JSON.stringify([agent, task])})`, costUsd: 0 });
   fs.mkdirSync("project/dispatch", { recursive: true });
   const file = `project/dispatch/${task || agent}__${agent}.md`;
   fs.writeFileSync(file, `Agent: ${agent}\nTask: ${task || "-"}\n\n${prompt}\n\nRules: follow AGENTS.md; run your skill scripts with tools/run-skill.js; add your report to docs/status/reports.md with a "Skills run:" line; never edit specs/*/gates.yaml.\nIf you need a human decision, end your output with NEEDS_HUMAN: <question>.\n`);
   const tpl = process.env.AGENT_RUNNER;
   if (!tpl) return Promise.resolve({ dryRun: true, ok: true, summary: `brief written to ${file}`, costUsd: 0 });
-  const cmd = tpl.replace(/\{agent\}/g, agent).replace(/\{task\}/g, task || "").replace(/\{prompt_file\}/g, file);
+  const q = s => "'" + String(s).replace(/'/g, "'\\''") + "'";
+  const cmd = tpl.replace(/\{agent\}/g, q(agent)).replace(/\{task\}/g, q(task || "")).replace(/\{prompt_file\}/g, q(file));
   return new Promise(res => {
     const p = cp.spawn("bash", ["-c", cmd], { env: { ...process.env, AGENT: agent, TASK: task || "" } }); let out = "";
     const timer = setTimeout(() => p.kill(), timeoutMs);
