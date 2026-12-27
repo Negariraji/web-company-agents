@@ -4,6 +4,7 @@ const fs = require("fs"), path = require("path");
 const target = process.argv[2], rtl = process.argv.includes("--rtl");
 if (!target) { console.error("usage: html-check.js <file|dir> [--rtl]"); process.exit(2); }
 const files = []; (function walk(p) { if (fs.statSync(p).isDirectory()) fs.readdirSync(p).forEach(n => n !== "node_modules" && walk(path.join(p, n))); else if (/\.html?$/.test(p)) files.push(p); })(target);
+if (!files.length) { console.error("NOTHING CHECKED: no .html files in " + target + " (a check that looked at nothing proves nothing)"); process.exit(1); }
 const out = [];
 for (const f of files) {
   const h = fs.readFileSync(f, "utf8"), add = m => out.push(`${f}: ${m}`);

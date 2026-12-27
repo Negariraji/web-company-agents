@@ -7,6 +7,7 @@ const opt = (n, d) => { const i = a.indexOf("--" + n); return i >= 0 ? Number(a[
 const B = { js: opt("js", 170), css: opt("css", 40), font: opt("font", 150), html: opt("html", 120), total: opt("total", 500) };
 if (!fs.existsSync(dir)) { console.error("folder not found: " + dir); process.exit(2); }
 const files = []; (function walk(p) { for (const n of fs.readdirSync(p)) { const q = path.join(p, n), s = fs.statSync(q); s.isDirectory() ? walk(q) : files.push(q); } })(dir);
+if (!files.some(f => f.endsWith(".html"))) { console.error("NOTHING MEASURED: no .html file in " + dir + " (a check that looked at nothing proves nothing)"); process.exit(1); }
 const kb = b => Math.round(b / 102.4) / 10, gz = f => zlib.gzipSync(fs.readFileSync(f)).length;
 const sum = { js: 0, css: 0, font: 0, html: 0, img: 0, other: 0 };
 for (const f of files) { const e = path.extname(f).toLowerCase(), s = (e === ".woff2" || e === ".woff" || e === ".ttf") ? fs.statSync(f).size : gz(f); // fonts are already compressed

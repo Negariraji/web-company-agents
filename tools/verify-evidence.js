@@ -12,6 +12,7 @@ for (const r of req) {
   const last = runs[runs.length - 1], f = path.join("project", "evidence", task, `${r.skill}__${r.script}.txt`);
   if (!fs.existsSync(f)) { out.push(`evidence file missing: ${f}`); continue; }
   const h = crypto.createHash("sha256").update(fs.readFileSync(f, "utf8")).digest("hex");
+  if (r.targets && !(last.args || []).some(a => r.targets.some(x => String(a).includes(x)))) out.push(`${r.skill}/${r.script} ran on the wrong target (${JSON.stringify(last.args)}); it must check one of: ${r.targets.join(", ")}`);
   if (h !== last.sha256) out.push(`evidence file was changed after the run: ${f}`);
   if (last.exit !== 0) out.push(`${r.skill}/${r.script} last run failed (exit ${last.exit}); fix and run again`);
 }
