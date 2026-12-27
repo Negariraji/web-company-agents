@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // api-contract-first / rest-api-design: node check-contract.js api/openapi.yaml   (every operation needs x-authz, responses, and error responses)
+process.on("uncaughtException", e => { console.error("TOOL ERROR (bad or missing input): " + (e.code || e.name) + " - " + String(e.message).split("\n")[0] + "\nCheck the arguments in the Run section of this skill's SKILL.md. Exit code 2 means the check could not run; exit code 1 means it ran and found a problem."); process.exit(2); }); // guard
 const fs = require("fs"); const f = process.argv[2]; if (!f || !fs.existsSync(f)) { console.error("usage: check-contract.js <openapi.yaml>"); process.exit(2); }
 const lines = fs.readFileSync(f, "utf8").split("\n"), out = []; let path = null, ops = [];
 lines.forEach((l, i) => { let m; if ((m = l.match(/^  (\/\S*):\s*$/))) path = m[1]; else if (path && (m = l.match(/^    (get|post|put|patch|delete):\s*$/))) ops.push({ path, method: m[1].toUpperCase(), start: i, body: [] }); else if (ops.length && /^\s{5,}/.test(l)) ops[ops.length - 1].body.push(l); else if (/^\S/.test(l)) path = null; });

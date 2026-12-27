@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 // webhook-security / idempotency / stripe-checkout: node check-integrations.js [dir ...]   default: integrations src/api/services src/api/jobs
 // Static checks on payment and webhook code. If there is no such code, it says so and passes (nothing is connected, and the site must not claim otherwise).
+process.on("uncaughtException", e => { console.error("TOOL ERROR (bad or missing input): " + (e.code || e.name) + " - " + String(e.message).split("\n")[0] + "\nCheck the arguments in the Run section of this skill's SKILL.md. Exit code 2 means the check could not run; exit code 1 means it ran and found a problem."); process.exit(2); }); // guard
 const fs = require("fs"), path = require("path");
 const dirs = process.argv.slice(2).length ? process.argv.slice(2) : ["integrations", "src/api/services", "src/api/jobs"].filter(fs.existsSync);
+for (const d of process.argv.slice(2)) if (!fs.existsSync(d)) { console.error("folder not found: " + d + " (a check that looked at nothing proves nothing)"); process.exit(2); }
 const files = []; const walk = p => { if (!fs.existsSync(p)) return; for (const n of fs.readdirSync(p)) { if (["node_modules", ".git"].includes(n)) continue; const q = path.join(p, n), s = fs.statSync(q); s.isDirectory() ? walk(q) : /\.(js|mjs|ts|tsx)$/.test(n) && files.push(q); } };
 dirs.forEach(walk);
 if (!files.length) { console.log("OK: no integration code found; no payment or webhook is connected (the site must not claim one is)"); process.exit(0); }

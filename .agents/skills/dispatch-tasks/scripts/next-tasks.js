@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // dispatch-tasks: node next-tasks.js specs/NNN   -> lists ready tasks, writes briefs to project/dispatch/
+process.on("uncaughtException", e => { console.error("TOOL ERROR (bad or missing input): " + (e.code || e.name) + " - " + String(e.message).split("\n")[0] + "\nCheck the arguments in the Run section of this skill's SKILL.md. Exit code 2 means the check could not run; exit code 1 means it ran and found a problem."); process.exit(2); }); // guard
 const fs = require("fs"), path = require("path");
 const { loadBoard } = require(require("path").resolve(__dirname, "../../../../tools/orchestrator/board"));
 const dir = process.argv[2]; if (!dir) { console.error("usage: next-tasks.js specs/NNN"); process.exit(2); }

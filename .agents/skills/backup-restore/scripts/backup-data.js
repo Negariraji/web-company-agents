@@ -3,6 +3,7 @@
 //                 node backup-data.js verify <backup-dir>
 //                 node backup-data.js restore <backup-dir> <site-dir>   (refuses to overwrite unless --force)
 // Copies data/*.json into <backup-dir>/<timestamp>/ with a manifest of SHA-256 hashes. Orders contain phone numbers: keep backups private, never commit them.
+process.on("uncaughtException", e => { console.error("TOOL ERROR (bad or missing input): " + (e.code || e.name) + " - " + String(e.message).split("\n")[0] + "\nCheck the arguments in the Run section of this skill's SKILL.md. Exit code 2 means the check could not run; exit code 1 means it ran and found a problem."); process.exit(2); }); // guard
 const fs = require("fs"), path = require("path"), crypto = require("crypto");
 const [cmd, a1, a2] = process.argv.slice(2), force = process.argv.includes("--force"), sha = f => crypto.createHash("sha256").update(fs.readFileSync(f)).digest("hex");
 const die = (m, c = 1) => { console.error(m); process.exit(c); };

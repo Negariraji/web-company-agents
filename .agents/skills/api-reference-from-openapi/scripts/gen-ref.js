@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // api-reference-from-openapi: node gen-ref.js api/openapi.yaml docs/dev/api-reference.md
+process.on("uncaughtException", e => { console.error("TOOL ERROR (bad or missing input): " + (e.code || e.name) + " - " + String(e.message).split("\n")[0] + "\nCheck the arguments in the Run section of this skill's SKILL.md. Exit code 2 means the check could not run; exit code 1 means it ran and found a problem."); process.exit(2); }); // guard
 const fs = require("fs"); const [, , f, o = "docs/dev/api-reference.md"] = process.argv; if (!f) { console.error("usage: gen-ref.js <openapi.yaml> [out.md]"); process.exit(2); }
 const L = fs.readFileSync(f, "utf8").split("\n"); let path = null, cur = null; const ops = [];
 for (const l of L) { let m; if ((m = l.match(/^  (\/\S*):\s*$/))) path = m[1]; else if (path && (m = l.match(/^    (get|post|put|patch|delete):\s*$/))) ops.push(cur = { path, method: m[1].toUpperCase(), summary: "", authz: "", codes: [] }); else if (cur) { if ((m = l.match(/^\s+summary:\s*(.+)/))) cur.summary = m[1]; else if ((m = l.match(/^\s+x-authz:\s*(.+)/))) cur.authz = m[1]; else if ((m = l.match(/^\s{8}["']?(\d{3}|default)["']?:/))) cur.codes.push(m[1]); } }

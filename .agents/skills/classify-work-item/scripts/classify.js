@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // classify-work-item: node classify.js --text "request" [file ...]   -> prints JSON {lane,tags,reason}
+process.on("uncaughtException", e => { console.error("TOOL ERROR (bad or missing input): " + (e.code || e.name) + " - " + String(e.message).split("\n")[0] + "\nCheck the arguments in the Run section of this skill's SKILL.md. Exit code 2 means the check could not run; exit code 1 means it ran and found a problem."); process.exit(2); }); // guard
 const fs = require("fs"), path = require("path");
 const args = process.argv.slice(2); let text = "";
 const files = []; for (let i = 0; i < args.length; i++) { if (args[i] === "--text") text = args[++i] || ""; else files.push(args[i]); }

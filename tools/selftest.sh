@@ -182,6 +182,14 @@ node -e 'const {runAgent}=require("./tools/orchestrator/agent-runtime.js");proce
 test ! -e /tmp/pwned-by-task; ok 0 $? "nothing was executed from the task id"
 node -e 'const {runAgent}=require("./tools/orchestrator/agent-runtime.js");process.env.AGENT_RUNNER="echo {task}";runAgent("frontend-engineer",{task:"../../../tmp/x",prompt:"x"}).then(r=>process.exit(r.ok?1:0))'; ok 0 $? "task id with .. is refused"
 rm -rf /tmp/emp /tmp/atk-site.json /tmp/atk-out src/web/lnk specs/9
+echo "--- bad input gives exit 2 (tool error), not a stack trace"
+for SCR in frontend-security/scripts/scan-unsafe.js wcag-22-checks/scripts/contrast.js design-tokens/scripts/contrast.js status-digest/scripts/digest.js; do
+  node .agents/skills/$SCR /tmp/does-not-exist >/tmp/st.out 2>&1; c=$?; ! grep -q "    at " /tmp/st.out; ok 0 $? "$SCR: no stack trace on a missing input"; [ $c = 2 ] || [ $c = 1 ]; ok 0 $? "$SCR: exit code $c is 1 or 2"
+done
+run 2 node .agents/skills/dependency-hygiene/scripts/check-deps.js /tmp/does-not-exist/package.json
+run 2 node .agents/skills/webhook-security/scripts/check-integrations.js /tmp/does-not-exist
+echo "--- fuzz: bad input never gives a stack trace"
+run 0 node tools/fuzz-skills.js
 echo "--- ownership and gates"
 run 0 node .agents/hooks/check-ownership.js frontend-engineer src/web/app/x.tsx
 run 2 node .agents/hooks/check-ownership.js frontend-engineer src/api/routes/orders.ts

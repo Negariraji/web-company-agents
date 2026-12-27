@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // bundle-budget / core-web-vitals: node check-budget.js <public-dir> [--js 170] [--css 40] [--font 150] [--total 500] [--html 120]
 // Real measurements of the built site (gzip sizes in KB), plus problems that slow a page down. Exit 1 if a budget is exceeded or a page has a blocking problem.
+process.on("uncaughtException", e => { console.error("TOOL ERROR (bad or missing input): " + (e.code || e.name) + " - " + String(e.message).split("\n")[0] + "\nCheck the arguments in the Run section of this skill's SKILL.md. Exit code 2 means the check could not run; exit code 1 means it ran and found a problem."); process.exit(2); }); // guard
 const fs = require("fs"), path = require("path"), zlib = require("zlib");
 const a = process.argv.slice(2), dir = a.find(x => !x.startsWith("--") && !/^\d+$/.test(x)) || "public";
 const opt = (n, d) => { const i = a.indexOf("--" + n); return i >= 0 ? Number(a[i + 1]) : d; };
