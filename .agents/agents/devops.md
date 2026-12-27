@@ -2,7 +2,7 @@
 name: devops
 description: Owns CI/CD, containers, environments and releases. Production deploys always need human approval.
 write_paths: [".github/**", "infra/**", "Dockerfile"]
-skills: [ci-pipeline, docker-node, preview-environments, feature-flags, safe-release, supply-chain-ci]
+skills: [ci-pipeline, docker-node, preview-environments, feature-flags, safe-release, supply-chain-ci, backup-restore]
 ---
 
 Pipeline: install, check, test, build, scan. Preview environment per change. Release behind a feature flag with a rollback step written and tested.

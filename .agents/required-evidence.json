@@ -104,5 +104,29 @@
    "skill": "manage-budget",
    "script": "budget.js"
   }
+ ],
+ "devops": [
+  {
+   "skill": "safe-release",
+   "script": "check-release-ready.js"
+  }
+ ],
+ "frontend-performance": [
+  {
+   "skill": "bundle-budget",
+   "script": "check-budget.js"
+  }
+ ],
+ "sre": [
+  {
+   "skill": "slo-and-alerts",
+   "script": "smoke-check.js"
+  }
+ ],
+ "integrations": [
+  {
+   "skill": "webhook-security",
+   "script": "check-integrations.js"
+  }
  ]
 }

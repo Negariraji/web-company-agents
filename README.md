@@ -16,3 +16,5 @@ Start: give the request to the `orchestrator` agent. See `docs/workflow.md`.
 - `react-bits-integration` skill: lets the frontend agents use the React Bits animated components (reactbits.dev, MIT + Commons Clause). It keeps names only, installs from the official registry inside the client's project, and CI refuses any React component source in the toolkit (the license forbids redistributing the components).
 
 - `tools/backend-security-test.js` starts the generated backend and checks login lockout, rate limits, proxy handling, server-side totals, path traversal and security headers. Run it on any generated `server.js`.
+
+- Ops skills with real scripts: `bundle-budget` (measures the built site), `safe-release` (release readiness, never deploys), `slo-and-alerts` (smoke check of a running site), `backup-restore` (backup, verify, restore of the data files) and `webhook-security` (static checks of payment and webhook code). They are required evidence for devops, frontend-performance, sre and integrations.
