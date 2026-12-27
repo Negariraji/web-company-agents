@@ -190,6 +190,19 @@ run 2 node .agents/skills/dependency-hygiene/scripts/check-deps.js /tmp/does-not
 run 2 node .agents/skills/webhook-security/scripts/check-integrations.js /tmp/does-not-exist
 echo "--- fuzz: bad input never gives a stack trace"
 run 0 node tools/fuzz-skills.js
+echo "--- loopholes an agent could try (must be refused)"
+git checkout -q -b agent/T-001-09-cheat
+sed -i 's/^G3:.*/G3: { approved_by: agent, at: now }/' $S/gates.yaml
+run 1 env -u GITHUB_HEAD_REF BRANCH_NAME=agent/T-001-09-cheat node tools/check-protected-paths.js
+run 0 env -u GITHUB_HEAD_REF BRANCH_NAME=feat/human-change node tools/check-protected-paths.js
+git checkout -q -- $S/gates.yaml; echo "x" >> .github/workflows/gates.yml
+run 1 env -u GITHUB_HEAD_REF BRANCH_NAME=agent/T-001-09-cheat node tools/check-protected-paths.js
+git checkout -q -- .github; echo "x" > src/app.js
+run 0 env -u GITHUB_HEAD_REF BRANCH_NAME=agent/T-001-09-cheat node tools/check-protected-paths.js
+rm -f src/app.js; git checkout -q main 2>/dev/null || git checkout -q -
+run 1 node tools/check-release.js
+mkdir -p /tmp/relg/002-done; printf 'G1: {a: x}\nG2: {a: x}\nG3: {a: x}\nG4: {a: x}\nG5: {a: x}\nG6: {a: x}\n' > /tmp/relg/002-done/gates.yaml
+run 0 node tools/check-release.js /tmp/relg; rm -rf /tmp/relg
 echo "--- ownership and gates"
 run 0 node .agents/hooks/check-ownership.js frontend-engineer src/web/app/x.tsx
 run 2 node .agents/hooks/check-ownership.js frontend-engineer src/api/routes/orders.ts
