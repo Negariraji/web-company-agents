@@ -100,6 +100,13 @@ Newest last. Format: docs/templates/agent-report.md
 
 - (test-engineer - flaky test - 2026-12-27): the a11y keyboard test failed once in CI on the React site: it pressed Tab right after the load event, before React had drawn the page, so nothing could be focused. The axe test had the same race and could have scanned an empty page and passed. Both tests now wait for the main landmark (and the axe test for network idle). Passed locally and on all CI jobs. Skills run: none.
 
+### requirements-analyst - spec 002 - 2026-12-27
+- Work done: wrote specs/002-faq-and-news-pages/spec.md (7 requirements in EARS form, 7 Gherkin scenarios, each tagged with its REQ id; open questions with options and a recommendation for the client).
+- Problems: none.
+- Access or permission asked: none needed. gates.yaml was not touched (human only).
+- Skills run: requirements-quality-check/check-spec.js -> project/evidence/T-002-01-spec/requirements-quality-check__check-spec.js.txt (exit 0); write-gherkin-acceptance/check-spec.js -> project/evidence/T-002-01-spec/write-gherkin-acceptance__check-spec.js.txt (exit 0)
+- Not verified: that the requirements match what the real client wants; FAQ text and news items come from the client and are not invented.
+
 ## 2026-12-27 — port enforcement checks from stale PR #10
 - Added tools/check-protected-paths.js (agent/* branches cannot change gates, rules, CI, checks), tools/check-release.js and .github/workflows/release.yml (v* tag needs G1-G6), widened touchesCode in check-gates.js, docs in AGENTS.md and branch-protection.md, selftest cases (135/135).
 - Skills run: none (tooling change, no site code).
