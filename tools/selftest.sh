@@ -120,11 +120,38 @@ node $RS/apply-preset.js /tmp/rsb/app shop >/tmp/st.out 2>&1; c=$?; [ $c = 3 ] |
 test ! -d /tmp/rsb/app/node_modules; ok 0 $? "nothing was installed when the registry is unreachable"
 test -s /tmp/rsb/app/public/assets/fonts/Vazirmatn.woff2 && grep -q "assets/fonts/Vazirmatn.woff2" /tmp/rsb/app/src/styles.css; ok 0 $? "react app bundles the Persian font (no Google Fonts request)"
 run 0 node .agents/skills/site-builder/scripts/build-site.js $D/site.json /tmp/fnt
-test -s /tmp/fnt/public/assets/fonts/Vazirmatn.woff2 && test -s /tmp/fnt/public/assets/fonts/OFL.txt && ! grep -q "googleapis.com/css2?family=Vazirmatn" /tmp/fnt/public/index.html && grep -q "assets/fonts/Vazirmatn.woff2" /tmp/fnt/public/index.html; ok 0 $? "html site serves Vazirmatn from its own files"
+test -s /tmp/fnt/public/assets/fonts/Vazirmatn.woff2 && test -s /tmp/fnt/public/assets/fonts/OFL.txt && ! grep -q "googleapis" /tmp/fnt/public/index.html && grep -q "assets/fonts/Vazirmatn.woff2" /tmp/fnt/public/index.html; ok 0 $? "html site serves Vazirmatn from its own files"
 rm -rf /tmp/rsb /tmp/rsb2
 rm -rf /tmp/fnt
 echo "--- backend security (real server, real requests)"
 run 0 node tools/backend-security-test.js
+echo "--- ops skills (devops, performance, sre, integrations)"
+O=.agents/skills
+node $O/site-builder/scripts/build-site.js $D/site.json /tmp/ops >/dev/null 2>&1
+run 0 node $O/bundle-budget/scripts/check-budget.js /tmp/ops/public
+mkdir -p /tmp/opsbad; echo "<html><body><img src=x></body></html>" > /tmp/opsbad/index.html
+run 1 node $O/bundle-budget/scripts/check-budget.js /tmp/opsbad
+rm -rf /tmp/rel; mkdir -p /tmp/rel/.github/workflows /tmp/rel/docs/runbooks; cd /tmp/rel; git init -q . 2>/dev/null
+echo "on: [pull_request]\njobs:\n  t:\n    steps:\n      - run: bash tools/selftest.sh" > .github/workflows/ci.yml; printf ".env\nnode_modules\n" > .gitignore
+cd - >/dev/null; run 1 node $O/safe-release/scripts/check-release-ready.js /tmp/rel
+printf "1. Revert the release commit and redeploy.\n2. Restore data from the last backup.\n" > /tmp/rel/docs/runbooks/rollback.md; printf "Backup: run backup-data.js daily. The site must run behind HTTPS.\n" > /tmp/rel/docs/runbooks/backup.md
+run 0 node $O/safe-release/scripts/check-release-ready.js /tmp/rel
+(cd /tmp/ops && ADMIN_PASSWORD=x PORT=34570 node server.js >/dev/null 2>&1 & echo $! > /tmp/ops.pid); sleep 1.5
+run 0 node $O/slo-and-alerts/scripts/smoke-check.js http://127.0.0.1:34570
+kill $(cat /tmp/ops.pid) 2>/dev/null
+run 1 node $O/slo-and-alerts/scripts/smoke-check.js http://127.0.0.1:34571
+rm -rf /tmp/bk; run 0 node $O/backup-restore/scripts/backup-data.js backup /tmp/ops /tmp/bk
+run 0 node $O/backup-restore/scripts/backup-data.js verify /tmp/bk
+echo "[]" > /tmp/ops/data/orders.json; mkdir -p /tmp/ops2; run 0 node $O/backup-restore/scripts/backup-data.js restore /tmp/bk /tmp/ops2
+run 1 node $O/backup-restore/scripts/backup-data.js restore /tmp/bk /tmp/ops2
+echo "tampered" >> $(ls -d /tmp/bk/*/ | head -1)products.json
+run 1 node $O/backup-restore/scripts/backup-data.js verify /tmp/bk
+run 0 node $O/webhook-security/scripts/check-integrations.js
+mkdir -p /tmp/intg; printf 'app.post("/webhook", (req,res)=>{ res.send(1) })\nconst amount = parseFloat(x)*1.2;\n' > /tmp/intg/webhook.js
+run 1 node $O/webhook-security/scripts/check-integrations.js /tmp/intg
+printf 'const crypto=require("crypto");\napp.post("/webhook",(req,res)=>{ if(!crypto.timingSafeEqual(a,b)) return; if(processed.has(event.id)) return; res.send(1)})\n' > /tmp/intg/webhook.js
+run 0 node $O/webhook-security/scripts/check-integrations.js /tmp/intg
+rm -rf /tmp/ops /tmp/ops2 /tmp/opsbad /tmp/rel /tmp/bk /tmp/intg
 echo "--- ownership and gates"
 run 0 node .agents/hooks/check-ownership.js frontend-engineer src/web/app/x.tsx
 run 2 node .agents/hooks/check-ownership.js frontend-engineer src/api/routes/orders.ts

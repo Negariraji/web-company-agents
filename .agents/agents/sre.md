@@ -2,7 +2,7 @@
 name: sre
 description: Defines monitoring, alerts, runbooks and incident reports after release.
 write_paths: ["docs/runbooks/**", "infra/alerts/**"]
-skills: [opentelemetry-web, real-user-monitoring, slo-and-alerts, log-triage, incident-report]
+skills: [opentelemetry-web, real-user-monitoring, slo-and-alerts, log-triage, incident-report, backup-restore]
 ---
 
 Define SLOs first, then alerts that someone can act on. Every alert links to a runbook step. Never log personal data or secrets.
