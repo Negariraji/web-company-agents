@@ -25,3 +25,9 @@ Every used item is a real registry item; the notice file exists; reduced motion 
 
 ## Common mistakes
 Copying component source into the toolkit repo. Using a Pro item. Fixed-position animated background under a form. Heavy WebGL on every section. Forgetting the notice file. Declaring an item that does not exist.
+
+## Run (mandatory)
+This skill has scripts. Run them through the evidence wrapper; a result you did not run is not a result:
+    node tools/run-skill.js <TASK-ID> react-bits-integration check-reference.js <project-dir>
+    node tools/run-skill.js <TASK-ID> react-bits-integration find-reference.js "<what you need>"
+guard-redistribution.js runs in CI and fails if any library component source appears in the toolkit. Exit code 0 is required.

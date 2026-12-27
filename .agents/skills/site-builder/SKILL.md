@@ -12,3 +12,8 @@ description: Build a complete small shop or business website (front end and back
 
 Quality bar: build completes without errors; all pages and buttons work; orders and messages are stored; every image has alt text; no secret appears in site.json or the output.
 Common mistakes: hand-editing generated HTML; claiming a connection to Torob Pay, a payment gateway or Enamad that does not exist (real connections need the client's merchant account and the provider's documentation); putting passwords, API keys or merchant secrets in site.json.
+
+## Run (mandatory)
+This skill has scripts. Run them through the evidence wrapper; a result you did not run is not a result:
+    node tools/run-skill.js <TASK-ID> site-builder build-site.js project/site.json project/out
+Never edit files in project/out by hand: change project/site.json (or the template) and run it again. Then run the checks for the built page (html-check, contrast, scan-unsafe, bundle-budget). Exit code 0 is required.

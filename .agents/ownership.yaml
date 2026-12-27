@@ -1,5 +1,6 @@
 # Which agent may write which paths. Generated from the write_paths of each agent file (every agent may append its report to docs/status/reports.md).
 .github/**: [devops]
+.github/CODEOWNERS: []
 CHANGELOG.md: [docs-writer]
 Dockerfile: [devops]
 README.md: [docs-writer]

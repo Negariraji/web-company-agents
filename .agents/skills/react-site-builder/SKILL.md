@@ -27,3 +27,9 @@ Essential text visible without the effect; reduced motion respected (the library
 
 ## Common mistakes
 Installing packages that nobody approved. Using a Tailwind variant in a project without Tailwind (presets use the JS-CSS variant). Editing generated files. Forgetting the notice file.
+
+## Run (mandatory)
+This skill has scripts. Run them through the evidence wrapper; a result you did not run is not a result:
+    node tools/run-skill.js <TASK-ID> react-site-builder build-react-site.js project/site.json project/out --preset shop
+    node tools/run-skill.js <TASK-ID> react-site-builder apply-preset.js project/out/app shop
+Exit code 3 means a dependency is not approved yet: stop and ask a human. Exit code 5 means the official registry could not be read: say so, do not copy components from anywhere else.

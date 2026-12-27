@@ -152,6 +152,16 @@ run 1 node $O/webhook-security/scripts/check-integrations.js /tmp/intg
 printf 'const crypto=require("crypto");\napp.post("/webhook",(req,res)=>{ if(!crypto.timingSafeEqual(a,b)) return; if(processed.has(event.id)) return; res.send(1)})\n' > /tmp/intg/webhook.js
 run 0 node $O/webhook-security/scripts/check-integrations.js /tmp/intg
 rm -rf /tmp/ops /tmp/ops2 /tmp/opsbad /tmp/rel /tmp/bk /tmp/intg
+echo "--- company consistency"
+run 0 node tools/audit-company.js
+run 2 node .agents/hooks/check-ownership.js frontend-engineer src/web/components/ui/button.tsx
+run 0 node .agents/hooks/check-ownership.js styling-a11y src/web/components/ui/button.tsx
+run 2 node .agents/hooks/check-ownership.js test-engineer tests/security/authz/x.ts
+run 0 node .agents/hooks/check-ownership.js test-engineer tests/e2e/x.spec.ts
+run 2 node .agents/hooks/check-ownership.js devops .github/CODEOWNERS
+run 0 node .agents/hooks/check-ownership.js devops .github/workflows/gates.yml
+run 2 node .agents/hooks/check-ownership.js orchestrator specs/001-x/gates.yaml
+run 2 node .agents/hooks/check-ownership.js planner .agents/ownership.yaml
 echo "--- ownership and gates"
 run 0 node .agents/hooks/check-ownership.js frontend-engineer src/web/app/x.tsx
 run 2 node .agents/hooks/check-ownership.js frontend-engineer src/api/routes/orders.ts
