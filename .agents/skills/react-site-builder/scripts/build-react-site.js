@@ -4,6 +4,7 @@
 // Next steps (the agent runs them; they need the network and approved dependencies):
 //   node apply-preset.js <out-dir>/app <preset>     adds the animated components from the official React Bits registry
 //   (cd <out-dir>/app && npm install --ignore-scripts && npm run build)    the build writes <out-dir>/public
+process.on("uncaughtException", e => { console.error("TOOL ERROR (bad or missing input): " + (e.code || e.name) + " - " + String(e.message).split("\n")[0] + "\nCheck the arguments in the Run section of this skill's SKILL.md. Exit code 2 means the check could not run; exit code 1 means it ran and found a problem."); process.exit(2); }); // guard
 const fs = require("fs"), path = require("path"), cp = require("child_process");
 const a = process.argv.slice(2), site = a[0], out = a[1], pi = a.indexOf("--preset"), preset = pi >= 0 ? a[pi + 1] : "shop";
 if (!site || !out) { console.error("usage: build-react-site.js <site.json> <out-dir> [--preset shop|company|portfolio|cafe|none] [--layout shop|company|portfolio|cafe]"); process.exit(2); }

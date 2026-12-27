@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // react-bits-integration: node find-reference.js "<need in plain words>" [--limit 8]
 // Searches names and keywords in references/react-bits-index.json. It only suggests; confirm the item in the official registry.
+process.on("uncaughtException", e => { console.error("TOOL ERROR (bad or missing input): " + (e.code || e.name) + " - " + String(e.message).split("\n")[0] + "\nCheck the arguments in the Run section of this skill's SKILL.md. Exit code 2 means the check could not run; exit code 1 means it ran and found a problem."); process.exit(2); }); // guard
 const fs = require("fs"), path = require("path");
 const q = process.argv.slice(2).filter(a => !a.startsWith("--") && !/^\d+$/.test(a)).join(" ").toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
 const li = process.argv.indexOf("--limit"), limit = li > 0 ? Number(process.argv[li + 1]) : 8;

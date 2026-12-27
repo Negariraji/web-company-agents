@@ -3,6 +3,7 @@
 // Fetches the preset's items from the OFFICIAL React Bits registry (https://reactbits.dev/r/<Name>-<Variant>.json) into <app-dir>/src/components/react-bits,
 // installs their dependencies with exact versions and no install scripts, writes THIRD_PARTY_NOTICES.md and react-bits.lock.json.
 // Refuses to install a dependency that a human has not approved in .agents/approved-deps.json. Needs the network.
+process.on("uncaughtException", e => { console.error("TOOL ERROR (bad or missing input): " + (e.code || e.name) + " - " + String(e.message).split("\n")[0] + "\nCheck the arguments in the Run section of this skill's SKILL.md. Exit code 2 means the check could not run; exit code 1 means it ran and found a problem."); process.exit(2); }); // guard
 const fs = require("fs"), path = require("path"), https = require("https"), cp = require("child_process"), crypto = require("crypto");
 const [app, preset] = process.argv.slice(2); if (!app || !preset) { console.error("usage: apply-preset.js <app-dir> <preset>"); process.exit(2); }
 const presets = JSON.parse(fs.readFileSync(path.join(__dirname, "../references/presets.json"), "utf8")).presets, p = presets[preset];

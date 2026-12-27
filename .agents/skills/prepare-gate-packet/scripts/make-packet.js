@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // prepare-gate-packet: node make-packet.js G1 specs/NNN   -> writes specs/NNN/gate-packets/G1.md with evidence found on disk
+process.on("uncaughtException", e => { console.error("TOOL ERROR (bad or missing input): " + (e.code || e.name) + " - " + String(e.message).split("\n")[0] + "\nCheck the arguments in the Run section of this skill's SKILL.md. Exit code 2 means the check could not run; exit code 1 means it ran and found a problem."); process.exit(2); }); // guard
 const fs = require("fs"), path = require("path");
 const [, , gate, dir] = process.argv; if (!/^G[1-6]$/.test(gate || "") || !dir) { console.error("usage: make-packet.js G1..G6 specs/NNN"); process.exit(2); }
 const need = { G1: ["spec.md"], G2: ["design.md", "../../api/openapi.yaml"], G3: ["tasks.md"], G4: ["../../reports/traceability.md"], G5: ["../../docs/security/threat-model.md"], G6: ["../../CHANGELOG.md"] }[gate];

@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // ساخت سایت از project/site.json. استفاده: node build-site.js site.json خروجی/
+process.on("uncaughtException", e => { console.error("TOOL ERROR (bad or missing input): " + (e.code || e.name) + " - " + String(e.message).split("\n")[0] + "\nCheck the arguments in the Run section of this skill's SKILL.md. Exit code 2 means the check could not run; exit code 1 means it ran and found a problem."); process.exit(2); }); // guard
 const fs=require("fs"),path=require("path");
 const [,, inp, out="out"]=process.argv;
 if(!inp){console.error("استفاده: node build-site.js site.json [خروجی]");process.exit(1)}

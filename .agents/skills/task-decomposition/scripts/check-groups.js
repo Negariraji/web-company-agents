@@ -3,6 +3,7 @@
 // Rules: every Must requirement is covered by a task; dependencies exist and have no cycle; a task never depends on a task in the same or a later group;
 // there is an end-to-end test task and an integration task; tasks of one group never edit the same file; owners may only write their own paths (ownership.yaml).
 // Tables in the older format (Files column, no Risk column) are checked too, but rules 1 and the integration part of 4 are only warnings for them.
+process.on("uncaughtException", e => { console.error("TOOL ERROR (bad or missing input): " + (e.code || e.name) + " - " + String(e.message).split("\n")[0] + "\nCheck the arguments in the Run section of this skill's SKILL.md. Exit code 2 means the check could not run; exit code 1 means it ran and found a problem."); process.exit(2); }); // guard
 const fs = require("fs"), path = require("path");
 const { loadBoard } = require(path.resolve(__dirname, "../../../../tools/orchestrator/board"));
 const f = process.argv[2]; if (!f || !fs.existsSync(f)) { console.error("usage: check-groups.js <tasks.md>"); process.exit(2); }

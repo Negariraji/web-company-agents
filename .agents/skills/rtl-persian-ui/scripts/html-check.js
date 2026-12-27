@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // wcag-22-checks / semantic-html / rtl-persian-ui: node html-check.js <file.html|dir> [--rtl]   (exit 1 on findings)
+process.on("uncaughtException", e => { console.error("TOOL ERROR (bad or missing input): " + (e.code || e.name) + " - " + String(e.message).split("\n")[0] + "\nCheck the arguments in the Run section of this skill's SKILL.md. Exit code 2 means the check could not run; exit code 1 means it ran and found a problem."); process.exit(2); }); // guard
 const fs = require("fs"), path = require("path");
 const target = process.argv[2], rtl = process.argv.includes("--rtl");
 if (!target) { console.error("usage: html-check.js <file|dir> [--rtl]"); process.exit(2); }

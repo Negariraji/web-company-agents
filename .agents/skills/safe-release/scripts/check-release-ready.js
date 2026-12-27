@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // safe-release / ci-pipeline / supply-chain-ci: node check-release-ready.js [repo-root]   (exit 1 if something blocks a release)
 // Deterministic checks on the repository. It never deploys anything.
+process.on("uncaughtException", e => { console.error("TOOL ERROR (bad or missing input): " + (e.code || e.name) + " - " + String(e.message).split("\n")[0] + "\nCheck the arguments in the Run section of this skill's SKILL.md. Exit code 2 means the check could not run; exit code 1 means it ran and found a problem."); process.exit(2); }); // guard
 const fs = require("fs"), path = require("path"), cp = require("child_process");
 const root = path.resolve(process.argv[2] || "."), R = f => path.join(root, f), has = f => fs.existsSync(R(f)), read = f => has(f) ? fs.readFileSync(R(f), "utf8") : "";
 const bad = [], note = [];

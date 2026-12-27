@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // manage-budget: node budget.js init <limitUsd> | record <taskId> <costUsd> | check <taskId>   state in project/budget.json
+process.on("uncaughtException", e => { console.error("TOOL ERROR (bad or missing input): " + (e.code || e.name) + " - " + String(e.message).split("\n")[0] + "\nCheck the arguments in the Run section of this skill's SKILL.md. Exit code 2 means the check could not run; exit code 1 means it ran and found a problem."); process.exit(2); }); // guard
 const fs = require("fs"); const F = "project/budget.json";
 const [, , cmd, a, b] = process.argv; fs.mkdirSync("project", { recursive: true });
 const load = () => fs.existsSync(F) ? JSON.parse(fs.readFileSync(F, "utf8")) : { limit: 35, spent: 0, tasks: {} };

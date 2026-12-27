@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // slo-and-alerts / real-user-monitoring: node smoke-check.js <base-url> [--n 5] [--p95 1500]
 // Checks a RUNNING site: pages, API, admin protection, security headers, response time. Needs Node >= 18. Exit 1 on failure.
+process.on("uncaughtException", e => { console.error("TOOL ERROR (bad or missing input): " + (e.code || e.name) + " - " + String(e.message).split("\n")[0] + "\nCheck the arguments in the Run section of this skill's SKILL.md. Exit code 2 means the check could not run; exit code 1 means it ran and found a problem."); process.exit(2); }); // guard
 const a = process.argv.slice(2), base = (a.find(x => /^https?:/.test(x)) || "").replace(/\/$/, "");
 if (!base) { console.error("usage: smoke-check.js <base-url> [--n 5] [--p95 1500]"); process.exit(2); }
 const opt = (n, d) => { const i = a.indexOf("--" + n); return i >= 0 ? Number(a[i + 1]) : d; }, N = opt("n", 5), P95 = opt("p95", 1500);

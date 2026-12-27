@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // safe-migrations / relational-modelling: node lint-migration.js db/migrations/0007_x.sql   (exit 1 on findings)
+process.on("uncaughtException", e => { console.error("TOOL ERROR (bad or missing input): " + (e.code || e.name) + " - " + String(e.message).split("\n")[0] + "\nCheck the arguments in the Run section of this skill's SKILL.md. Exit code 2 means the check could not run; exit code 1 means it ran and found a problem."); process.exit(2); }); // guard
 const fs = require("fs"); const f = process.argv[2]; if (!f || !fs.existsSync(f)) { console.error("usage: lint-migration.js <file.sql>"); process.exit(2); }
 const t = fs.readFileSync(f, "utf8"), out = [], u = t.toUpperCase();
 if (!/--\s*DOWN|-- ?ROLLBACK|^-- down/im.test(t)) out.push("no down/rollback section (add a '-- DOWN' block)");

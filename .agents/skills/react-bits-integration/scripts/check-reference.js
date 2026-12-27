@@ -2,6 +2,7 @@
 // react-bits-integration: node check-reference.js <project-dir>
 // If the project contains files named like React Bits items (e.g. src/components/BlurText.jsx), it needs THIRD_PARTY_NOTICES.md naming React Bits and its license,
 // and some handling of prefers-reduced-motion. Projects that use no item pass.
+process.on("uncaughtException", e => { console.error("TOOL ERROR (bad or missing input): " + (e.code || e.name) + " - " + String(e.message).split("\n")[0] + "\nCheck the arguments in the Run section of this skill's SKILL.md. Exit code 2 means the check could not run; exit code 1 means it ran and found a problem."); process.exit(2); }); // guard
 const fs = require("fs"), path = require("path");
 const dir = process.argv[2]; if (!dir || !fs.existsSync(dir)) { console.error("usage: check-reference.js <project-dir>"); process.exit(2); }
 const idx = JSON.parse(fs.readFileSync(path.join(__dirname, "../references/react-bits-index.json"), "utf8")), names = new Set(idx.items.map(i => i.name));

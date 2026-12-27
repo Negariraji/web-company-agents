@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // status-digest: node digest.js specs/NNN  -> docs/status/YYYY-MM-DD.md (blocked and failed first)
+process.on("uncaughtException", e => { console.error("TOOL ERROR (bad or missing input): " + (e.code || e.name) + " - " + String(e.message).split("\n")[0] + "\nCheck the arguments in the Run section of this skill's SKILL.md. Exit code 2 means the check could not run; exit code 1 means it ran and found a problem."); process.exit(2); }); // guard
 const fs = require("fs"), path = require("path");
 const { loadBoard } = require(require("path").resolve(__dirname, "../../../../tools/orchestrator/board"));
 const dir = process.argv[2]; if (!dir) { console.error("usage: digest.js specs/NNN"); process.exit(2); }
