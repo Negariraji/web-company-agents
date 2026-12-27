@@ -1,0 +1,8 @@
+$ node .agents/skills/write-gherkin-acceptance/scripts/check-spec.js specs/002-faq-and-news-pages/spec.md
+exit: 0
+--- stdout
+requirements: 7, scenarios: 7, tagged: 7
+OK
+
+--- stderr
+
