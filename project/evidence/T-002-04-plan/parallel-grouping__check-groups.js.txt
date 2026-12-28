@@ -1,0 +1,11 @@
+$ node .agents/skills/parallel-grouping/scripts/check-groups.js specs/002-faq-and-news-pages/tasks.md
+exit: 1
+--- stdout
+tasks: 12
+
+--- stderr
+T-002-03: frontend-engineer may not write .agents/skills/site-builder/scripts/build-site.js (ownership.yaml)
+T-002-04: api-engineer may not write .agents/skills/site-builder/assets/backend/server.js (ownership.yaml)
+T-002-05: frontend-engineer may not write .agents/skills/site-builder/assets/backend/admin.html (ownership.yaml)
+T-002-06: frontend-engineer may not write .agents/skills/site-builder/scripts/build-site.js (ownership.yaml)
+

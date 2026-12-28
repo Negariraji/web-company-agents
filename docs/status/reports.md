@@ -135,3 +135,10 @@ Newest last. Format: docs/templates/agent-report.md
 ## 2026-12-28 — gate approval by one comment
 - Added tools/apply-approval.js, .github/workflows/approve-gates.yml (owner-only `/approve G1 G2 G3` comment writes gates.yaml, then re-runs the checks), workflow_dispatch on gates.yml, AGENTS.md section "Working with the human", selftest cases (141/141).
 - Skills run: none (tooling change).
+
+### planner - T-002-04-plan - 2026-12-29
+- Work done: wrote specs/002-faq-and-news-pages/tasks.md, 12 tasks in groups A to F (A ownership change T-002-01 risk high with human review, site.json; B builder stops overwriting data/news.json plus seed/shell, server-rendered /news with escaping, Jalali dates and admin endpoint limits, admin panel; C static /faq and nav; D integrate and rebuild project/out with the site-builder skill; E Playwright e2e, axe a11y, stored-XSS and privacy scan, bundle budget; F code review). REQ-002-01..08 each appear in at least one task; no cycles; dependencies only on earlier groups; risky work first.
+- Problems: the plan checker exits 1 on four rows (T-002-03, -04, -05, -06) because build-site.js, the backend template server.js and admin.html have no owner in .agents/ownership.yaml yet. This is the open problem T-002-01 solves; I did not invent permissions or edit ownership.yaml. With the three owner lines appended in a throw-away copy the checker prints OK (exit 0). Re-run the checker after the human merges the ownership change. Tests are placed after integration (group E), so fail-first proof for them is limited to the unit-level cases the owners add inside T-002-03/04.
+- Access or permission asked: human (via the Orchestrator) to approve and merge the ownership.yaml change (T-002-01); G3 approval before any task starts. gates.yaml not touched.
+- Skills run: parallel-grouping/check-groups.js -> project/evidence/T-002-04-plan/parallel-grouping__check-groups.js.txt (exit 1, ownership errors above)
+- Not verified: the plan itself is not approved; evidence is currently exit 1, so verify-evidence will refuse until the ownership change is merged and the checker is re-run.
