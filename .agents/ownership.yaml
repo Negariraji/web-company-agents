@@ -1,4 +1,7 @@
 # Which agent may write which paths. Generated from the write_paths of each agent file (every agent may append its report to docs/status/reports.md).
+.agents/skills/site-builder/assets/backend/admin.html: [frontend-engineer]
+.agents/skills/site-builder/assets/backend/server.js: [api-engineer]
+.agents/skills/site-builder/scripts/build-site.js: [frontend-engineer]
 .github/**: [devops]
 .github/CODEOWNERS: []
 CHANGELOG.md: [docs-writer]

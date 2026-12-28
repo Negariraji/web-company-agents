@@ -142,3 +142,8 @@ Newest last. Format: docs/templates/agent-report.md
 - Access or permission asked: human (via the Orchestrator) to approve and merge the ownership.yaml change (T-002-01); G3 approval before any task starts. gates.yaml not touched.
 - Skills run: parallel-grouping/check-groups.js -> project/evidence/T-002-04-plan/parallel-grouping__check-groups.js.txt (exit 1, ownership errors above)
 - Not verified: the plan itself is not approved; evidence is currently exit 1, so verify-evidence will refuse until the ownership change is merged and the checker is re-run.
+
+## 2026-12-28 — approval pack for feature 002 (human-side change)
+- Ownership: frontend-engineer may write build-site.js and admin.html; api-engineer may write the backend server.js template (agent write_paths and ownership.yaml, generated). Needed by tasks T-002-03..06; this is task T-002-01.
+- Plan checker now exits 0 on the 002 plan (re-run through the runner); evidence complete; selftest 141/141.
+- Skills run: parallel-grouping/check-groups.js (project/evidence/T-002-04-plan/parallel-grouping__check-groups.js.txt)
