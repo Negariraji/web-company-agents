@@ -131,3 +131,7 @@ Newest last. Format: docs/templates/agent-report.md
 - Access or permission asked: none needed.
 - Skills run: requirements-quality-check/check-spec.js -> project/evidence/T-002-03-spec-amend/requirements-quality-check__check-spec.js.txt (exit 0); write-gherkin-acceptance/check-spec.js -> project/evidence/T-002-03-spec-amend/write-gherkin-acceptance__check-spec.js.txt (exit 0)
 - Not verified: that admin-panel fields and roles match the client's wishes (open questions 3 and 4); Jalali conversion checked with Intl only.
+
+## 2026-12-28 — gate approval by one comment
+- Added tools/apply-approval.js, .github/workflows/approve-gates.yml (owner-only `/approve G1 G2 G3` comment writes gates.yaml, then re-runs the checks), workflow_dispatch on gates.yml, AGENTS.md section "Working with the human", selftest cases (141/141).
+- Skills run: none (tooling change).

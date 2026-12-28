@@ -203,6 +203,16 @@ rm -f src/app.js; git checkout -q main 2>/dev/null || git checkout -q -
 run 1 node tools/check-release.js
 mkdir -p /tmp/relg/002-done; printf 'G1: {a: x}\nG2: {a: x}\nG3: {a: x}\nG4: {a: x}\nG5: {a: x}\nG6: {a: x}\n' > /tmp/relg/002-done/gates.yaml
 run 0 node tools/check-release.js /tmp/relg; rm -rf /tmp/relg
+echo "--- gate approval by comment"
+mkdir -p /tmp/ap/specs/009-x && cd /tmp/ap && printf 'G1: null\nG2: null\nG3: null\n' > specs/009-x/gates.yaml
+run 0 node $OLDPWD/tools/apply-approval.js "/approve G1 G2" Negar 2026-12-28 specs/009-x/spec.md
+grep -q "G2: { approved_by: Negar" specs/009-x/gates.yaml && grep -q "G3: null" specs/009-x/gates.yaml && echo "PASS  only the named gates changed" || { echo "FAIL  approval wrote the wrong gates"; fail=$((fail+1)); }
+run 2 node $OLDPWD/tools/apply-approval.js "/approve G1; rm -rf x" Negar 2026-12-28 specs/009-x/spec.md
+run 2 node $OLDPWD/tools/apply-approval.js "please /approve G1" Negar 2026-12-28 specs/009-x/spec.md
+run 2 node $OLDPWD/tools/apply-approval.js "/approve G1" Negar 2026-12-28 specs/009-x/a.md specs/008-y/b.md
+run 2 node $OLDPWD/tools/apply-approval.js "/approve G1" Negar 2026-12-28 src/app.js
+run 2 node $OLDPWD/tools/apply-approval.js "/approve G9" Negar 2026-12-28 specs/009-x/spec.md
+cd - >/dev/null; rm -rf /tmp/ap
 echo "--- ownership and gates"
 run 0 node .agents/hooks/check-ownership.js frontend-engineer src/web/app/x.tsx
 run 2 node .agents/hooks/check-ownership.js frontend-engineer src/api/routes/orders.ts

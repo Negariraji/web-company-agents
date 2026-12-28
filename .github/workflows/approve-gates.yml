@@ -1,0 +1,57 @@
+name: approve-gates
+# The human approves gates by writing ONE comment on the pull request: /approve G1 G2 G3
+# Only the repository owner counts. The comment text is passed through an environment variable, never pasted into a command.
+on:
+  issue_comment:
+    types: [created]
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+jobs:
+  approve:
+    if: github.event.issue.pull_request && startsWith(github.event.comment.body, '/approve') && github.event.comment.user.login == github.repository_owner && github.event.comment.author_association == 'OWNER'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Find the pull request
+        id: pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUM: ${{ github.event.issue.number }}
+        run: |
+          gh api repos/${{ github.repository }}/pulls/$NUM > pr.json
+          echo "ref=$(jq -r .head.ref pr.json)" >> "$GITHUB_OUTPUT"
+          echo "fork=$(jq -r '.head.repo.full_name != .base.repo.full_name' pr.json)" >> "$GITHUB_OUTPUT"
+          gh api repos/${{ github.repository }}/pulls/$NUM/files --paginate --jq '.[].filename' > files.txt
+      - name: Stop on forks and agent branches
+        env:
+          REF: ${{ steps.pr.outputs.ref }}
+          FORK: ${{ steps.pr.outputs.fork }}
+        run: |
+          [ "$FORK" = "false" ] || { echo "fork pull request: refused"; exit 1; }
+          case "$REF" in agent/*) echo "approvals are not written on agent branches"; exit 1;; esac
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.pr.outputs.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Write the approval
+        env:
+          COMMENT: ${{ github.event.comment.body }}
+          WHO: ${{ github.event.comment.user.login }}
+        run: |
+          DATE=$(TZ=Asia/Tehran date +%F)
+          node tools/apply-approval.js "$COMMENT" "$WHO" "$DATE" $(cat files.txt)
+      - name: Commit, run the checks, report
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REF: ${{ steps.pr.outputs.ref }}
+          NUM: ${{ github.event.issue.number }}
+        run: |
+          git config user.name "approve-gates"; git config user.email "approve-gates@users.noreply.github.com"
+          git add specs/*/gates.yaml
+          git commit -m "Gate approval written from the owner's comment"
+          git push origin "HEAD:$REF"
+          gh workflow run gates.yml --ref "$REF"
+          gh api repos/${{ github.repository }}/issues/$NUM/comments -f body="Approval written to gates.yaml. The checks are running again; merge when they are green."
