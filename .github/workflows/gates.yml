@@ -36,6 +36,8 @@ jobs:
         run: npx playwright test tests/a11y tests/e2e
 
   react-template:
+    permissions:
+      contents: write
     # Builds every React preset end to end with the real React Bits registry (the only place with network).
     runs-on: ubuntu-latest
     strategy:
@@ -61,12 +63,6 @@ jobs:
         run: cd /tmp/rt/app && npm install --ignore-scripts && npm run build
       - name: Page weight budget
         run: node .agents/skills/bundle-budget/scripts/check-budget.js /tmp/rt/public
-      - name: Keep the built site so a human can look at it
-        uses: actions/upload-artifact@v4
-        with:
-          name: site-${{ matrix.preset }}
-          path: /tmp/rt/public
-          retention-days: 7
       - name: Scan source and check license notice
         run: |
           node .agents/skills/react-bits-integration/scripts/check-reference.js /tmp/rt/app
@@ -77,3 +73,22 @@ jobs:
           node -e "fetch('http://localhost:3000/assets/fonts/Vazirmatn.woff2').then(r=>{if(r.status!==200||!/woff2/.test(r.headers.get('content-type')))process.exit(1)})"
           cp -r "$GITHUB_WORKSPACE/tests" . ; cp "$GITHUB_WORKSPACE/playwright.config."* . 2>/dev/null || true
           if [ "${{ matrix.preset }}" = shop ]; then BASE_URL=http://localhost:3000 npx playwright test tests/e2e tests/a11y; else BASE_URL=http://localhost:3000 npx playwright test tests/a11y; fi
+      - name: Screenshots for a human to look at (images only, no code is published)
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd /tmp/rt && (ADMIN_PASSWORD=x PORT=3001 node server.js &) ; sleep 2
+          cat > shot.js <<'EOS'
+          const { chromium } = require("@playwright/test");
+          (async()=>{const b=await chromium.launch();
+           for (const [n,w,h] of [["desktop",1440,900],["mobile",390,844]]){
+            const p=await (await b.newContext({viewport:{width:w,height:h}})).newPage();
+            await p.goto("http://localhost:3001/"); await p.waitForSelector("main"); await p.waitForLoadState("networkidle");
+            await p.evaluate(async()=>{for(let y=0;y<document.body.scrollHeight;y+=300){scrollTo(0,y);await new Promise(r=>setTimeout(r,150))}scrollTo(0,0)}); await p.waitForTimeout(1500);
+            await p.screenshot({path:`/tmp/shots/${n}.png`,fullPage:true});}
+           await b.close();})();
+          EOS
+          mkdir -p /tmp/shots && node shot.js
+          cd /tmp/shots && git init -q -b shots && git config user.name ci && git config user.email ci@users.noreply.github.com && git add -A && git commit -qm "screenshots ${{ matrix.preset }}"
+          git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" shots:refs/heads/ci-shots-${{ matrix.preset }}
