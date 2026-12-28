@@ -110,3 +110,10 @@ Newest last. Format: docs/templates/agent-report.md
 ## 2026-12-27 — port enforcement checks from stale PR #10
 - Added tools/check-protected-paths.js (agent/* branches cannot change gates, rules, CI, checks), tools/check-release.js and .github/workflows/release.yml (v* tag needs G1-G6), widened touchesCode in check-gates.js, docs in AGENTS.md and branch-protection.md, selftest cases (135/135).
 - Skills run: none (tooling change, no site code).
+
+### web-architect - T-002-02-design (spec 002 FAQ and news) - 2026-12-28
+- Work done: wrote specs/002-faq-and-news-pages/design.md and ADRs docs/adr/0001-faq-news-as-static-pages.md and 0002-faq-news-data-in-site-json.md. Choice: build-time static pages /faq and /news (+ sitemap), data in content.faq {q,a} and content.news {title,date,summary}, no JavaScript on the pages. api/openapi.yaml not changed (no operation added or changed). Checked against the real builder: it makes one hash-routed index.html, the nav already comes from opt.pages, news today comes from /api/news without dates.
+- Problems found: (1) the current site has no /faq or /news URLs, per-page titles or sitemap, so a plain content fill would not meet the spec; (2) spec empty-state text is English but the site is Persian; (3) sitemap needs a production domain (info.url); (4) admin news panel and /api/news would no longer feed the page; (5) ownership.yaml has no owner for the builder script and backend template.
+- Access or permission asked: human at G2 for open questions 1 to 4 in design.md; Orchestrator for question 5. gates.yaml not touched.
+- Skills run: api-contract-first/check-contract.js -> project/evidence/T-002-02-design/api-contract-first__check-contract.js.txt (exit 0). rendering-strategy, data-modelling, write-adr, web-architecture-tradeoffs have no scripts (judgment checklists, applied in the design).
+- Not verified: nothing was built or run; the design is not tested against a running site.

@@ -1,0 +1,8 @@
+$ node .agents/skills/api-contract-first/scripts/check-contract.js api/openapi.yaml
+exit: 0
+--- stdout
+operations: 2
+OK
+
+--- stderr
+
