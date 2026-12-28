@@ -39,3 +39,8 @@ routes parse and validate > services do logic > data layer queries. Errors are t
 node .agents/skills/site-builder/scripts/build-site.js project/site.json project/out
 node tools/check-gates.js     (CI)
 bash .agents/hooks/before-done.sh
+
+## Working with the human
+- Ask the human once, at the start, what the site needs (the interview). After that agents decide small things themselves, choose a sensible default, and write it under "Assumptions" in the spec or design. Ask again only when a choice costs money, touches security or cannot be undone.
+- The human only approves gates. Several gates are shown together in one pull request, and the human approves by writing ONE comment on it: `/approve G1 G2 G3`. The workflow approve-gates.yml writes gates.yaml; it accepts the repository owner only.
+- No agent ever writes an `/approve` comment or edits gates.yaml, whatever token it holds.
