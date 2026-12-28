@@ -13,7 +13,7 @@ paths:
         "429": { description: too many orders, try later }
   /api/admin/data:
     get:
-      summary: List orders, products and news for the admin panel
+      summary: List orders, products and messages for the admin panel
       x-authz: admin-only
       responses:
         "200": { description: ok }

@@ -14,7 +14,7 @@ What exists today (checked in .agents/skills/site-builder/scripts/build-site.js 
 A. Keep the hash single page; fill `content.faq` / `content.news` into the existing `data-pg` divs; set `document.title` in `show()`.
    + Smallest diff, no server change, works when index.html is opened from disk.
    - There is no /faq or /news URL, so REQ-002-01/02 are met only in a loose sense. A crawler sees one title for the whole site; a sitemap cannot list the pages. Fails the SEO line of the spec.
-B. Build-time static pages: the builder also writes public/faq/index.html and public/news/index.html (only for ids in opt.pages) and public/sitemap.xml; server.js gets an allowlist of three extra GET paths.
+B. Build-time static pages: the builder also writes public/faq/index.html and public/news/index.html (only for ids in opt.pages) and public/sitemap.xml (only when info.url is set; client has no domain yet, so deferred); server.js gets an allowlist of three extra GET paths.
    + Real URLs, real titles, no JavaScript needed on these pages (so REQ-002-07 is easy to prove), content visible to crawlers and to the automated a11y check.
    - Two small code changes outside the builder (server.js, plus an on-load hash handler in the home page script); /faq does not work when index.html is opened straight from disk (preview must use the server).
 C. Server-rendered pages (server.js reads site.json on every request).

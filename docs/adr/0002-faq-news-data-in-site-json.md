@@ -22,5 +22,6 @@ The legacy sources (`opt.data["pg.faq"|"pg.news"]`, `blocks`) are not read for t
 
 ## Consequences
 - Dates are validated at build time (YYYY-MM-DD, real calendar date); a bad value stops the build with exit 2 and a message naming the item. Sorting is by date descending, ties keep site.json order.
-- `GET /api/news` and the admin "news" section no longer affect any page. They are left in place (not our change to remove) and flagged to the human: remove them in a later task, or the admin will think it publishes news.
-- Existing undocumented endpoints (/api/products, /api/news, /api/messages, admin news/products) are a contract gap from spec 001, not touched here.
+- Client decision 2026-12-28: the admin news panel is removed so there is one source. `GET /api/news`, `POST /api/admin/news`, `DELETE /api/admin/news/:id` and the news part of `GET /api/admin/data` go away; data/news.json is no longer written. Rejected: run-time admin news with server-side rendering (more code, OpenAPI changes, contradicts "edited in site.json").
+- Dates are shown in the Jalali calendar, converted at build time with built-in Intl (no dependency).
+- Existing undocumented endpoints (/api/products, /api/messages, admin products) are a contract gap from spec 001, not touched here.
