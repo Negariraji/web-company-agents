@@ -61,6 +61,12 @@ jobs:
         run: cd /tmp/rt/app && npm install --ignore-scripts && npm run build
       - name: Page weight budget
         run: node .agents/skills/bundle-budget/scripts/check-budget.js /tmp/rt/public
+      - name: Keep the built site so a human can look at it
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-${{ matrix.preset }}
+          path: /tmp/rt/public
+          retention-days: 7
       - name: Scan source and check license notice
         run: |
           node .agents/skills/react-bits-integration/scripts/check-reference.js /tmp/rt/app
