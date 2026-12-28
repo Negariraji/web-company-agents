@@ -125,3 +125,9 @@ Newest last. Format: docs/templates/agent-report.md
 - Access or permission asked: Orchestrator/human for the ownership.yaml change (G3); requirements-analyst for REQ-002-08 and REQ-002-03/04 amendments. gates.yaml not touched.
 - Skills run: api-contract-first/check-contract.js -> project/evidence/T-002-02-design/api-contract-first__check-contract.js.txt (exit 0). Other web-architect skills have no scripts.
 - Not verified: nothing built or run against a server; the design is not tested.
+### requirements-analyst - spec 002 amendment - 2026-12-28
+- Work done: amended specs/002-faq-and-news-pages/spec.md for the client decisions of 2026-12-28: Persian empty-state messages (REQ-002-03, REQ-002-04); Jalali dates on /news (REQ-002-02, scenario dates 2026-12-01/10/20 shown as ۱۰/۱۹/۲۹ آذر ۱۴۰۵, newest first); new REQ-002-08 (Must, admin adds and deletes news in the admin panel, visible on /news without rebuild) with two scenarios and a story update; removed the out-of-scope line excluding an admin UI for news (FAQ admin UI stays out); sitemap required only once info.url exists. Open questions: kept 1, 2 (recommendation updated) and FAQ order; replaced the news item shape question with admin-panel field and role questions. Status: draft, amended after G1 approval, waiting for G1 re-approval.
+- Problems: none. G1 was approved on the old text and must be re-approved by a human; gates.yaml not touched.
+- Access or permission asked: none needed.
+- Skills run: requirements-quality-check/check-spec.js -> project/evidence/T-002-03-spec-amend/requirements-quality-check__check-spec.js.txt (exit 0); write-gherkin-acceptance/check-spec.js -> project/evidence/T-002-03-spec-amend/write-gherkin-acceptance__check-spec.js.txt (exit 0)
+- Not verified: that admin-panel fields and roles match the client's wishes (open questions 3 and 4); Jalali conversion checked with Intl only.
