@@ -1,5 +1,5 @@
 openapi: 3.0.3
-info: { title: Shop site API (001 online ordering), version: 1.0.0 }
+info: { title: Shop site API (001 online ordering, 002 news and FAQ), version: 1.1.0 }
 paths:
   /api/orders:
     post:
@@ -13,9 +13,57 @@ paths:
         "429": { description: too many orders, try later }
   /api/admin/data:
     get:
-      summary: List orders, products and messages for the admin panel
+      summary: List orders, products, messages and admin-added news for the admin panel
       x-authz: admin-only
       responses:
         "200": { description: ok }
         "401": { description: login needed }
         "403": { description: admin panel is off (no ADMIN_PASSWORD) }
+  /api/news:
+    get:
+      summary: List news items added in the admin panel (JSON; the /news page itself is HTML and also shows the seed items from site.json)
+      x-authz: public
+      responses:
+        "200": { description: "array of {id, title, summary, date YYYY-MM-DD}, newest first" }
+        "429": { description: too many requests }
+  /api/admin/news:
+    post:
+      summary: Add a news item (title 1..150, summary 1..500, both plain text); the server sets id and date
+      x-authz: admin-only
+      requestBody:
+        required: true
+        description: "JSON {title, summary}; header x-admin: 1 is required (forgery guard); body at most 4 KB"
+      responses:
+        "201": { description: "news stored; it is on /news at the next request, no rebuild" }
+        "400": { description: empty or too long title or summary, or invalid JSON }
+        "401": { description: login needed }
+        "403": { description: admin panel is off, or x-admin header missing }
+        "409": { description: "limit of 200 admin-added items reached; delete one first" }
+        "413": { description: body too large }
+        "415": { description: not JSON }
+        "429": { description: too many requests or too many failed logins }
+  /api/admin/news/{id}:
+    delete:
+      summary: Delete an admin-added news item (items from site.json cannot be deleted here)
+      x-authz: admin-only
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer, minimum: 1 } }
+      responses:
+        "200": { description: item removed (also when the id does not exist) }
+        "401": { description: login needed }
+        "403": { description: admin panel is off, or x-admin header missing }
+        "429": { description: too many requests or too many failed logins }
+  /news:
+    get:
+      summary: News page (HTML, Persian RTL), rendered by the server at request time from data/news.json plus seed items of site.json, newest first
+      x-authz: public
+      responses:
+        "200": { description: "text/html; no script, no third-party request; Cache-Control no-store" }
+        "404": { description: news page is not enabled (news not in opt.pages) }
+  /faq:
+    get:
+      summary: FAQ page (HTML, Persian RTL), static file written by the builder
+      x-authz: public
+      responses:
+        "200": { description: "text/html; no script" }
+        "404": { description: faq page is not enabled (faq not in opt.pages) }

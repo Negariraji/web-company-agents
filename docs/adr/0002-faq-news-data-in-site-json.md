@@ -1,6 +1,8 @@
 # ADR 0002: content.faq and content.news in site.json are the only source; no API change
 
-Status: proposed (approved when G2 is approved)   Task: T-002-02-design   Spec: 002
+Status: proposed (approved when G2 is approved); amended 2026-12-28 by ADR 0003   Task: T-002-02-design   Spec: 002
+
+Amendment: `content.news` in site.json is now the SEED source (set at build time by the client's developer); items added in the admin panel live in data/news.json and are merged at request time. The consequence bullet "admin news panel is removed" below is REVERSED by the client decision (REQ-002-08): `GET /api/news`, `POST /api/admin/news`, `DELETE /api/admin/news/:id` and the news part of `GET /api/admin/data` stay, with record `{id,title,summary,date}`. The builder must stop writing data/news.json.
 
 ## Context
 The spec says content is edited in site.json (no CMS). Existing facts (checked in build-site.js, server.js, admin.html, project/site.json):

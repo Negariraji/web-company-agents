@@ -1,6 +1,8 @@
 # ADR 0001: FAQ and news are build-time static pages at /faq and /news
 
-Status: proposed (approved when G2 is approved)   Task: T-002-02-design   Spec: 002
+Status: proposed (approved when G2 is approved); amended 2026-12-28 by ADR 0003 for /news only   Task: T-002-02-design   Spec: 002
+
+Amendment: the decision below (option B, build-time files) stands for /faq and for the /news page shell and URL. Because REQ-002-08 needs admin news on /news without a rebuild, the /news list is filled by the server at request time (option C, for this one page), see ADR 0003. The "would change if" condition for C has happened.
 
 ## Context
 REQ-002-01 and REQ-002-02 ask for a /faq page and a /news page. The spec's non-functional section asks for a unique title and description per page and for both pages in the sitemap.
