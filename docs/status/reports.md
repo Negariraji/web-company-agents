@@ -135,3 +135,9 @@ Newest last. Format: docs/templates/agent-report.md
 ## 2026-12-28 — gate approval by one comment
 - Added tools/apply-approval.js, .github/workflows/approve-gates.yml (owner-only `/approve G1 G2 G3` comment writes gates.yaml, then re-runs the checks), workflow_dispatch on gates.yml, AGENTS.md section "Working with the human", selftest cases (141/141).
 - Skills run: none (tooling change).
+
+## 2026-12-30 — new site-builder template "forma" and restyled admin panel
+- Added template `forma` (cream and burgundy, arch hero panel, feature strip, collection split, thumbnail row, banner, product blocks, footer columns; drawn placeholders from inline SVG and CSS shapes when no photo is given; self-hosted Vazirmatn only; reveal on scroll via IntersectionObserver, off under prefers-reduced-motion). Works with all pages and features of the other templates. Accent colours are now checked (invalid values fall back to the template default) and text colour on the accent is chosen by contrast.
+- Rewrote assets/backend/admin.html: header with shop name and accent colour (injected at build time), summary counts, orders table, message/news/product cards, empty states, two-step delete (first click asks, second deletes), responsive. Same endpoints and Basic auth; all values inserted with textContent. server.js not changed.
+- Checks: axe (wcag2a, wcag2aa, wcag22aa) 0 violations on home, shop, about, news, faq, contact, cart at 1440 and 390 px, and on the admin panel; selftest 144 passed, 0 failed (new cases: tpl forma builds, unknown template still exits 2); audit-company OK.
+- Not done / weak: ownership.yaml still has no owner for build-site.js and admin.html (not touched, needs a human decision); the generated hero art is illustrative, not photography; delete in admin now needs two clicks.

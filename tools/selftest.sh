@@ -213,6 +213,12 @@ run 2 node $OLDPWD/tools/apply-approval.js "/approve G1" Negar 2026-12-28 specs/
 run 2 node $OLDPWD/tools/apply-approval.js "/approve G1" Negar 2026-12-28 src/app.js
 run 2 node $OLDPWD/tools/apply-approval.js "/approve G9" Negar 2026-12-28 specs/009-x/spec.md
 cd - >/dev/null; rm -rf /tmp/ap
+echo "--- forma template"
+node -e 'const j=require("./examples/001-demo-shop/site.json");j.tpl="forma";require("fs").writeFileSync("/tmp/forma-site.json",JSON.stringify(j))'
+run 0 node .agents/skills/site-builder/scripts/build-site.js /tmp/forma-site.json /tmp/forma-out
+grep -q 'class="fhero"' /tmp/forma-out/public/index.html && ! grep -q "googleapis" /tmp/forma-out/public/index.html; ok 0 $? "forma builds its own hero and makes no external font request"
+node -e 'const j=require("./examples/001-demo-shop/site.json");j.tpl="nope";require("fs").writeFileSync("/tmp/forma-bad.json",JSON.stringify(j))'; run 2 node .agents/skills/site-builder/scripts/build-site.js /tmp/forma-bad.json /tmp/forma-bad-out
+rm -rf /tmp/forma-site.json /tmp/forma-out /tmp/forma-bad.json /tmp/forma-bad-out
 echo "--- ownership and gates"
 run 0 node .agents/hooks/check-ownership.js frontend-engineer src/web/app/x.tsx
 run 2 node .agents/hooks/check-ownership.js frontend-engineer src/api/routes/orders.ts
