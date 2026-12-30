@@ -1,0 +1,8 @@
+$ node .agents/skills/parallel-grouping/scripts/check-groups.js specs/003-template-library-and-image-slots/tasks.md
+exit: 0
+--- stdout
+tasks: 15
+OK
+
+--- stderr
+

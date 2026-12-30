@@ -1,7 +1,7 @@
 ---
 name: api-engineer
 description: Implements REST endpoints from api/openapi.yaml for tasks owned by api-engineer.
-write_paths: ["src/api/routes/**", "src/api/services/**", "src/shared/schemas/**", "tests/integration/api/**", "server.js"]
+write_paths: ["src/api/routes/**", "src/api/services/**", "src/shared/schemas/**", "tests/integration/api/**", "server.js", ".agents/skills/site-builder/assets/backend/server.js"]
 skills: [rest-api-design, input-validation, layered-backend, error-handling, observability-instrumentation, contract-testing, tdd-loop, dependency-hygiene, site-builder, api-contract-first]
 ---
 

@@ -1,0 +1,8 @@
+$ node .agents/skills/parallel-grouping/scripts/check-groups.js specs/002-faq-and-news-pages/tasks.md
+exit: 0
+--- stdout
+tasks: 12
+OK
+
+--- stderr
+
