@@ -1,5 +1,5 @@
 openapi: 3.0.3
-info: { title: Shop site API (001 online ordering, 002 news and FAQ), version: 1.1.0 }
+info: { title: Shop site API (001 online ordering, 002 news and FAQ, 003 landing image slots), version: 1.2.0 }
 paths:
   /api/orders:
     post:
@@ -67,3 +67,75 @@ paths:
       responses:
         "200": { description: "text/html; no script" }
         "404": { description: faq page is not enabled (faq not in opt.pages) }
+  /api/admin/slots:
+    get:
+      summary: "Landing image slots of the active template for the admin section «تصاویر صفحه اول»: slot list with current image, effective alt text, default alt text, aspect and width/height, the preview layout rows and the limits (maxBytes 5242880, altMax 150)"
+      x-authz: admin-only
+      responses:
+        "200": { description: "{template:{id,name}, slots:[{id,label,aspect,width,height,image:{url,isDefault},alt,defaultAlt}], preview:[row], limits:{maxBytes,altMax,types}}; product photos are not listed" }
+        "401": { description: "login needed (message «ورود لازم است»)" }
+        "403": { description: admin panel is off (no ADMIN_PASSWORD) }
+        "429": { description: too many failed logins }
+  /api/admin/slots/{slotId}:
+    patch:
+      summary: Save the alt text of one slot (max 150 characters, trimmed, control characters removed; empty means the template default alt text)
+      x-authz: admin-only
+      parameters:
+        - { name: slotId, in: path, required: true, schema: { type: string, pattern: "^[a-z][a-z0-9-]{0,31}$" } }
+      requestBody:
+        required: true
+        description: "JSON {alt: string}; header x-admin: 1 is required (forgery guard); body at most 2 KB"
+      responses:
+        "200": { description: "saved; returns the slot object; the public landing page uses it at the next page load, no rebuild" }
+        "400": { description: "alt text longer than 150 characters (message «متن جایگزین باید حداکثر ۱۵۰ نویسه باشد»), not a string, or invalid JSON; saved value unchanged" }
+        "401": { description: "login needed (message «ورود لازم است»); nothing changed" }
+        "403": { description: admin panel is off, or x-admin header missing }
+        "404": { description: slot id is not a slot of the active template }
+        "413": { description: body too large }
+        "415": { description: not JSON }
+        "429": { description: "too many requests (message «کمی بعد دوباره تلاش کن») or too many failed logins" }
+    delete:
+      summary: Reset one slot to the template default; deletes the uploaded file and restores the default image and default alt text
+      x-authz: admin-only
+      parameters:
+        - { name: slotId, in: path, required: true, schema: { type: string, pattern: "^[a-z][a-z0-9-]{0,31}$" } }
+      responses:
+        "200": { description: "slot reset (also when it already showed the default); returns the slot object" }
+        "401": { description: "login needed (message «ورود لازم است»); nothing changed" }
+        "403": { description: admin panel is off, or x-admin header missing }
+        "404": { description: slot id is not a slot of the active template }
+        "429": { description: too many requests or too many failed logins }
+  /api/admin/slots/{slotId}/image:
+    put:
+      summary: Replace the image of one slot. The body is the raw file (one file, any declared Content-Type is ignored); accepted only if the first bytes are PNG, JPEG or WebP; at most 5242880 bytes; stored under a random server name; the previous uploaded file of the slot is deleted
+      x-authz: admin-only
+      parameters:
+        - { name: slotId, in: path, required: true, schema: { type: string, pattern: "^[a-z][a-z0-9-]{0,31}$" } }
+      requestBody:
+        required: true
+        description: "raw image bytes (application/octet-stream); header x-admin: 1 is required (forgery guard); header Content-Length is required"
+      responses:
+        "200": { description: "image replaced; returns the slot object with the new image.url (/media/slots/{random}.{png|jpg|webp}); the public landing page shows it at the next page load, no rebuild" }
+        "400": { description: "empty body or first bytes are not PNG, JPEG or WebP, SVG included (message «فقط تصویر png، jpg یا webp پذیرفته می‌شود»); nothing stored, current image kept" }
+        "401": { description: "login needed (message «ورود لازم است»); nothing stored" }
+        "403": { description: admin panel is off, or x-admin header missing }
+        "404": { description: slot id is not a slot of the active template }
+        "411": { description: Content-Length missing }
+        "413": { description: "file larger than 5242880 bytes (message «حجم تصویر باید حداکثر ۵ مگابایت باشد»); the connection is closed after the answer; nothing stored" }
+        "429": { description: "more than 10 write requests in one minute from one address (message «کمی بعد دوباره تلاش کن») or lockout after 5 failed logins" }
+  /media/slots/{file}:
+    get:
+      summary: Serve one uploaded slot image from data/slots/. The name must match ^[a-f0-9]{32}\.(png|jpg|webp)$ and exist; the content type comes from the extension; nosniff; immutable cache (a new upload always has a new name)
+      x-authz: public
+      parameters:
+        - { name: file, in: path, required: true, schema: { type: string, pattern: "^[a-f0-9]{32}\\.(png|jpg|webp)$" } }
+      responses:
+        "200": { description: "image/png, image/jpeg or image/webp with X-Content-Type-Options nosniff and Cache-Control public, max-age=31536000, immutable" }
+        "404": { description: name does not match the pattern or the file does not exist (no path is ever built from other input) }
+  /:
+    get:
+      summary: "Landing page (HTML). The server fills the src and alt of every <img data-slot> from data/slots.json at each request, so an uploaded slot image shows without a rebuild; unchanged slots keep the default image written by the builder"
+      x-authz: public
+      responses:
+        "200": { description: "text/html; Cache-Control no-cache; works without JavaScript; images only from the site's own origin" }
+        "404": { description: "no landing page built yet (public/index.html missing)" }

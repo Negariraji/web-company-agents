@@ -1,0 +1,8 @@
+$ node .agents/skills/write-gherkin-acceptance/scripts/check-spec.js specs/003-template-library-and-image-slots/spec.md
+exit: 0
+--- stdout
+requirements: 20, scenarios: 27, tagged: 20
+OK
+
+--- stderr
+
