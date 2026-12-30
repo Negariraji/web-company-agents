@@ -173,3 +173,9 @@ Newest last. Format: docs/templates/agent-report.md
 - Access or permission asked: human, through a reviewed pull request, to edit ownership.yaml (T-003-01); nothing was granted or invented. Gate G3 and the ownership change must be approved before any task starts.
 - Skills run: parallel-grouping/check-groups.js -> project/evidence/T-003-03-plan/parallel-grouping__check-groups.js.txt (exit 1, only the ownership errors above)
 - Not verified: nothing was built; the plan checker checks structure, not whether sizes are right.
+
+## 2026-12-30 — approval pack for features 002 and 003 (human-side change)
+- Combined pack: feature 002 (spec amendment, design, plan) and feature 003 (template library and image slots: spec, design, plan) with unapproved gates files.
+- Ownership (generated from agent write_paths): frontend-engineer may write build-site.js, admin.html and assets/templates.json; api-engineer may write the backend server.js template (task T-002-01 and T-003-01).
+- Plan checker exits 0 for both plans after this merge; evidence complete for planner T-002-04-plan and T-003-03-plan; 0 mismatches on re-run.
+- Skills run: parallel-grouping/check-groups.js (project/evidence/T-003-03-plan/)

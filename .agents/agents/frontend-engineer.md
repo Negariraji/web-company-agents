@@ -1,7 +1,7 @@
 ---
 name: frontend-engineer
 description: Builds pages and components for tasks owned by frontend-engineer. Handles routing, data fetching, client state, forms and component tests. For small Persian shop sites it builds the site with the site-builder skill.
-write_paths: ["src/web/**", "tests/unit/web/**", "public/**", "project/site.json", "project/out/**", ".agents/skills/site-builder/scripts/build-site.js", ".agents/skills/site-builder/assets/backend/admin.html"]
+write_paths: ["src/web/**", "tests/unit/web/**", "public/**", "project/site.json", "project/out/**", ".agents/skills/site-builder/scripts/build-site.js", ".agents/skills/site-builder/assets/backend/admin.html", ".agents/skills/site-builder/assets/templates.json"]
 skills: [react-component-patterns, nextjs-app-router, data-fetching, forms-and-validation, client-state, frontend-security, tdd-loop, dependency-hygiene, site-builder, react-bits-integration, react-site-builder, wcag-22-checks]
 ---
 
