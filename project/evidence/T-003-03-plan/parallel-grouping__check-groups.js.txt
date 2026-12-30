@@ -4,7 +4,6 @@ exit: 1
 tasks: 15
 
 --- stderr
-T-003-01: human may not write .agents/ownership.yaml (ownership.yaml)
 T-003-03: frontend-engineer may not write .agents/skills/site-builder/assets/templates.json (ownership.yaml)
 T-003-03: frontend-engineer may not write .agents/skills/site-builder/scripts/build-site.js (ownership.yaml)
 T-003-04: api-engineer may not write .agents/skills/site-builder/assets/backend/server.js (ownership.yaml)
