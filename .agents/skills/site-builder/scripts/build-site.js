@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // ساخت سایت از project/site.json. استفاده: node build-site.js site.json خروجی/
 process.on("uncaughtException", e => { console.error("TOOL ERROR (bad or missing input): " + (e.code || e.name) + " - " + String(e.message).split("\n")[0] + "\nCheck the arguments in the Run section of this skill's SKILL.md. Exit code 2 means the check could not run; exit code 1 means it ran and found a problem."); process.exit(2); }); // guard
-const fs=require("fs"),path=require("path");
+const fs=require("fs"),path=require("path"),crypto=require("crypto");
 const [,, inp, out="out"]=process.argv;
 if(!inp){console.error("استفاده: node build-site.js site.json [خروجی]");process.exit(1)}
 const S=Object.assign({tpl:"soft",info:{},img:{},pimg:{},blocks:[],accent:"",opt:{pages:["shop","about","contact"],feats:["cart","search"],custom:[],data:{}},products:[],out:{}},JSON.parse(fs.readFileSync(inp,"utf8")));
@@ -12,17 +12,32 @@ const FEATS={cart:"سبد خرید",search:"جست‌وجوی محصول",gatewa
 
 const HUEN={"سبز":"#7fbf78","آبی":"#7aa7e6","قرمز":"#e07a7a","بنفش":"#b394e0","نارنجی":"#f0a060","صورتی":"#e88aad"};
 const HUE={"سبز":"#4f7a4a","آبی":"#2f5d9e","قرمز":"#b23a3a","بنفش":"#6b4a94","نارنجی":"#c96a2b","صورتی":"#c05a7e"};
-const SAFE_COLOR=/^(#[0-9a-f]{3}|#[0-9a-f]{6}|[a-z]{3,20}|(rgb|hsl)a?\([0-9 ,.%\/]{3,40}\))$/i;
 const lum=c=>{let n=c.slice(1);if(n.length===3)n=n.replace(/./g,"$&$&");const v=[0,2,4].map(i=>parseInt(n.substr(i,2),16)/255).map(x=>x<=.03928?x/12.92:((x+.055)/1.055)**2.4);return .2126*v[0]+.7152*v[1]+.0722*v[2]};
-const onColor=c=>/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(c)?(1.05/(lum(c)+.05)>=(lum(c)+.05)/.0565?"#ffffff":"#1d0f11"):"#ffffff";
-const T={
- soft:{name:"نرم و ارگانیک",desc:"مبلمان، دکوراسیون، کافه",c:["#adb292","#f0eade","#452d17","#2f2620"],font:"Lalezar",hero:"#adb292",bg:"#f0eade",ink:"#452d17",acc:"#452d17",dark:"#2f2620"},
- nature:{name:"طبیعی مینیمال",desc:"آرایشی، مراقبت پوست، محصولات طبیعی",c:["#d9d0c3","#f4f2ee","#8a6f55","#1f1c19"],font:"Markazi+Text",hero:"#d9d0c3",bg:"#f4f2ee",ink:"#1f1c19",acc:"#8a6f55",dark:"#b9a894"},
- mono:{name:"مد تک‌رنگ",desc:"پوشاک، مد، کفش",c:["#e4e2de","#f5f4f2","#888888","#0b0b0b"],font:"Vazirmatn",hero:"#e4e2de",bg:"#f5f4f2",ink:"#0b0b0b",acc:"#0b0b0b",dark:"#0b0b0b"},
- forma:{name:"فرما؛ قوس و شرابی",desc:"دکور و لوازم خانه، سفال، شمع و عطر، هدیه، گالری",c:["#6a232d","#f4ede3","#2d1618","#eadccd"],font:"Vazirmatn",hero:"#f4ede3",bg:"#f4ede3",ink:"#2d1618",acc:"#6a232d",dark:"#6a232d"},
- night:{name:"تیره‌ی لوکس",desc:"جواهر، عطر، خدمات خاص",c:["#0f1420","#1a2133","#c9a45c","#f3ead8"],font:"Amiri",hero:"#0f1420",bg:"#151b2a",ink:"#f3ead8",acc:"#c9a45c",dark:"#0a0e17"}};
+// قالب‌ها از assets/templates.json خوانده می‌شوند (فقط‌خواندنی؛ سازنده فقط در پوشه‌ی خروجی می‌نویسد)
+const REG=JSON.parse(fs.readFileSync(path.join(__dirname,"..","assets","templates.json"),"utf8"));
+const IDS=REG.templates.map(x=>x.id);
+const T={};for(const x of REG.templates)T[x.id]={name:x.name,desc:x.desc,font:x.font,hero:x.hero,ink:x.ink,bg:x.palette.background,acc:x.palette.accent,dark:x.palette.primary,slots:x.slots,preview:x.preview};
+// گام اول: نام قالب (REQ-003-01)
+if(!IDS.includes(S.tpl)){console.error("قالب ناشناس: "+String(S.tpl).slice(0,40)+"\nمجاز: "+IDS.join(", "));process.exit(2)}
+// رنگ‌ها: فقط hex بهنجارشده به CSS می‌رسد (REQ-003-03)
+const warn=m=>console.error("هشدار: "+m);
+const normHex=v=>{if(typeof v!=="string")return null;v=v.trim();if(!/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(v))return null;let n=v.slice(1).toLowerCase();if(n.length===3)n=n.replace(/./g,"$&$&");return "#"+n};
+const rgbOf=c=>[1,3,5].map(i=>parseInt(c.substr(i,2),16));
+const mix=(a,b,p)=>{const A=rgbOf(a),B=rgbOf(b);return "#"+A.map((v,i)=>Math.round(v*(1-p)+B[i]*p).toString(16).padStart(2,"0")).join("")};
+const ratio=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const DARK="#1d0f11",best=c=>ratio(c,"#ffffff")>=ratio(c,DARK)?"#ffffff":DARK;
+const repair=c=>{const to=best(c)==="#ffffff"?"#000000":"#ffffff";let k=c;for(let i=1;i<=10&&ratio(k,best(k))<4.5;i++)k=mix(c,to,i*.08);return k};
+const lineOn=(c,bg,ink)=>{let k=c;for(let i=1;i<=12&&ratio(k,bg)<3;i++)k=mix(c,ink,i*.08);return k};
+function palette(t){
+ const P=S.palette&&typeof S.palette==="object"&&!Array.isArray(S.palette)?S.palette:{};
+ const pick=(k,def)=>{if(P[k]!==undefined&&P[k]!==""){const n=normHex(P[k]);if(n)return n;warn("palette."+k+" نامعتبر است؛ رنگ پیش‌فرض قالب به کار رفت")}
+  if(k==="accent"&&S.accent){const n=normHex((S.tpl==="night"?HUEN:HUE)[S.accent]||S.accent);if(n)return n;warn("accent نامعتبر است؛ رنگ پیش‌فرض قالب به کار رفت")}return def};
+ const bg=pick("background",t.bg),prim0=pick("primary",t.dark),acc0=pick("accent",t.acc);
+ const ink=ratio(t.ink,bg)>=4.5?t.ink:(ratio("#000000",bg)>=ratio("#ffffff",bg)?"#000000":"#ffffff");
+ const primary=repair(prim0),accent=repair(acc0);
+ return {bg,ink,primary,onPrimary:best(primary),accent,onAccent:best(accent),accentLine:lineOn(accent,bg,ink)}}
 function build(){
- const c=S.content;if(!c||!c.features||!c.products)return;const list=S.products?.length?S.products.map(([name,price,spec])=>({name,price,spec})):c.products;if(!T[S.tpl]){console.error("قالب ناشناس: "+S.tpl+"\nمجاز: "+Object.keys(T).join(", "));process.exit(2)}const t=T[S.tpl],m=S.tpl,acc0=(S.tpl==="night"?HUEN:HUE)[S.accent]||S.accent||t.acc,acc=SAFE_COLOR.test(acc0)?acc0:t.acc,onAcc=onColor(acc);S.adm={acc,on:onAcc};
+ const c=S.content;if(!c||!c.features||!c.products)return;const list=S.products?.length?S.products.map(([name,price,spec])=>({name,price,spec})):c.products;const pal=palette(T[S.tpl]);if(S.tpl==="orizon")warn("چیدمان orizon در کار T-003-06 ساخته می‌شود؛ فعلاً با چیدمان soft ساخته شد");const t=Object.assign({},T[S.tpl],{bg:pal.bg,ink:pal.ink,acc:pal.accent,dark:pal.primary}),m=S.tpl==="orizon"?"soft":S.tpl,acc=pal.accent,onAcc=pal.onAccent;S.adm={acc,on:onAcc};const rootv=":root{--bg:"+pal.bg+";--ink:"+pal.ink+";--primary:"+pal.primary+";--on-primary:"+pal.onPrimary+";--accent:"+pal.accent+";--on-accent:"+pal.onAccent+";--accent-line:"+pal.accentLine+"}";
  const h=v=>String(v??"").replace(/[&<>"']/g,x=>"&#"+x.charCodeAt(0)+";");
  const brand=h(S.info["نام برند"]),contact=S.info["راه تماس"];
  // forma: still-life placeholders drawn as inline SVG (no photos, no external files)
@@ -150,7 +165,7 @@ draw();
 ${m==="forma"?'if("IntersectionObserver"in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.1});document.documentElement.classList.add("fx");document.querySelectorAll(".fr").forEach(e=>io.observe(e))}':""}
 if(location.protocol.startsWith("http"))(${apiClient})(${JSON.stringify({cart:has("cart"),news:pgs.includes("news")})});`;
  const extra=`[hidden]{display:none!important}.bar{background:${t.hero};position:relative;z-index:3}nav a.on{border-bottom:2px solid currentColor}button.btn{border:0;font:inherit;cursor:pointer}${m==="nature"?`button.btn{border:1px solid ${acc}}`:""}.field{display:block;width:100%;max-width:520px;font:inherit;padding:10px 14px;margin:0 0 12px;border-radius:12px;border:1px solid ${acc}88;background:#fff;color:#222}.item{border-bottom:1px solid #8884;padding:12px 0}.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.chip{display:inline-block;border:1px dashed ${acc};border-radius:99px;padding:2px 14px;margin:4px;font-size:13px}main{min-height:60vh}`;
- const fcss=m==="forma"?`:root{--bg:#f4ede3;--card:#fbf7f1;--blush:#eadccd;--acc:${acc};--on:${onAcc};--deep:color-mix(in srgb,var(--acc) 78%,#000);--ink:#2d1618;--mut:#5a4144;--line:color-mix(in srgb,var(--acc) 20%,transparent)}
+ const fcss=m==="forma"?`:root{--bg:${t.bg};--card:#fbf7f1;--blush:#eadccd;--acc:${acc};--on:${onAcc};--deep:color-mix(in srgb,var(--acc) 78%,#000);--ink:${t.ink};--mut:#5a4144;--line:color-mix(in srgb,var(--acc) 20%,transparent)}
 body{font-weight:400;line-height:1.95}
 h1,h2,.logo{font-family:Vazirmatn,Tahoma,sans-serif;font-weight:300;color:var(--deep);margin:0}
 .vh,.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -218,7 +233,16 @@ nav a[data-nav=cart]{border:1px solid var(--acc);border-radius:99px;padding:6px 
 @media(max-width:640px){nav{padding:10px 18px;gap:0 14px}nav .logo{flex:1 0 100%;font-size:24px}nav a:not(.logo){padding:8px 2px;font-size:14px}.fb{flex-wrap:wrap;padding:26px 22px 26px}.bt{margin-inline-start:96px;flex:1 1 100%}.bowl{width:84px}.circ{margin:0;width:56px;height:56px;order:3}.circ:before{display:none}.prods{grid-template-columns:1fr 1fr;gap:14px}.prods article{padding:10px;border-radius:22px}.fin h1{font-size:40px}.fin .lnk{margin-inline-start:18px}.fth a{flex-basis:56%}.fcol .ph{aspect-ratio:4/3}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.fx .fr{opacity:1;translate:none}html{scroll-behavior:auto}}`:"";
  const foot=m==="forma"?`<footer id="contact" class="ffoot"><div class="wrap fg"><div><h2 class="lab">درباره‌ی برند</h2><p class="clamp">${h(c.aboutText)}</p><a class="lnk" href="#about">بیشتر بخوانید${ar}</a></div><div class="ph fdeco empty e0" aria-hidden="true"><i></i><b></b></div><div><h2 class="lab">در تماس باشید</h2><p>${h(c.tagline)}</p>${contact&&contact!=="نامشخص"?`<p>تماس: <bdi>${h(contact)}</bdi></p>`:""}<div>${trust}</div></div></div></footer>`:`<footer id="contact"><h2>${brand}</h2><p>${h(c.tagline)}</p>${contact&&contact!=="نامشخص"?`<p>تماس: <bdi>${h(contact)}</bdi></p>`:""}<div>${trust}</div></footer>`;
- S.site=`<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${brand} | ${h(c.tagline)}</title><meta name="description" content="${desc}"><style>${css}${extra}${fcss}</style></head><body${m==="forma"?` class="forma${/^[\x20-\x7e]+$/.test(S.info["نام برند"])?" lat":""}"`:""}>${m==="forma"?'<a class="skip" href="#main">رفتن به محتوا</a>':""}${body}${foot}<script>${js}<\/script></body></html>`;
+ S.site=`<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${brand} | ${h(c.tagline)}</title><meta name="description" content="${desc}"><style>${rootv}${css}${extra}${fcss}</style></head><body${m==="forma"?` class="forma${/^[\x20-\x7e]+$/.test(S.info["نام برند"])?" lat":""}"`:""}>${m==="forma"?'<a class="skip" href="#main">رفتن به محتوا</a>':""}${body}${foot}<script>${js}<\/script></body></html>`;
+ // تصویر پیش‌فرض هر جایگاه: SVG ساخته‌شده، بدون عکس و بدون متن (REQ-003-04)
+ const NS="http"+"://www.w3.org/2000/svg"; // XML namespace name, not a request
+ const sid=S.tpl,mk=(W,H,body)=>`<svg xmlns="${NS}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice"><rect width="${W}" height="${H}" fill="${mix(pal.bg,acc,.14)}"/>${body}</svg>`;
+ const plain=(W,H)=>{const r=Math.min(W,H),g=`<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${mix(pal.bg,acc,.12)}"/><stop offset="1" stop-color="${mix(pal.bg,acc,.38)}"/></linearGradient>`;return mk(W,H,`<defs>${g}</defs><rect width="${W}" height="${H}" fill="url(#g)"/><circle cx="${Math.round(W*.72)}" cy="${Math.round(H*.36)}" r="${Math.round(r*.2)}" fill="${mix(acc,pal.bg,.15)}" opacity=".85"/><ellipse cx="${Math.round(W*.34)}" cy="${H}" rx="${Math.round(W*.46)}" ry="${Math.round(H*.5)}" fill="${acc}" opacity=".7"/><ellipse cx="${Math.round(W*.8)}" cy="${H}" rx="${Math.round(W*.3)}" ry="${Math.round(H*.32)}" fill="${mix(acc,pal.ink,.35)}" opacity=".8"/>`)};
+ const scene=(W,H,sc)=>mk(W,H,sc.replace('<svg class="art"',`<svg x="0" y="0" width="${W}" height="${H}"`).replace(/var\(--acc\)/g,acc));
+ const ART={plain,"still-life":(W,H)=>scene(W,H,heroScene()),group:(W,H)=>scene(W,H,groupScene())};
+ const brandPlain=brand; // escaped at build time (design, template library)
+ S.slotOut=T[sid].slots.map(x=>{const svg=ART[x.art||"plain"](x.width,x.height),file=sid+"-"+x.id+"-"+crypto.createHash("sha256").update(svg).digest("hex").slice(0,8)+".svg";return {file,svg,reg:{id:x.id,label:x.label,aspect:x.aspect,width:x.width,height:x.height,defaultAlt:x.defaultAlt.replace("{brand}",()=>brandPlain),defaultSrc:"/assets/slots/"+file}}});
+ S.registry={template:{id:sid,name:T[sid].name},slots:S.slotOut.map(x=>x.reg),preview:T[sid].preview};
  live("dev",S.site);seo();
 }
 // runs inside the built site, only when a server is serving it
@@ -237,11 +261,13 @@ const norm=v=>String(v||"").replace(/ي/g,"ی").replace(/ك/g,"ک").replace(/[\s
 build();
 if(!S.site){console.error("ساخت نشد: content.json ناقص است (کلیدهای features و products لازم است)");process.exit(2)}
 const here=process.env.BE||path.join(__dirname,"..","assets","backend");
-const w=(f,t)=>{const p=path.join(out,f);fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,t)};
+const w=(f,t)=>{if(/^data\/slots(\.json|\/|$)/.test(f.replace(/\\/g,"/")))throw new Error("builder never writes data/slots");const p=path.join(out,f);fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,t)};
 for(const f of ["server.js","admin.html","README.md"]){let t=fs.readFileSync(path.join(here,f),"utf8");
  if(f==="admin.html"&&S.adm){const e=x=>String(x).replace(/[&<>"']/g,y=>"&#"+y.charCodeAt(0)+";");t=t.replace(/\/\*acc\*\/[\s\S]*?\/\*\/acc\*\//,()=>`/*acc*/--acc:${S.adm.acc};--on:${S.adm.on};/*/acc*/`).replace(/<!--BRAND-->[\s\S]*?<!--\/BRAND-->/,()=>e(S.info["نام برند"])).replace("<title>پنل مدیریت</title>",()=>`<title>مدیریت ${e(S.info["نام برند"])}</title>`)}
  w(f,t)}
 w("public/index.html",S.site);
+{const sd=path.join(out,"public/assets/slots");if(fs.existsSync(sd))for(const n of fs.readdirSync(sd))if(/^[a-z]+-[a-z]+-[0-9a-f]{8}\.svg$/.test(n))fs.unlinkSync(path.join(sd,n));
+for(const x of S.slotOut)w("public/assets/slots/"+x.file,x.svg);w("registry.json",JSON.stringify(S.registry,null,1))}
 for(const f of ["Vazirmatn.woff2","OFL.txt"]){const d=path.join(out,"public/assets/fonts",f);fs.mkdirSync(path.dirname(d),{recursive:true});fs.copyFileSync(path.join(__dirname,"..","assets","fonts",f),d)}
 const c=S.content,list=S.products.length?S.products.map(([name,price,spec])=>({name,price,spec})):c.products;
 w("data/products.json",JSON.stringify(list.map((p,i)=>({id:i+1,name:String(p.name),price:String(p.price||""),spec:String(p.spec||""),img:S.pimg[norm(p.name)]||S.img["p"+i]||""})),null,1));
