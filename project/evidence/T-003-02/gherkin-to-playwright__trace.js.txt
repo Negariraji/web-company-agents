@@ -1,0 +1,8 @@
+$ node .agents/skills/gherkin-to-playwright/scripts/trace.js specs/003-template-library-and-image-slots/spec.md tests
+exit: 1
+--- stdout
+requirements 20, covered 6
+
+--- stderr
+no test for: REQ-003-02, REQ-003-04, REQ-003-05, REQ-003-06, REQ-003-07, REQ-003-11, REQ-003-12, REQ-003-13, REQ-003-15, REQ-003-16, REQ-003-17, REQ-003-18, REQ-003-19, REQ-003-20
+
