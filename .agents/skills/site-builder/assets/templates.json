@@ -1,0 +1,474 @@
+{
+ "version": 1,
+ "templates": [
+  {
+   "id": "soft",
+   "name": "نرم و ارگانیک",
+   "desc": "مبلمان، دکوراسیون، کافه",
+   "font": "Lalezar",
+   "hero": "#adb292",
+   "ink": "#452d17",
+   "swatch": [
+    "#adb292",
+    "#f0eade",
+    "#452d17",
+    "#2f2620"
+   ],
+   "palette": {
+    "primary": "#2f2620",
+    "accent": "#452d17",
+    "background": "#f0eade"
+   },
+   "slots": [
+    {
+     "id": "hero",
+     "label": "تصویر اصلی",
+     "aspect": "7/5",
+     "width": 1400,
+     "height": 1000,
+     "art": "plain",
+     "defaultAlt": "تصویر اصلی {brand}",
+     "eager": true
+    },
+    {
+     "id": "collection",
+     "label": "تصویر مجموعه",
+     "aspect": "3/4",
+     "width": 900,
+     "height": 1200,
+     "art": "plain",
+     "defaultAlt": "تصویر مجموعه {brand}"
+    },
+    {
+     "id": "banner",
+     "label": "بنر",
+     "aspect": "16/5",
+     "width": 1600,
+     "height": 500,
+     "art": "plain",
+     "defaultAlt": "بنر {brand}"
+    }
+   ],
+   "preview": [
+    [
+     {
+      "slot": "hero",
+      "cols": 12
+     }
+    ],
+    [
+     {
+      "slot": "collection",
+      "cols": 6
+     },
+     {
+      "block": "متن",
+      "cols": 6
+     }
+    ],
+    [
+     {
+      "slot": "banner",
+      "cols": 12
+     }
+    ]
+   ]
+  },
+  {
+   "id": "nature",
+   "name": "طبیعی مینیمال",
+   "desc": "آرایشی، مراقبت پوست، محصولات طبیعی",
+   "font": "Markazi+Text",
+   "hero": "#d9d0c3",
+   "ink": "#1f1c19",
+   "swatch": [
+    "#d9d0c3",
+    "#f4f2ee",
+    "#8a6f55",
+    "#1f1c19"
+   ],
+   "palette": {
+    "primary": "#b9a894",
+    "accent": "#8a6f55",
+    "background": "#f4f2ee"
+   },
+   "slots": [
+    {
+     "id": "hero",
+     "label": "تصویر اصلی",
+     "aspect": "4/5",
+     "width": 1000,
+     "height": 1250,
+     "art": "plain",
+     "defaultAlt": "تصویر اصلی {brand}",
+     "eager": true
+    },
+    {
+     "id": "collection",
+     "label": "تصویر مجموعه",
+     "aspect": "4/3",
+     "width": 1200,
+     "height": 900,
+     "art": "plain",
+     "defaultAlt": "تصویر مجموعه {brand}"
+    },
+    {
+     "id": "banner",
+     "label": "بنر",
+     "aspect": "16/5",
+     "width": 1600,
+     "height": 500,
+     "art": "plain",
+     "defaultAlt": "بنر {brand}"
+    }
+   ],
+   "preview": [
+    [
+     {
+      "slot": "hero",
+      "cols": 6
+     },
+     {
+      "block": "متن",
+      "cols": 6
+     }
+    ],
+    [
+     {
+      "slot": "collection",
+      "cols": 6
+     },
+     {
+      "block": "متن",
+      "cols": 6
+     }
+    ],
+    [
+     {
+      "slot": "banner",
+      "cols": 12
+     }
+    ]
+   ]
+  },
+  {
+   "id": "mono",
+   "name": "مد تک‌رنگ",
+   "desc": "پوشاک، مد، کفش",
+   "font": "Vazirmatn",
+   "hero": "#e4e2de",
+   "ink": "#0b0b0b",
+   "swatch": [
+    "#e4e2de",
+    "#f5f4f2",
+    "#888888",
+    "#0b0b0b"
+   ],
+   "palette": {
+    "primary": "#0b0b0b",
+    "accent": "#0b0b0b",
+    "background": "#f5f4f2"
+   },
+   "slots": [
+    {
+     "id": "hero",
+     "label": "تصویر اصلی",
+     "aspect": "3/4",
+     "width": 900,
+     "height": 1200,
+     "art": "plain",
+     "defaultAlt": "تصویر اصلی {brand}",
+     "eager": true
+    },
+    {
+     "id": "collection",
+     "label": "تصویر مجموعه",
+     "aspect": "3/4",
+     "width": 900,
+     "height": 1200,
+     "art": "plain",
+     "defaultAlt": "تصویر مجموعه {brand}"
+    },
+    {
+     "id": "banner",
+     "label": "بنر",
+     "aspect": "16/5",
+     "width": 1600,
+     "height": 500,
+     "art": "plain",
+     "defaultAlt": "بنر {brand}"
+    }
+   ],
+   "preview": [
+    [
+     {
+      "slot": "hero",
+      "cols": 6
+     },
+     {
+      "block": "متن",
+      "cols": 6
+     }
+    ],
+    [
+     {
+      "slot": "collection",
+      "cols": 6
+     },
+     {
+      "block": "متن",
+      "cols": 6
+     }
+    ],
+    [
+     {
+      "slot": "banner",
+      "cols": 12
+     }
+    ]
+   ]
+  },
+  {
+   "id": "night",
+   "name": "تیره‌ی لوکس",
+   "desc": "جواهر، عطر، خدمات خاص",
+   "font": "Amiri",
+   "hero": "#0f1420",
+   "ink": "#f3ead8",
+   "swatch": [
+    "#0f1420",
+    "#1a2133",
+    "#c9a45c",
+    "#f3ead8"
+   ],
+   "palette": {
+    "primary": "#0a0e17",
+    "accent": "#c9a45c",
+    "background": "#151b2a"
+   },
+   "slots": [
+    {
+     "id": "hero",
+     "label": "تصویر اصلی",
+     "aspect": "5/4",
+     "width": 1250,
+     "height": 1000,
+     "art": "plain",
+     "defaultAlt": "تصویر اصلی {brand}",
+     "eager": true
+    },
+    {
+     "id": "collection",
+     "label": "تصویر مجموعه",
+     "aspect": "3/4",
+     "width": 900,
+     "height": 1200,
+     "art": "plain",
+     "defaultAlt": "تصویر مجموعه {brand}"
+    },
+    {
+     "id": "banner",
+     "label": "بنر",
+     "aspect": "16/5",
+     "width": 1600,
+     "height": 500,
+     "art": "plain",
+     "defaultAlt": "بنر {brand}"
+    }
+   ],
+   "preview": [
+    [
+     {
+      "slot": "hero",
+      "cols": 6
+     },
+     {
+      "block": "متن",
+      "cols": 6
+     }
+    ],
+    [
+     {
+      "slot": "collection",
+      "cols": 6
+     },
+     {
+      "block": "متن",
+      "cols": 6
+     }
+    ],
+    [
+     {
+      "slot": "banner",
+      "cols": 12
+     }
+    ]
+   ]
+  },
+  {
+   "id": "forma",
+   "name": "فرما؛ قوس و شرابی",
+   "desc": "دکور و لوازم خانه، سفال، شمع و عطر، هدیه، گالری",
+   "font": "Vazirmatn",
+   "hero": "#f4ede3",
+   "ink": "#2d1618",
+   "swatch": [
+    "#6a232d",
+    "#f4ede3",
+    "#2d1618",
+    "#eadccd"
+   ],
+   "palette": {
+    "primary": "#6a232d",
+    "accent": "#6a232d",
+    "background": "#f4ede3"
+   },
+   "slots": [
+    {
+     "id": "hero",
+     "label": "تصویر اصلی",
+     "aspect": "4/3",
+     "width": 1600,
+     "height": 1200,
+     "art": "still-life",
+     "defaultAlt": "تصویر اصلی {brand}",
+     "eager": true
+    },
+    {
+     "id": "collection",
+     "label": "تصویر مجموعه",
+     "aspect": "16/11",
+     "width": 1600,
+     "height": 1100,
+     "art": "group",
+     "defaultAlt": "تصویر مجموعه {brand}"
+    },
+    {
+     "id": "banner",
+     "label": "بنر",
+     "aspect": "16/5",
+     "width": 1600,
+     "height": 500,
+     "art": "plain",
+     "defaultAlt": "بنر {brand}"
+    }
+   ],
+   "preview": [
+    [
+     {
+      "slot": "hero",
+      "cols": 12
+     }
+    ],
+    [
+     {
+      "slot": "collection",
+      "cols": 6
+     },
+     {
+      "block": "متن",
+      "cols": 6
+     }
+    ],
+    [
+     {
+      "slot": "banner",
+      "cols": 12
+     }
+    ]
+   ]
+  },
+  {
+   "id": "orizon",
+   "name": "اریزون؛ املاک و شیشه‌ای",
+   "desc": "املاک، مشاوره‌ی ملکی، معرفی پروژه‌ی ساختمانی",
+   "font": "Vazirmatn",
+   "hero": "#12263f",
+   "ink": "#0f1b2a",
+   "swatch": [
+    "#12263f",
+    "#f3f6f9",
+    "#0b6e8a",
+    "#0f1b2a"
+   ],
+   "palette": {
+    "primary": "#12263f",
+    "accent": "#0b6e8a",
+    "background": "#f3f6f9"
+   },
+   "slots": [
+    {
+     "id": "hero",
+     "label": "تصویر اصلی",
+     "aspect": "16/9",
+     "width": 1600,
+     "height": 900,
+     "art": "plain",
+     "defaultAlt": "تصویر اصلی {brand}",
+     "eager": true
+    },
+    {
+     "id": "collection",
+     "label": "تصویر مجموعه",
+     "aspect": "4/3",
+     "width": 1200,
+     "height": 900,
+     "art": "plain",
+     "defaultAlt": "تصویر مجموعه {brand}"
+    },
+    {
+     "id": "banner",
+     "label": "بنر",
+     "aspect": "16/5",
+     "width": 1600,
+     "height": 500,
+     "art": "plain",
+     "defaultAlt": "بنر {brand}"
+    },
+    {
+     "id": "featured",
+     "label": "تصویر ملک ویژه",
+     "aspect": "4/3",
+     "width": 800,
+     "height": 600,
+     "art": "plain",
+     "defaultAlt": "تصویر ملک ویژه {brand}"
+    }
+   ],
+   "preview": [
+    [
+     {
+      "slot": "hero",
+      "cols": 12
+     }
+    ],
+    [
+     {
+      "block": "جست‌وجو",
+      "cols": 6
+     },
+     {
+      "slot": "featured",
+      "cols": 6
+     }
+    ],
+    [
+     {
+      "slot": "collection",
+      "cols": 6
+     },
+     {
+      "block": "متن",
+      "cols": 6
+     }
+    ],
+    [
+     {
+      "slot": "banner",
+      "cols": 12
+     }
+    ]
+   ]
+  }
+ ]
+}
